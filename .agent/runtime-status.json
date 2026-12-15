@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-15T15:12:43.199539+00:00",
+  "checked_at": "2026-12-15T16:09:35.022604+00:00",
   "checks": [
     {
       "name": "readme",
@@ -14,7 +14,7 @@
   "consecutive_failed_checks": 0,
   "domain_checkpoints": [
     {
-      "age_seconds": 201.199539,
+      "age_seconds": 3613.022604,
       "domain": "engineering",
       "fresh": true,
       "status": "partial"
@@ -26,7 +26,7 @@
     "publish": "verify_in_workflow_log",
     "verify": "partial"
   },
-  "inspected_revision": "d25949460cc0022c0303ea572e525ca357398fe2",
+  "inspected_revision": "2911300043a9f14db96b501fb03acf8ea32c2100",
   "last_passing_checks_revision": null,
   "lessons": [
     "A recent heartbeat does not establish source freshness or product correctness.",
@@ -39,9 +39,9 @@
   },
   "next_task": "Repair failed checks, then recover missing/stale domain checkpoints.",
   "owner": "infrastructure",
-  "previous_checked_at": "2026-12-15T14:46:20.341165+00:00",
+  "previous_checked_at": "2026-12-15T15:12:43.199539+00:00",
   "repository": "sp33dracerx/excel-copy",
   "schema_version": 1,
   "status": "partial",
-  "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49572788891"
+  "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49585423736"
 }
