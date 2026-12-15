@@ -1,36 +1,20 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T21:13:36.310Z",
-  "status": "changed_verified",
-  "inspected_revision": "fcac10d8b4a69ab116c4be3eba8055725aaeed3e",
+  "checked_at": "2026-12-15T22:12:34.260Z",
+  "status": "checked_no_change",
+  "inspected_revision": "99a7902bd3a3a82059ae2d0d0db0572457c3cbe6",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "offline_product_tests",
+      "name": "recent_hosted_runtime",
       "result": "passed",
-      "tests": 8,
-      "command": "python -m unittest discover -s tests -v"
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49649250778",
+      "scope": "Existing fresh-environment dependency and product checks succeeded; no product edits this run"
     },
     {
-      "name": "actual_cli",
+      "name": "owned_head_inspection",
       "result": "passed",
-      "scope": "synthetic local workbook success and existing output exit 2"
-    },
-    {
-      "name": "remote_bytes",
-      "result": "matched",
-      "scope": "source, tests, dependencies, original license and standalone CI"
-    },
-    {
-      "name": "hosted_ci",
-      "result": "passed",
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49635643555"
-    },
-    {
-      "name": "isolated_runtime_deployment",
-      "result": "passed",
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49648388292",
-      "scope": "Fresh temporary venv, pinned dependencies, nonempty real behavior suite all exit 0; global install skipped"
+      "scope": "Current owned non-archived repository and head verified"
     }
   ],
   "source_freshness": {
@@ -55,8 +39,8 @@
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e"
   },
   "publication": {
-    "scope": "Reviewed shared runtime and consumer pin; completed handoff and classification documentation",
-    "verification": "Shared source/test blobs and all five pin diffs matched checked bytes; deployed product report inspected"
+    "scope": "Engineering heartbeat only",
+    "verification": "Remote checkpoint inspection after commit"
   },
   "unresolved_gaps": [
     "No template fidelity, COM execution, formula evaluation, hostile-document sandbox or cross-platform filesystem validation.",
