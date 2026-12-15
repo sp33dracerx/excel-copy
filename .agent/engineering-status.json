@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T18:12:50+00:00",
+  "checked_at": "2026-12-15T19:09:22+00:00",
   "status": "partial",
-  "inspected_revision": "5029e3d5d46e6d25c4bd2dcdd8d90b36c5105353",
+  "inspected_revision": "69028637e377a0146143779d487ecfb694c37584",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "current_repository_tree_and_recent_ci",
-      "result": "checked_no_change",
-      "findings": "No executable product or tests added; latest hosted runtime run succeeded but retains partial product status"
+      "name": "shared_runtime_pin",
+      "result": "verified_published",
+      "revision": "183a5548be3ff19f653e51836e722d5423067700"
     },
     {
       "name": "product_behavior",
       "result": "not_run",
-      "reason": "no_runnable_product_test_contract"
+      "reason": "No runnable workbook implementation or tests; runtime correctly retains partial"
     }
   ],
   "source_freshness": {
@@ -23,7 +23,7 @@
     "scope": "static repository audit only; no external service queried"
   },
   "evidence": {
-    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49585423736"
+    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49623523084"
   },
   "publication": {
     "scope": ".agent/engineering-status.json only",
