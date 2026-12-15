@@ -1,19 +1,30 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T19:09:22+00:00",
+  "checked_at": "2026-12-15T20:09:43.270Z",
   "status": "partial",
-  "inspected_revision": "69028637e377a0146143779d487ecfb694c37584",
+  "inspected_revision": "eb596d33f15131c9c13b90a6011b2367f427eeab",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "shared_runtime_pin",
-      "result": "verified_published",
-      "revision": "183a5548be3ff19f653e51836e722d5423067700"
+      "name": "offline_product_tests",
+      "result": "passed",
+      "tests": 8,
+      "command": "python -m unittest discover -s tests -v"
     },
     {
-      "name": "product_behavior",
-      "result": "not_run",
-      "reason": "No runnable workbook implementation or tests; runtime correctly retains partial"
+      "name": "actual_cli",
+      "result": "passed",
+      "scope": "synthetic local workbook success and existing output exit 2"
+    },
+    {
+      "name": "remote_bytes",
+      "result": "matched",
+      "scope": "source, tests, dependencies, original license and standalone CI"
+    },
+    {
+      "name": "hosted_ci",
+      "result": "passed",
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49635643555"
     }
   ],
   "source_freshness": {
@@ -23,15 +34,36 @@
     "scope": "static repository audit only; no external service queried"
   },
   "evidence": {
-    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49623523084"
+    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49623523084",
+    "workbook_export": {
+      "commit": "2dd7bba6f71efbe1ee26ae10148123da0fcebbe5",
+      "source_blob": "5ef941434f060fe9f537e0224dc72b2ba8f533b4",
+      "test_blob": "ee93872b6668a8c535e9379b0765fad259d82f7d",
+      "sources": [
+        "https://openpyxl.readthedocs.io/en/stable/tutorial.html",
+        "https://pypi.org/project/openpyxl/3.1.5/",
+        "https://pypi.org/project/et-xmlfile/2.0.0/"
+      ],
+      "review_date": "2026-12-15"
+    }
   },
   "publication": {
-    "scope": ".agent/engineering-status.json only",
-    "verification": "compare published blob against checked local bytes after commit"
+    "scope": "Original export, tests, dependency pins, MIT license, engineering requirements, README, changelog and handoff",
+    "verification": "Public core blobs matched local bytes; actual hosted CI passed"
   },
   "unresolved_gaps": [
-    "Windows Excel COM example has no automated behavior validation.",
-    "Static review: saving the template in place and missing try/finally cleanup need explicit output and failure contracts."
+    "Shared hourly harness still classifies excel-copy as legacy and does not execute its product tests.",
+    "No template fidelity, COM execution, formula evaluation, hostile-document sandbox or cross-platform filesystem validation."
   ],
-  "next_task": "Define a non-destructive values-only workbook-copy CLI contract with separate output, fixture-based behavior tests and original-code license; do not claim COM execution verified."
+  "next_task": "Register isolated dependency installation and nonempty workbook product tests in shared harness; test and publish, deliberately update all five pins and verify deployed reports before clearing partial.",
+  "lessons": [
+    "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
+    "Run documented tests from repository root; parent workspace discovery does not establish product failure."
+  ],
+  "task_graph": "bounded literal export -> synthetic behavior/CLI passed -> public byte match and hosted CI passed -> pending shared product registration",
+  "attempts": {
+    "implementation": 1,
+    "connector_publication": 1,
+    "browser_publication": "succeeded"
+  }
 }
