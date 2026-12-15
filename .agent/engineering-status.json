@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T15:09:22+00:00",
+  "checked_at": "2026-12-15T16:10:08+00:00",
   "status": "partial",
-  "inspected_revision": "94a1c6017bb64330477234f47c95130da82a5afa",
+  "inspected_revision": "f69d77eb24eedf5307fa6fb9e43b0e17a005a126",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -13,12 +13,18 @@
     {
       "name": "workflow_contract",
       "result": "passed",
-      "pinned_harness_revision": "59172bf8c21cb7f08208c54185faa1b2a353dab0"
+      "pinned_harness_revision": "e3355f187accbe4a8279dc26b7b28221a5ebe706"
     },
     {
       "name": "product_behavior",
       "result": "not_run",
       "reason": "no_runnable_product_test_contract"
+    },
+    {
+      "name": "runtime_validation_upgrade",
+      "result": "verified_published",
+      "revision": "e3355f187accbe4a8279dc26b7b28221a5ebe706",
+      "scope": "workflow-only pin change; product remains unverified"
     }
   ],
   "source_freshness": {
@@ -28,7 +34,7 @@
     "scope": "static repository audit only; no external service queried"
   },
   "evidence": {
-    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49567027761"
+    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49585423736"
   },
   "publication": {
     "scope": ".agent/engineering-status.json only",
