@@ -27,13 +27,13 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: sp33dracerx/infrastructure-toolkit
-          ref: 183a5548be3ff19f653e51836e722d5423067700
+          ref: 267e7a486c53603aa1c9cbd7271f7582d213281e
           path: harness
           persist-credentials: false
       - name: Verify runtime rejection checks
         run: python3 -m unittest discover -s harness/.agent -v
       - name: Install declared product dependencies
-        if: hashFiles('product/requirements.txt') != ''
+        if: hashFiles('product/requirements.txt') != '' && github.event.repository.name != 'excel-copy'
         continue-on-error: true
         working-directory: product
         run: python3 -m pip install --disable-pip-version-check -r requirements.txt
