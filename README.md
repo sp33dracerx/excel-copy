@@ -18,7 +18,7 @@ Use trusted local workbooks only. A 20 MB expanded archive limit and 100000-cell
 
 ## Verification and runtime
 
-Eight synthetic behavioral tests include literal preservation, date/boolean values, sheet selection, source immutability, formula/error rejection, malformed input, bounds, concurrent output creation and actual CLI execution. Standalone CI installs pinned dependencies in a fresh environment and runs these tests. The separately pinned shared hourly runtime still classifies this repository as legacy; engineering/runtime remain partial until its behavior contract is upgraded and deployed.
+Eight synthetic behavioral tests include literal preservation, date/boolean values, sheet selection, source immutability, formula/error rejection, malformed input, bounds, concurrent output creation and actual CLI execution. Standalone CI installs pinned dependencies in a fresh environment and runs these tests. The shared hourly runtime now creates a fresh temporary virtual environment, installs these pinned requirements and executes the nonempty product suite. Failed installation, empty suites and test failures cannot pass. Deployed check evidence is in .agent/engineering-status.json.
 
 ## Sources and licensing
 
