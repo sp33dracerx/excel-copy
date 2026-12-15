@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T22:12:34.260Z",
+  "checked_at": "2026-12-15T23:10:28.348Z",
   "status": "checked_no_change",
-  "inspected_revision": "99a7902bd3a3a82059ae2d0d0db0572457c3cbe6",
+  "inspected_revision": "def551f43930410d51e96ae27216ce881b5f073d",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "recent_hosted_runtime",
+      "name": "latest_hosted_ci",
       "result": "passed",
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49649250778",
-      "scope": "Existing fresh-environment dependency and product checks succeeded; no product edits this run"
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49660533526",
+      "scope": "Recent checks inspected; no workbook product edits this run"
     },
     {
-      "name": "owned_head_inspection",
+      "name": "ownership_head_and_issue_inspection",
       "result": "passed",
-      "scope": "Current owned non-archived repository and head verified"
+      "scope": "Owned non-archived head inspected; no open issues"
     }
   ],
   "source_freshness": {
@@ -40,13 +40,13 @@
   },
   "publication": {
     "scope": "Engineering heartbeat only",
-    "verification": "Remote checkpoint inspection after commit"
+    "verification": "Inspect exact-head checkpoint after commit"
   },
   "unresolved_gaps": [
     "No template fidelity, COM execution, formula evaluation, hostile-document sandbox or cross-platform filesystem validation.",
     "Read-only worksheet dimension metadata can affect enumeration."
   ],
-  "next_task": "Explicit range and strict dimension validation with synthetic malformed-dimension fixtures; preserve source and no-clobber guarantees.",
+  "next_task": "Explicit range and strict worksheet-dimension validation with underreported-dimension and malformed-range fixtures; preserve source immutability and no-clobber guarantees.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
