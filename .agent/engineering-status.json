@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T20:09:43.270Z",
-  "status": "partial",
-  "inspected_revision": "eb596d33f15131c9c13b90a6011b2367f427eeab",
+  "checked_at": "2026-12-15T21:13:36.310Z",
+  "status": "changed_verified",
+  "inspected_revision": "fcac10d8b4a69ab116c4be3eba8055725aaeed3e",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -25,6 +25,12 @@
       "name": "hosted_ci",
       "result": "passed",
       "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49635643555"
+    },
+    {
+      "name": "isolated_runtime_deployment",
+      "result": "passed",
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49648388292",
+      "scope": "Fresh temporary venv, pinned dependencies, nonempty real behavior suite all exit 0; global install skipped"
     }
   ],
   "source_freshness": {
@@ -34,7 +40,7 @@
     "scope": "static repository audit only; no external service queried"
   },
   "evidence": {
-    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49623523084",
+    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49648388292",
     "workbook_export": {
       "commit": "2dd7bba6f71efbe1ee26ae10148123da0fcebbe5",
       "source_blob": "5ef941434f060fe9f537e0224dc72b2ba8f533b4",
@@ -45,22 +51,24 @@
         "https://pypi.org/project/et-xmlfile/2.0.0/"
       ],
       "review_date": "2026-12-15"
-    }
+    },
+    "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e"
   },
   "publication": {
-    "scope": "Original export, tests, dependency pins, MIT license, engineering requirements, README, changelog and handoff",
-    "verification": "Public core blobs matched local bytes; actual hosted CI passed"
+    "scope": "Reviewed shared runtime and consumer pin; completed handoff and classification documentation",
+    "verification": "Shared source/test blobs and all five pin diffs matched checked bytes; deployed product report inspected"
   },
   "unresolved_gaps": [
-    "Shared hourly harness still classifies excel-copy as legacy and does not execute its product tests.",
-    "No template fidelity, COM execution, formula evaluation, hostile-document sandbox or cross-platform filesystem validation."
+    "No template fidelity, COM execution, formula evaluation, hostile-document sandbox or cross-platform filesystem validation.",
+    "Read-only worksheet dimension metadata can affect enumeration."
   ],
-  "next_task": "Register isolated dependency installation and nonempty workbook product tests in shared harness; test and publish, deliberately update all five pins and verify deployed reports before clearing partial.",
+  "next_task": "Explicit range and strict dimension validation with synthetic malformed-dimension fixtures; preserve source and no-clobber guarantees.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
-    "Run documented tests from repository root; parent workspace discovery does not establish product failure."
+    "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
+    "Standalone CI success and separately pinned runtime deployment are independent acceptance gates."
   ],
-  "task_graph": "bounded literal export -> synthetic behavior/CLI passed -> public byte match and hosted CI passed -> pending shared product registration",
+  "task_graph": "Original export verified -> isolated dependency/product regressions passed -> shared runtime byte-verified -> five consumer pins verified -> deployed product checks passed",
   "attempts": {
     "implementation": 1,
     "connector_publication": 1,
