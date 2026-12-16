@@ -44,10 +44,12 @@ def _snapshot(source):
     return io.BytesIO(raw)
 
 
-def preflight(source, *, strict_relationships=False):
+def preflight(source, *, strict_relationships=False, strict_content_types=False):
     """Validate a bounded capture of a local path without exporting values."""
     with _snapshot(source) as captured:
         _preflight_snapshot(captured, strict_relationships=strict_relationships)
+        if strict_content_types:
+            _check_content_types(captured)
 
 
 def _preflight_snapshot(source, *, strict_relationships=False):
@@ -201,6 +203,69 @@ def _check_streams(archive, entries, *, strict_relationships=False):
                 raise ValueError('XML member rejected: ' + info.filename) from exc
 
 
+class _ContentTypesSink(_XMLSink):
+    """Original optional conventional-path policy, not full OPC validation."""
+    NS = '{http://schemas.openxmlformats.org/package/2006/content-types}'
+
+    def __init__(self, members):
+        self.members = members
+        self.depth = 0
+        self.defaults, self.overrides = {}, {}
+
+    def start(self, tag, attrs):
+        if self.depth == 0:
+            if tag != self.NS + 'Types' or attrs:
+                raise ValueError('unsupported content-types root')
+        elif self.depth == 1:
+            if tag == self.NS + 'Default' and set(attrs) == {'Extension', 'ContentType'}:
+                key = attrs['Extension'].lower()
+                if not re.fullmatch(r'[a-z0-9]{1,32}', key):
+                    raise ValueError('unsupported content-type extension')
+                mapping = self.defaults
+            elif tag == self.NS + 'Override' and set(attrs) == {'PartName', 'ContentType'}:
+                key = attrs['PartName']
+                if not key.startswith('/') or key[1:] not in self.members:
+                    raise ValueError('content-type part is missing or unsupported')
+                mapping = self.overrides
+            else:
+                raise ValueError('unsupported content-type declaration')
+            value = attrs['ContentType']
+            if key in mapping or not re.fullmatch(r'[A-Za-z0-9!#def bounds(value):^_.+-]+/[A-Za-z0-9!#def bounds(value):^_.+-]{1,200}', value):
+                raise ValueError('duplicate or unsupported content type')
+            mapping[key] = value
+            if len(self.defaults) + len(self.overrides) > 2000:
+                raise ValueError('content-type declaration budget exceeded')
+        else:
+            raise ValueError('nested content-type markup unsupported')
+        self.depth += 1
+
+    def end(self, tag):
+        self.depth -= 1
+
+    def data(self, text):
+        if text.strip():
+            raise ValueError('content-type text unsupported')
+
+
+def _check_content_types(captured):
+    captured.seek(0)
+    with ZipFile(captured) as archive:
+        members = {i.filename for i in archive.infolist() if not i.is_dir()}
+        if '[Content_Types].xml' not in members or 'xl/workbook.xml' not in members:
+            raise ValueError('conventional content-types/workbook parts required')
+        sink = _ContentTypesSink(members)
+        parser = XMLParser(target=sink, forbid_dtd=True, forbid_entities=True, forbid_external=True)
+        with archive.open('[Content_Types].xml') as stream:
+            for chunk in iter(lambda: stream.read(STREAM_CHUNK_BYTES), b''):
+                parser.feed(chunk)
+        parser.close()
+        prefix = 'application/vnd.openxmlformats-officedocument.spreadsheetml.'
+        for name in members:
+            expected = prefix + 'sheet.main+xml' if name == 'xl/workbook.xml' else prefix + 'worksheet+xml' if re.fullmatch(r'xl/worksheets/[^/]+\.xml', name) else None
+            if expected and sink.overrides.get('/' + name, sink.defaults.get('xml')) != expected:
+                raise ValueError('missing or mismatched supported content type: ' + name)
+
+
 def bounds(value):
     if not isinstance(value, str) or not re.fullmatch(r'[A-Z]{1,3}[1-9][0-9]{0,6}:[A-Z]{1,3}[1-9][0-9]{0,6}', value):
         raise ValueError('range must be uppercase A1:B2 notation without dollar signs')
@@ -210,7 +275,7 @@ def bounds(value):
     return c1, r1, c2, r2
 
 
-def copy_values(source, output, *, sheet=None, cell_range=None, strict_relationships=False):
+def copy_values(source, output, *, sheet=None, cell_range=None, strict_relationships=False, strict_content_types=False):
     """Export one literal-only sheet to a new XLSX, preserving cell coordinates."""
     selected = bounds(cell_range) if cell_range is not None else None
     source, output = Path(source), Path(output)
@@ -222,6 +287,8 @@ def copy_values(source, output, *, sheet=None, cell_range=None, strict_relations
         raise ValueError('openpyxl requires defusedxml backend without lxml; use the pinned clean environment')
     with _snapshot(source) as captured:
         _preflight_snapshot(captured, strict_relationships=strict_relationships)
+        if strict_content_types:
+            _check_content_types(captured)
         captured.seek(0)
         return _export_snapshot(captured, output, sheet=sheet, selected=selected)
 
@@ -275,9 +342,10 @@ def main():
     parser.add_argument('--sheet')
     parser.add_argument('--range', dest='cell_range')
     parser.add_argument('--strict-relationships', action='store_true', help='require supported internal package relationships')
+    parser.add_argument('--strict-content-types', action='store_true', help='require supported conventional workbook content types')
     args = parser.parse_args()
     try:
-        result = copy_values(args.source, args.output, sheet=args.sheet, cell_range=args.cell_range, strict_relationships=args.strict_relationships)
+        result = copy_values(args.source, args.output, sheet=args.sheet, cell_range=args.cell_range, strict_relationships=args.strict_relationships, strict_content_types=args.strict_content_types)
     except Exception as exc:
         parser.exit(2, f'error: {exc}\n')
     print(json.dumps(result, sort_keys=True))
