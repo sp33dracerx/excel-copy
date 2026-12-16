@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T13:14:48.490Z",
+  "checked_at": "2026-12-16T13:18:04.845Z",
   "status": "changed_verified",
-  "inspected_revision": "7188e9e71cd8ee24c3215f32c7550bf13ef5b44f",
+  "inspected_revision": "f15ed896ac3ac7548690df303fc1337deb026d70",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -26,6 +26,11 @@
       "result": "passed",
       "tests": 32,
       "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49804785933"
+    },
+    {
+      "name": "deployed_runtime",
+      "result": "passed",
+      "scope": "Fresh workbook environment/install/product exit0,32 tests/17 harness. Three actual publication receipts and exact-head reports inspected; toolkit partial solely missing separate threat-intel checkpoint."
     }
   ],
   "source_freshness": {
@@ -37,7 +42,7 @@
     "scope": "Primary BytesIO/fstat/ZipFile semantics reviewed; no data API or upstream data refresh."
   },
   "evidence": {
-    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49794824421",
+    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49805573601",
     "workbook_export": {
       "commit": "2dd7bba6f71efbe1ee26ae10148123da0fcebbe5",
       "source_blob": "5ef941434f060fe9f537e0224dc72b2ba8f533b4",
@@ -94,15 +99,15 @@
       "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49794824421",
-      "publication_commit": "2f1691d5f038ed3efe4893a0c7230931ef623ba8",
-      "runtime_blob": "9282bb8e4ab96603ffe2a40355028c8be4dbfb51",
-      "checked_at": "2026-12-16T12:18:51.180534+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49805573601",
+      "publication_commit": "f15ed896ac3ac7548690df303fc1337deb026d70",
+      "runtime_blob": "613edefc6a98518847b4c663e991ce746fa331e8",
+      "checked_at": "2026-12-16T13:16:47.376989+00:00",
       "status": "checked_no_change",
-      "product_tests": 27,
+      "product_tests": 32,
       "harness_tests": 17,
-      "dependency_install": "Fresh venv installed all3 pinned distributions successfully",
-      "publication_receipt": "Actual repository VERIFIED_PUBLICATION log receipt and exact-commit report bytes inspected; engineering changed_verified fresh age88seconds."
+      "dependency_install": "Fresh venv/all3 pinned distributions exit0",
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION log receipt and exact-head report bytes inspected; engineering fresh changed_verified."
     },
     "source_snapshot": {
       "commit": "7188e9e71cd8ee24c3215f32c7550bf13ef5b44f",
@@ -117,11 +122,40 @@
         "https://docs.python.org/3.12/library/zipfile.html#zipfile.ZipFile"
       ],
       "review_date": "2026-12-16"
-    }
+    },
+    "assigned_runtime_runs": [
+      {
+        "repository": "workbook",
+        "run": 49805573601,
+        "publication_commit": "f15ed896ac3ac7548690df303fc1337deb026d70",
+        "runtime_blob": "613edefc6a98518847b4c663e991ce746fa331e8",
+        "status": "checked_no_change",
+        "product_tests": 32,
+        "harness_tests": 17
+      },
+      {
+        "repository": "toolkit",
+        "run": 49805642384,
+        "publication_commit": "937ba3843b08db44f0c193014886b503c56335fc",
+        "runtime_blob": "7364cd670ebc51ad54a6727488d29543922657c3",
+        "status": "partial",
+        "product_tests": 153,
+        "harness_tests": 17
+      },
+      {
+        "repository": "inventory",
+        "run": 49805475639,
+        "publication_commit": "6937c7bbc3c064b7e6e6f6baa0c18294b97e7e45",
+        "runtime_blob": "adc583a708be84e93d94f0bda44b8fa93919ea5b",
+        "status": "checked_no_change",
+        "product_tests": 7,
+        "harness_tests": 17
+      }
+    ]
   },
   "publication": {
     "scope": "Verified bounded snapshot code/tests and engineering checkpoint",
-    "verification": "Source/test hashes and hosted32 passed; final metadata read follows commit; fresh deployed runtime follow-up pending."
+    "verification": "Source/test hashes and hosted32 passed; three owner checkpoints read at exact heads; fresh deployed workbook install/32 tests and three assigned runtime receipts/reports verified. Final ledger read follows commit."
   },
   "unresolved_gaps": [
     "Capture metadata is not atomicity/authenticity; concurrent writers can escape detection or produce mixed bytes.",
@@ -139,7 +173,7 @@
     "Optional backends can bypass installed parser defenses; require observed safe entry points and keep source consistency separate.",
     "One captured image links validation with parsing; metadata observations do not authenticate concurrently written source bytes."
   ],
-  "task_graph": "recover -> primary stream/descriptor semantics -> failing source replacement fixtures -> bounded snapshot ->32 tests/CLI -> hashes/hosted CI -> fresh runtime receipts -> handoff",
+  "task_graph": "recover -> primary descriptor semantics -> failing replacement fixtures -> bounded snapshot ->32 tests/CLI -> hashes/hosted CI -> three deployed receipts -> durable handoff",
   "attempts": {
     "implementation": 1,
     "connector_publication": 1,
