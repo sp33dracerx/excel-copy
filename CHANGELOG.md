@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+Capture one bounded source image in memory and use it for both ZIP/XML validation and workbook parsing. Reject observed descriptor metadata/length changes during capture; retain no-clobber output and existing budgets. Five new replacement/mutation/cleanup/CLI methods;32 product tests. Capture consistency does not establish atomicity or authenticity against concurrent writers.
+
 ## 0.5.0
 
 Strict incremental XML/.rels preflight rejects DTD/entity declarations and malformed XML before workbook parsing. Pin defusedxml0.7.1 and require its openpyxl parser backend, preserving ZIP budgets and output/source contracts. Five new synthetic/CLI methods;27 product tests. Named-part policy and backend checks do not establish a hostile-document sandbox or stable-source protection.
