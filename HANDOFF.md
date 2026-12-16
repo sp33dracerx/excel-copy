@@ -1,5 +1,9 @@
 # Engineering handoff
 
+## Final content-type boundary audit, 2026-12-16 UTC
+
+Final source/test revision7f626a9968c4b69273cd0e5ab83a3c05bf6655af includes a raw ASCII extension check before lowercasing. A Unicode character that lowercases to ASCII must not enter the documented ASCII subset. Final blobs411038f20a546e05b641b0e049f0b23925407e66 and6f91ce20ddd7b0e84b2739a740a58df3716f299d match checked local bytes; all43 tests/actual CLI passed again. Four new methods retained, expanded invalid-media and Unicode fixtures. Earlier byte-corrected43/17 deployed run49893380153 published60786d2f8787c10c0b557240ba5cb31f37475642; that run predates this final ASCII narrowing. New final-byte hosted/deployed evidence belongs in current engineering-status after verification. Existing API/default/license/dependencies/pin and exact next relationship-Id task below remain authoritative. Lesson: validate original lexical input before normalization, as well as verify publication bytes.
+
 ## Authoritative continuation, content-type policy, 2026-12-16 UTC
 
 Optional --strict-content-types / strict_content_types=True is PUBLIC atc1a529e33e2d567149c35371ab43b96b974e5e88. Source88da6ac7c2dade41289dcbfdf82d81bfd6eaae45 and test80ac7b8a3645597642c24f25c27e6c8b40c8f41b match checked local bytes. Four new methods and all43 product/actual CLI0/2 tests passed in fresh /tmp/workbook46 venv with the three unchanged pins; pip check passed. Hosted CI evidence is recorded in current engineering-status after verification. README includes usage, exact supported subset, primary sources and limitations; changelog updated. No shared pin/workflow/dependency/license change.
