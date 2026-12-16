@@ -18,7 +18,7 @@ Use trusted local workbooks only. ZIP metadata budgets below and a 100000-cell r
 
 ## Verification and runtime
 
-Thirty-two synthetic behavioral tests include literal preservation, date/boolean values, sheet selection, source immutability, formula/error rejection, malformed input, bounds, concurrent output creation and actual CLI execution. Standalone CI installs pinned dependencies in a fresh environment and runs these tests. The shared hourly runtime now creates a fresh temporary virtual environment, installs these pinned requirements and executes the nonempty product suite. Failed installation, empty suites and test failures cannot pass. Deployed check evidence is in .agent/engineering-status.json.
+Thirty-nine synthetic behavioral tests include literal preservation, date/boolean values, sheet selection, source immutability, formula/error rejection, malformed input, bounds, concurrent output creation and actual CLI execution. Standalone CI installs pinned dependencies in a fresh environment and runs these tests. The shared hourly runtime now creates a fresh temporary virtual environment, installs these pinned requirements and executes the nonempty product suite. Failed installation, empty suites and test failures cannot pass. Deployed check evidence is in .agent/engineering-status.json.
 
 ## Sources and licensing
 
@@ -94,3 +94,28 @@ The source-byte limit is not a total RAM limit: the capture, buffers, parser and
 Five new regression methods failed before the implementation (three failures/two errors) and pass afterward; all32 product tests pass. Fixtures replace the path or retarget a POSIX symlink during validation, append during capture, check exact byte bounds/nonregular inputs and verify buffer cleanup. Real CLI checks exercise valid export and oversized rejection with no output. The POSIX symlink test does not establish cross-platform behavior.
 
 Primary API references reviewed2026-12-16: https://docs.python.org/3.12/library/io.html#io.BytesIO (memory buffer/close/seek), https://docs.python.org/3.12/library/os.html#os.fstat (descriptor metadata), https://docs.python.org/3.12/library/zipfile.html#zipfile.ZipFile (file-like input). Original policy/code, no upstream code/prose copied. Existing three dependency pins/licenses and project MIT remain unchanged. No credentials, data service, rate limits or upstream-data freshness claim.
+
+## Optional internal relationship policy
+
+Use the same pinned clean environment and add `--strict-relationships`:
+
+```sh
+python excel_copy.py source.xlsx result.xlsx --strict-relationships
+python -m unittest discover -s tests -v
+```
+
+Python APIs accept `copy_values(source, output, strict_relationships=True)` and `preflight(source, strict_relationships=True)`. The default is False, preserving prior syntax-only relationship handling. This additive option deliberately rejects some valid OPC packages. Strict-mode failures raise ValueError; CLI exits2 without output publication. Existing range/sheet flags, immutable source capture and hard-link no-clobber output remain.
+
+The existing bounded ZIP/XML stream pass now optionally validates every member ending in .rels (case-insensitive detection), including unused relationships. It uses a streaming event sink, not an XML tree or a second pathname read. Existing DTD/entity/external-declaration rejection, CRC and byte budgets apply before workbook loading. No target is opened, extracted or fetched by this validator.
+
+Supported relationship part names are exactly _rels/.rels for the package and parent/_rels/name.rels for an existing source part parent/name. The .rels suffix and _rels component must have that case. A source cannot itself be a relationship part. Root markup must be Relationships in the http://schemas.openxmlformats.org/package/2006/relationships namespace, with no root attributes. Direct Relationship children require exactly Id, Type, Target plus optional TargetMode; nested markup, extra attributes and non-whitespace text reject. Comments and whitespace are ignored by the parser. This is a narrow supported subset, not full OPC schema validation.
+
+Ids must match [A-Za-z_][A-Za-z0-9_.-]{0,127} and be unique within each relationship part. A shared10000-relationship budget covers the entire package. Type must be1..2048 non-whitespace printable ASCII characters; its URI syntax, registration and semantic suitability are not verified. Missing TargetMode defaults to Internal; only that exact value is accepted. External, unknown or differently cased modes reject, including legitimate external hyperlinks. No claim that ordinary default export previously fetched those links.
+
+Target is1..2048 unescaped ASCII letters, digits, underscore, dot, slash or hyphen. Percent escapes, Unicode, spaces, URI schemes, queries, fragments, backslashes and authority-style double-leading slashes are unsupported. A leading single slash starts at package root; otherwise resolution starts beside the source part, not beside its .rels file. Dot segments normalize; parent segments may move up but cannot escape package root. Empty components/trailing slash reject. Resolved targets must match an existing nondirectory member with exact case and cannot end in .rels. Relative and root paths from normal openpyxl-generated workbooks are tested. The validator does not follow a relationship graph recursively.
+
+Seven new synthetic methods cover root/source-relative/parent paths with three-byte parser feeds, missing/case-mismatched/escaping targets, unsupported modes/URI forms, duplicate Ids, markup/part naming, count-budget rejection and actual strict CLI success/exit2. New preflight regressions failed against the prior code; all39 product tests now pass, including source replacement/symlink capture, XML/ZIP budgets, literal/range and no-clobber checks. The count fixture patches the budget to0; it does not allocate10001 relationships. Default syntax-only acceptance is separately checked. These tests establish software behavior, not authentic or safe arbitrary documents.
+
+No validation of content types, workbook references to relationship Ids, required relationships, unreachable parts, signature/trust, target content or full OOXML schema. Nonstandard relationship parts not named .rels are outside detection. Existing parser/decompressor resource, central-directory allocation, capture race and hostile-filesystem limitations remain; attribute/string parsing occurs before application length checks. Trusted stable local workbooks only.
+
+Primary references reviewed2026-12-16: https://learn.microsoft.com/en-us/previous-versions/windows/desktop/opc/relationships-overview (relationship source/target/mode and sets), https://learn.microsoft.com/en-us/dotnet/api/system.io.packaging.packagerelationship.targeturi?view=netframework-4.8.1 (source-relative resolution), https://learn.microsoft.com/en-us/dotnet/api/system.io.packaging.packagepart.createrelationship?view=windowsdesktop-11.0 (root-relative internal targets, identifiers and relationship-target restrictions). These are API documentation references, not an assertion of complete standards conformance; linked standards were not copied. Original policy/code/fixtures under existing project MIT; no third-party prose/code or private workbooks redistributed. Pinned openpyxl3.1.5, et-xmlfile2.0.0, defusedxml0.7.1 and their existing MIT/MIT/PSF licenses unchanged. No new dependencies, credentials, source-data freshness or equipment integration.
