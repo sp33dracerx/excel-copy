@@ -27,3 +27,7 @@ Explicit bounded --range export with preserved coordinates and recomputed worksh
 ## 0.1.0
 
 Original non-destructive literal-value XLSX export, explicit sheet selection, formula/error rejection, atomic no-clobber output, eight synthetic tests and standalone read-only CI. Shared hourly product registration remains pending.
+
+## Optional content-type validation
+
+Add --strict-content-types and matching API keyword for conventional workbook/worksheet declaration checks over the existing captured bytes. Default behavior unchanged; reject duplicate/missing/mismatched declarations before loading. Four new synthetic/actual CLI methods;43 product tests. No full OPC conformance, authentication or hostile-resource sandbox claim.
