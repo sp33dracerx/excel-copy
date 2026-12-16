@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T20:12:11.865Z",
+  "checked_at": "2026-12-16T20:13:29.419Z",
   "status": "changed_verified",
-  "inspected_revision": "7f626a9968c4b69273cd0e5ab83a3c05bf6655af",
+  "inspected_revision": "200677357b931add13fb2247f501062f12abcc09",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -19,6 +19,11 @@
       "name": "final_ascii_audit",
       "result": "passed",
       "scope": "Reject original non-ASCII extensions before lowercasing;43 local product/CLI tests passed again and final public source/test hashes match. Prior43/17 runtime49893380153 predates this narrowing; final deployment follow-up pending."
+    },
+    {
+      "name": "final_hosted_and_deployed",
+      "result": "passed",
+      "scope": "Final-source hosted43 passed49893691074. Manual deployed49893963674 passed isolated three-pin install/43 products/17 harness and published200677357b931add13fb2247f501062f12abcc09. Actual repository receipt/exact-commit report blob2bfc1a6600e766206e780a31879f32a9b2338218 verified; engineering fresh changed_verified age41.05seconds, runtimechecked_no_change. No live or scheduled-continuity claim."
     }
   ],
   "source_freshness": {
@@ -28,7 +33,7 @@
     "scope": "Microsoft primary packaging/sheet documentation read; no workbook or upstream dataset fetched."
   },
   "evidence": {
-    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49856585961",
+    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49893963674",
     "workbook_export": {
       "commit": "2dd7bba6f71efbe1ee26ae10148123da0fcebbe5",
       "source_blob": "5ef941434f060fe9f537e0224dc72b2ba8f533b4",
@@ -85,14 +90,14 @@
       "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49856585961",
-      "publication_commit": "810e2396910b9bbf664537e0ad4981ee2f82a865",
-      "runtime_blob": "4ddc04e6c74737e24da10e0e3deb8bdc964dd896",
-      "checked_at": "2026-12-16T17:15:21.851536+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49893963674",
+      "publication_commit": "200677357b931add13fb2247f501062f12abcc09",
+      "runtime_blob": "2bfc1a6600e766206e780a31879f32a9b2338218",
+      "checked_at": "2026-12-16T20:12:52.916461+00:00",
       "status": "checked_no_change",
-      "product_tests": 39,
+      "product_tests": 43,
       "harness_tests": 17,
-      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-head bytes verified; isolated install exit0; manual dispatch."
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-commit report bytes verified; manual dispatch, isolated install exit0."
     },
     "source_snapshot": {
       "commit": "7188e9e71cd8ee24c3215f32c7550bf13ef5b44f",
@@ -173,7 +178,7 @@
   },
   "publication": {
     "scope": "Optional conventional content-type policy/tests/docs/handoff",
-    "verification": "Final raw-ASCII source/test bytes match checked local bytes; prior byte-corrected hosted43 and deployed43/17 passed. Final-byte CI/deployment follow-up evidence pending."
+    "verification": "Final source/test hashes match checked bytes; hosted43 and deployed43/17 plus isolated pinned install passed. Actual runtime receipt/exact-commit report verified. Three assigned checkpoints published/read; final workbook checkpoint read follows commit."
   },
   "unresolved_gaps": [
     "Optional conventional-path policy may reject valid OPC; no full schema/MIME/URI conformance.",
