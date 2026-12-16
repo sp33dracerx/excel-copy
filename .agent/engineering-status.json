@@ -23,6 +23,12 @@
       "name": "hosted_ci",
       "result": "passed",
       "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680038027"
+    },
+    {
+      "name": "fresh_deployed_runtime",
+      "result": "passed",
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680534082",
+      "scope": "Isolated dependencies and actual product suite passed; fresh engineering checkpoint consumed; runtime published checked_no_change"
     }
   ],
   "source_freshness": {
@@ -32,7 +38,7 @@
     "scope": "Official library documentation read; no workbook/customer data or external service queried"
   },
   "evidence": {
-    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49648388292",
+    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680534082",
     "workbook_export": {
       "commit": "2dd7bba6f71efbe1ee26ae10148123da0fcebbe5",
       "source_blob": "5ef941434f060fe9f537e0224dc72b2ba8f533b4",
@@ -58,8 +64,7 @@
   },
   "unresolved_gaps": [
     "Trusted local files only; dimension scan occurs before cell-limit rejection and is not a hostile-parser resource sandbox.",
-    "No COM, template fidelity or cross-platform filesystem validation.",
-    "Previous runtime report was over two hours old; refresh and independently verify actual execution."
+    "No COM, template fidelity or cross-platform filesystem validation."
   ],
   "next_task": "Review XML parser hardening and bounded enumeration with resource-failure tests; no hostile-file safety claim until verified.",
   "lessons": [
