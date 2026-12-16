@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+Strict incremental XML/.rels preflight rejects DTD/entity declarations and malformed XML before workbook parsing. Pin defusedxml0.7.1 and require its openpyxl parser backend, preserving ZIP budgets and output/source contracts. Five new synthetic/CLI methods;27 product tests. Named-part policy and backend checks do not establish a hostile-document sandbox or stable-source protection.
+
 ## 0.4.0
 
 Read all ZIP member streams before workbook parsing with bounded requests, per-member/aggregate returned-byte budgets and size/CRC comparisons. Five new synthetic/CLI methods; 22 product tests total. Returned stream consistency is not authenticity, unrestricted expansion validation or an XML sandbox.
