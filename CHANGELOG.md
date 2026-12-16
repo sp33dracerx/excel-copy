@@ -1,5 +1,9 @@
 # Changelog
 
+## Optional relationship checks
+
+Add --strict-relationships and matching keyword APIs for a bounded streaming internal-only relationship policy. Resolve source/root-relative targets, require existing exact-case members, reject external/unsupported URI forms and duplicate Ids, and enforce a shared relationship count budget. Defaults preserve prior behavior. Seven synthetic/CLI methods;39 product tests. No full OPC/OOXML schema or hostile-document guarantee.
+
 ## 0.6.0
 
 Capture one bounded source image in memory and use it for both ZIP/XML validation and workbook parsing. Reject observed descriptor metadata/length changes during capture; retain no-clobber output and existing budgets. Five new replacement/mutation/cleanup/CLI methods;32 product tests. Capture consistency does not establish atomicity or authenticity against concurrent writers.
