@@ -219,7 +219,7 @@ class _ContentTypesSink(_XMLSink):
         elif self.depth == 1:
             if tag == self.NS + 'Default' and set(attrs) == {'Extension', 'ContentType'}:
                 key = attrs['Extension'].lower()
-                if not re.fullmatch(r'[a-z0-9]{1,32}', key):
+                if not attrs['Extension'].isascii() or not re.fullmatch(r'[a-z0-9]{1,32}', key):
                     raise ValueError('unsupported content-type extension')
                 mapping = self.defaults
             elif tag == self.NS + 'Override' and set(attrs) == {'PartName', 'ContentType'}:
