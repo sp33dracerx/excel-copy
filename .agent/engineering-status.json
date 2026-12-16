@@ -1,27 +1,35 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T23:10:28.348Z",
-  "status": "checked_no_change",
-  "inspected_revision": "def551f43930410d51e96ae27216ce881b5f073d",
+  "checked_at": "2026-12-16T00:07:13.955Z",
+  "status": "changed_verified",
+  "inspected_revision": "fc4806ec517ceaf02ce6cd361f5fd30e9fff38e7",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "latest_hosted_ci",
+      "name": "product_tests",
       "result": "passed",
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49660533526",
-      "scope": "Recent checks inspected; no workbook product edits this run"
+      "tests": 11,
+      "includes": "Three failing-before range/dimension regressions, source immutability, no-clobber and actual CLI"
     },
     {
-      "name": "ownership_head_and_issue_inspection",
+      "name": "remote_source_test_bytes",
+      "result": "matched",
+      "blobs": {
+        "excel_copy.py": "910ccc7ea0f602fb472d5a7f27b2fba1922f6892",
+        "tests/test_excel_copy.py": "04b2301a9755c4d635626a612698a71466451ec3"
+      }
+    },
+    {
+      "name": "hosted_ci",
       "result": "passed",
-      "scope": "Owned non-archived head inspected; no open issues"
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680038027"
     }
   ],
   "source_freshness": {
-    "upstream_fetch": null,
     "measurement": null,
     "publication": null,
-    "scope": "static repository audit only; no external service queried"
+    "upstream_fetch": null,
+    "scope": "Official library documentation read; no workbook/customer data or external service queried"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49648388292",
@@ -36,21 +44,29 @@
       ],
       "review_date": "2026-12-15"
     },
-    "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e"
+    "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
+    "range_validation": {
+      "commit": "9371c83d2441645cd4dc5ef6977ea6c8a62aceae",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680038027",
+      "source": "https://openpyxl.readthedocs.io/en/stable/optimized.html",
+      "review_date": "2026-12-15"
+    }
   },
   "publication": {
-    "scope": "Engineering heartbeat only",
-    "verification": "Inspect exact-head checkpoint after commit"
+    "scope": "Source/tests/README/HANDOFF/changelog and engineering checkpoint",
+    "verification": "Checked source/test hashes matched remote bytes; hosted CI passed"
   },
   "unresolved_gaps": [
-    "No template fidelity, COM execution, formula evaluation, hostile-document sandbox or cross-platform filesystem validation.",
-    "Read-only worksheet dimension metadata can affect enumeration."
+    "Trusted local files only; dimension scan occurs before cell-limit rejection and is not a hostile-parser resource sandbox.",
+    "No COM, template fidelity or cross-platform filesystem validation.",
+    "Previous runtime report was over two hours old; refresh and independently verify actual execution."
   ],
-  "next_task": "Explicit range and strict worksheet-dimension validation with underreported-dimension and malformed-range fixtures; preserve source immutability and no-clobber guarantees.",
+  "next_task": "Review XML parser hardening and bounded enumeration with resource-failure tests; no hostile-file safety claim until verified.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
-    "Standalone CI success and separately pinned runtime deployment are independent acceptance gates."
+    "Standalone CI success and separately pinned runtime deployment are independent acceptance gates.",
+    "Read-only worksheet dimensions are supplied metadata; recompute actual bounds before claiming a complete sheet export."
   ],
   "task_graph": "Original export verified -> isolated dependency/product regressions passed -> shared runtime byte-verified -> five consumer pins verified -> deployed product checks passed",
   "attempts": {
