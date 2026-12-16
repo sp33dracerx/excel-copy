@@ -44,10 +44,12 @@ def _snapshot(source):
     return io.BytesIO(raw)
 
 
-def preflight(source, *, strict_relationships=False, strict_content_types=False):
+def preflight(source, *, strict_relationships=False, strict_content_types=False, strict_sheet_references=False):
     """Validate a bounded capture of a local path without exporting values."""
     with _snapshot(source) as captured:
-        _preflight_snapshot(captured, strict_relationships=strict_relationships)
+        _preflight_snapshot(captured, strict_relationships=strict_relationships or strict_sheet_references)
+        if strict_sheet_references:
+            _check_sheet_references(captured)
         if strict_content_types:
             _check_content_types(captured)
 
@@ -203,6 +205,60 @@ def _check_streams(archive, entries, *, strict_relationships=False):
                 raise ValueError('XML member rejected: ' + info.filename) from exc
 
 
+class _SheetReferenceSink(_XMLSink):
+    NS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+    RID = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id'
+
+    def __init__(self):
+        self.stack, self.references = [], set()
+
+    def start(self, tag, attrs):
+        if not self.stack and tag != self.NS + 'workbook':
+            raise ValueError('unsupported workbook root')
+        if tag == self.NS + 'sheet':
+            identifier = attrs.get(self.RID, '')
+            if self.stack != [self.NS + 'workbook', self.NS + 'sheets'] or not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_.-]{0,127}', identifier) or identifier in self.references:
+                raise ValueError('missing, duplicate or unsupported sheet relationship Id')
+            self.references.add(identifier)
+            if len(self.references) > MAX_RELATIONSHIPS:
+                raise ValueError('sheet reference budget exceeded')
+        if len(self.stack) >= 64:
+            raise ValueError('workbook XML nesting exceeds policy')
+        self.stack.append(tag)
+
+    def end(self, tag):
+        self.stack.pop()
+
+
+class _WorkbookLinksSink(_RelationshipSink):
+    def __init__(self, members):
+        super().__init__('xl/_rels/workbook.xml.rels', members, [0])
+        self.types = {}
+
+    def start(self, tag, attrs):
+        super().start(tag, attrs)
+        if self.depth == 2:
+            self.types[attrs['Id']] = attrs['Type']
+
+
+def _check_sheet_references(captured):
+    captured.seek(0)
+    with ZipFile(captured) as archive:
+        members = {i.filename for i in archive.infolist() if not i.is_dir()}
+        if not {'xl/workbook.xml', 'xl/_rels/workbook.xml.rels'} <= members:
+            raise ValueError('conventional workbook and relationships required')
+        sheets, links = _SheetReferenceSink(), _WorkbookLinksSink(members)
+        for name, sink in [('xl/workbook.xml', sheets), ('xl/_rels/workbook.xml.rels', links)]:
+            parser = XMLParser(target=sink, forbid_dtd=True, forbid_entities=True, forbid_external=True)
+            with archive.open(name) as stream:
+                for chunk in iter(lambda: stream.read(STREAM_CHUNK_BYTES), b''):
+                    parser.feed(chunk)
+            parser.close()
+        kind = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet'
+        if not sheets.references or any(links.types.get(identifier) != kind for identifier in sheets.references):
+            raise ValueError('missing or wrong-type worksheet relationship')
+
+
 class _ContentTypesSink(_XMLSink):
     """Original optional conventional-path policy, not full OPC validation."""
     NS = '{http://schemas.openxmlformats.org/package/2006/content-types}'
@@ -275,7 +331,7 @@ def bounds(value):
     return c1, r1, c2, r2
 
 
-def copy_values(source, output, *, sheet=None, cell_range=None, strict_relationships=False, strict_content_types=False):
+def copy_values(source, output, *, sheet=None, cell_range=None, strict_relationships=False, strict_content_types=False, strict_sheet_references=False):
     """Export one literal-only sheet to a new XLSX, preserving cell coordinates."""
     selected = bounds(cell_range) if cell_range is not None else None
     source, output = Path(source), Path(output)
@@ -286,7 +342,9 @@ def copy_values(source, output, *, sheet=None, cell_range=None, strict_relations
     if _xml_functions.fromstring is not _safe_fromstring or _xml_functions.iterparse is not _safe_iterparse:
         raise ValueError('openpyxl requires defusedxml backend without lxml; use the pinned clean environment')
     with _snapshot(source) as captured:
-        _preflight_snapshot(captured, strict_relationships=strict_relationships)
+        _preflight_snapshot(captured, strict_relationships=strict_relationships or strict_sheet_references)
+        if strict_sheet_references:
+            _check_sheet_references(captured)
         if strict_content_types:
             _check_content_types(captured)
         captured.seek(0)
@@ -343,9 +401,10 @@ def main():
     parser.add_argument('--range', dest='cell_range')
     parser.add_argument('--strict-relationships', action='store_true', help='require supported internal package relationships')
     parser.add_argument('--strict-content-types', action='store_true', help='require supported conventional workbook content types')
+    parser.add_argument('--strict-sheet-references', action='store_true', help='require supported workbook worksheet references and internal relationships')
     args = parser.parse_args()
     try:
-        result = copy_values(args.source, args.output, sheet=args.sheet, cell_range=args.cell_range, strict_relationships=args.strict_relationships, strict_content_types=args.strict_content_types)
+        result = copy_values(args.source, args.output, sheet=args.sheet, cell_range=args.cell_range, strict_relationships=args.strict_relationships, strict_content_types=args.strict_content_types, strict_sheet_references=args.strict_sheet_references)
     except Exception as exc:
         parser.exit(2, f'error: {exc}\n')
     print(json.dumps(result, sort_keys=True))
