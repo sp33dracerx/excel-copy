@@ -1,32 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T01:19:35.723Z",
+  "checked_at": "2026-12-16T02:13:38.531Z",
   "status": "checked_no_change",
-  "inspected_revision": "c0f1cda10b937c38e803ea7076dacf90eec2b0fa",
+  "inspected_revision": "29aee511cf1e5565a96415ff09e64a431108f8a7",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "latest_hosted_ci",
+      "name": "latest_ci",
       "result": "passed",
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680808628",
-      "scope": "Latest completed successful CI inspected; no workbook product edits this run"
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49691717800",
+      "scope": "Inspected latest standalone CI; no workbook implementation changes"
     },
     {
-      "name": "prior_deployed_runtime_inspection",
+      "name": "fresh_deployed_runtime",
       "result": "passed",
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680534082",
-      "checked_at": "2026-12-16T00:08:36.071612+00:00",
-      "scope": "Prior actual isolated venv/dependency/product checks exit0; report checked_no_change, not a new test execution"
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49699145192",
+      "scope": "Actual isolated venv/install/product checks exit0; published checked_no_change and fresh engineering checkpoint"
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "No external workbook data, documentation refresh or customer files used this run"
+    "scope": "No workbook or upstream domain-data refresh this run"
   },
   "evidence": {
-    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680534082",
+    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49699145192",
     "workbook_export": {
       "commit": "2dd7bba6f71efbe1ee26ae10148123da0fcebbe5",
       "source_blob": "5ef941434f060fe9f537e0224dc72b2ba8f533b4",
@@ -48,7 +47,7 @@
   },
   "publication": {
     "scope": "Engineering heartbeat only",
-    "verification": "Compare exact-head checkpoint after publication"
+    "verification": "Exact-head read after commit"
   },
   "unresolved_gaps": [
     "Trusted local files only; dimension scan occurs before cell-limit rejection and is not a hostile-parser resource sandbox.",
