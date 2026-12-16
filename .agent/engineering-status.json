@@ -1,39 +1,40 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T04:17:05.822Z",
+  "checked_at": "2026-12-16T05:13:57.949Z",
   "status": "changed_verified",
-  "inspected_revision": "174937522f2aa92de956d98eb8780264a2a0aa85",
+  "inspected_revision": "df4b7ccd1609ce25b4fa1a4bfbf1d38c8b0f6f5d",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "product_and_cli",
+      "name": "workbook_product_tests",
       "result": "passed",
-      "tests": 17,
-      "scope": "Six new preflight methods; source immutability, no-clobber and actual CLI"
+      "tests": 22,
+      "scope": "Five new stream methods failed before implementation; corrupt ZIP, bounded instrumented readers, CRC/size errors, source preservation and actual CLI success/error"
     },
     {
-      "name": "fresh_local_venv",
+      "name": "pinned_environment",
       "result": "passed",
-      "scope": "Pinned openpyxl3.1.5/et-xmlfile2.0.0 installed;17 tests passed"
+      "scope": "Existing venv openpyxl3.1.5 et-xmlfile2.0.0; no dependency change or new install claimed"
     },
     {
       "name": "public_source_test_bytes",
       "result": "matched",
       "blobs": {
-        "excel_copy.py": "74687e2c56ab3cfe5d78fb98bf5f3f7e9954e8b0",
-        "tests/test_zip_preflight.py": "a32cc8af757cdd9a773f865409ec35332bd8dcaa"
+        "excel_copy.py": "85776e76c21daaa183ab637721b79e32a4a752f4",
+        "tests/test_zip_streams.py": "4ded7ddda73d9ce68dc838256dec7bcf1f67cbee"
       }
     },
     {
       "name": "hosted_ci",
       "result": "passed",
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49716092809"
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49724239120"
     },
     {
-      "name": "fresh_deployed_runtime",
+      "name": "prior_runtime_inspection",
       "result": "passed",
       "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49716253541",
-      "scope": "Actual isolated install/product checks exit0; runtime checked_no_change"
+      "checked_at": "2026-12-16T04:12:19.837213+00:00",
+      "scope": "Prior isolated install/product checks passed and engineering fresh; not new execution of22-test feature suite"
     }
   ],
   "source_freshness": {
@@ -41,7 +42,7 @@
     "publication": null,
     "upstream_fetch": null,
     "document_review_date": "2026-12-16",
-    "scope": "Official technical guidance reviewed; synthetic archives only, no operational data"
+    "scope": "Primary stream guidance reviewed; synthetic fixtures only, no customer/operational data"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49716253541",
@@ -73,28 +74,39 @@
       ],
       "review_date": "2026-12-16",
       "limit": "Retrieved openpyxl docs3.1.3 differ from installed3.1.5"
+    },
+    "zip_stream_checks": {
+      "commit": "df4b7ccd1609ce25b4fa1a4bfbf1d38c8b0f6f5d",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49724239120",
+      "sources": [
+        "https://docs.python.org/3.12/library/zipfile.html",
+        "https://raw.githubusercontent.com/python/cpython/3.12/Lib/zipfile/__init__.py"
+      ],
+      "review_date": "2026-12-16",
+      "limit": "CPython3.12 branch is moving; returned data constrained by declared length"
     }
   },
   "publication": {
-    "scope": "Metadata preflight, tests, README/changelog/handoff/checkpoint",
-    "verification": "Source/test blobs matched and CI passed; exact-head docs/status read follows"
+    "scope": "Stream checks/tests/README/changelog/handoffs and checkpoint",
+    "verification": "Source/test hashes matched and hosted CI passed; final metadata exact-head reads follow"
   },
   "unresolved_gaps": [
-    "Declared sizes are metadata, not verified inflated bytes/CRC; central directory parsed before count check.",
-    "No XML entity/resource sandbox, source-change race protection, COM/template or cross-platform guarantee."
+    "Returned-byte/CRC checks do not prove full underlying compressed-payload expansion or authenticity.",
+    "No XML/entity or decompressor CPU-memory sandbox, central-directory allocation budget or source-change race protection."
   ],
-  "next_task": "Streamed ZIP validation before openpyxl with per-member/aggregate actual-read byte budgets, CRC error propagation, synthetic corrupt payload/size fixtures and bounded chunks; preserve source/no-clobber; review official stream semantics. No XML sandbox/authenticity claim.",
+  "next_task": "Maintain workbook limits; engineering rotates to infrastructure-toolkit offline cgminer SUMMARY fixture normalization after official API/unit/rights review. No network access or guessed missing metrics.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
     "Standalone CI success and separately pinned runtime deployment are independent acceptance gates.",
     "Read-only worksheet dimensions are supplied metadata; recompute actual bounds before claiming a complete sheet export.",
-    "Declared ZIP metadata budgets do not establish actual expansion bounds or XML parser safety."
+    "Declared ZIP metadata budgets do not establish actual expansion bounds or XML parser safety.",
+    "ZipExtFile limits returned data by declared size; counting returned bytes and CRC consistency cannot authenticate full underlying compressed content."
   ],
-  "task_graph": "recover -> primary ZIP semantics -> bounded policy -> failing fixtures ->17 tests/CLI and fresh venv -> public hashes/CI -> deployed report -> handoff",
+  "task_graph": "recover -> official ZipExtFile semantics -> failing corrupt/size fixtures -> bounded reader ->22 tests and CLI -> public hashes/CI -> durable handoff",
   "attempts": {
     "implementation": 1,
     "connector_publication": 1,
-    "browser_publication": "succeeded with transient navigation/editor recovery"
+    "browser_publication": "succeeded after one transient editor timeout recovery"
   }
 }
