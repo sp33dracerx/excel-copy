@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T17:13:49.558Z",
+  "checked_at": "2026-12-16T17:17:06.990Z",
   "status": "checked_no_change",
-  "inspected_revision": "16287604523d4a56209d132c23442f3ae7aaf98a",
+  "inspected_revision": "810e2396910b9bbf664537e0ad4981ee2f82a865",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -11,9 +11,9 @@
       "scope": "Fresh owned head/AGENTS/checkpoint/issues/recent CI inspected; no source edits, new local workbook tests or dependency installation this run."
     },
     {
-      "name": "runtime_boundary",
-      "result": "recorded_prior",
-      "scope": "Existing ledger16:13UTC isolated install/39 product/17 harness evidence is prior execution; no new execution claimed."
+      "name": "deployed_runtime",
+      "result": "passed",
+      "scope": "Fresh17:15UTC manual run49856585961 passed isolated venv/pinned install/39 products/17 harness. Actual repository publication receipt/exact-head report bytes inspected; fresh engineering, overall checked_no_change. No new local install/tests or scheduled continuity claim."
     }
   ],
   "source_freshness": {
@@ -80,14 +80,14 @@
       "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49843049344",
-      "publication_commit": "312117e4d3b99368f5623a4d527dfc8027bedc03",
-      "runtime_blob": "f8eadfa5f71043062126662ad5dfc6bb2cf5354c",
-      "checked_at": "2026-12-16T16:13:36.871086+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49856585961",
+      "publication_commit": "810e2396910b9bbf664537e0ad4981ee2f82a865",
+      "runtime_blob": "4ddc04e6c74737e24da10e0e3deb8bdc964dd896",
+      "checked_at": "2026-12-16T17:15:21.851536+00:00",
       "status": "checked_no_change",
       "product_tests": 39,
       "harness_tests": 17,
-      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-head bytes inspected; isolated install exit0."
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-head bytes verified; isolated install exit0; manual dispatch."
     },
     "source_snapshot": {
       "commit": "7188e9e71cd8ee24c3215f32c7550bf13ef5b44f",
@@ -152,7 +152,7 @@
   },
   "publication": {
     "scope": "Operational engineering checkpoint only",
-    "verification": "Narrow fresh edit; exact public read follows commit."
+    "verification": "Fresh deployed report and actual publication receipt inspected; final checkpoint public read follows commit."
   },
   "unresolved_gaps": [
     "Capture metadata is not atomicity/authenticity; concurrent writers can escape detection or produce mixed bytes.",
