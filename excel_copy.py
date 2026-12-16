@@ -23,6 +23,7 @@ MAX_MEMBER_BYTES = 10_000_000
 MAX_TOTAL_BYTES = 20_000_000
 MAX_COMPRESSED_BYTES = 20_000_000
 STREAM_CHUNK_BYTES = 65_536
+MAX_RELATIONSHIPS = 10000
 
 
 def _snapshot(source):
@@ -43,13 +44,13 @@ def _snapshot(source):
     return io.BytesIO(raw)
 
 
-def preflight(source):
+def preflight(source, *, strict_relationships=False):
     """Validate a bounded capture of a local path without exporting values."""
     with _snapshot(source) as captured:
-        _preflight_snapshot(captured)
+        _preflight_snapshot(captured, strict_relationships=strict_relationships)
 
 
-def _preflight_snapshot(source):
+def _preflight_snapshot(source, *, strict_relationships=False):
     """Validate the same in-memory bytes later supplied to workbook parsing."""
     with ZipFile(source) as archive:
         entries = archive.infolist()
@@ -77,7 +78,10 @@ def _preflight_snapshot(source):
             compressed += info.compress_size
             if total > MAX_TOTAL_BYTES or compressed > MAX_COMPRESSED_BYTES:
                 raise ValueError('declared ZIP totals exceed 20000000 bytes')
-        _check_streams(archive, entries)
+        if strict_relationships:
+            _check_streams(archive, entries, strict_relationships=True)
+        else:
+            _check_streams(archive, entries)
 
 
 class _XMLSink:
@@ -95,13 +99,82 @@ class _XMLSink:
         return None
 
 
-def _check_streams(archive, entries):
+class _RelationshipSink(_XMLSink):
+    """Strict internal-only package policy, not complete OPC schema validation."""
+    NS = '{http://schemas.openxmlformats.org/package/2006/relationships}'
+
+    def __init__(self, name, members, budget):
+        self.members, self.budget = members, budget
+        self.depth, self.ids = 0, set()
+        if name == '_rels/.rels':
+            self.base = []
+        else:
+            parts = name.split('/')
+            if len(parts) < 2 or parts[-2] != '_rels' or not name.endswith('.rels'):
+                raise ValueError('unsupported relationship part name')
+            source = '/'.join(parts[:-2] + [parts[-1][:-5]])
+            if source not in members or source.casefold().endswith('.rels'):
+                raise ValueError('relationship source part is missing or unsupported')
+            self.base = parts[:-2]
+
+    def start(self, tag, attrs):
+        if self.depth == 0:
+            if tag != self.NS + 'Relationships' or attrs:
+                raise ValueError('unsupported Relationships root')
+        elif self.depth == 1:
+            if tag != self.NS + 'Relationship' or not {'Id','Type','Target'} <= set(attrs) or set(attrs) - {'Id','Type','Target','TargetMode'}:
+                raise ValueError('unsupported Relationship fields')
+            identifier = attrs['Id']
+            if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_.-]{0,127}', identifier) or identifier in self.ids:
+                raise ValueError('invalid or duplicate relationship Id')
+            self.ids.add(identifier)
+            self.budget[0] += 1
+            if self.budget[0] > MAX_RELATIONSHIPS:
+                raise ValueError('relationship count exceeds budget')
+            kind = attrs['Type']
+            if not kind or len(kind) > 2048 or any(ord(c) <= 32 or ord(c) >= 127 for c in kind):
+                raise ValueError('unsupported relationship Type')
+            if attrs.get('TargetMode', 'Internal') != 'Internal':
+                raise ValueError('only Internal relationships are supported')
+            target = attrs['Target']
+            if not re.fullmatch(r'[A-Za-z0-9_./-]{1,2048}', target) or target.startswith('//'):
+                raise ValueError('unsupported relationship target URI')
+            resolved = [] if target.startswith('/') else list(self.base)
+            for part in target.lstrip('/').split('/'):
+                if not part:
+                    raise ValueError('empty relationship path component')
+                if part == '..':
+                    if not resolved:
+                        raise ValueError('relationship target escapes package root')
+                    resolved.pop()
+                elif part != '.':
+                    resolved.append(part)
+            dest = '/'.join(resolved)
+            if dest not in self.members or dest.casefold().endswith('.rels'):
+                raise ValueError('relationship target is missing or unsupported')
+        else:
+            raise ValueError('nested relationship markup is unsupported')
+        self.depth += 1
+
+    def end(self, tag):
+        self.depth -= 1
+
+    def data(self, text):
+        if text.strip():
+            raise ValueError('relationship text is unsupported')
+
+
+def _check_streams(archive, entries, *, strict_relationships=False):
     """Count returned bytes and compare CRC/size; never retain whole members."""
     total = 0
+    members = {getattr(info, 'filename', '') for info in entries
+               if getattr(info, 'filename', '') and not info.filename.endswith('/')}
+    budget = [0]
     for info in entries:
         count = crc = 0
         name = getattr(info, "filename", "").casefold()
-        parser = XMLParser(target=_XMLSink(), forbid_dtd=True, forbid_entities=True, forbid_external=True) if name.endswith((".xml", ".rels")) else None
+        sink = _RelationshipSink(info.filename, members, budget) if strict_relationships and name.endswith('.rels') else _XMLSink()
+        parser = XMLParser(target=sink, forbid_dtd=True, forbid_entities=True, forbid_external=True) if name.endswith((".xml", ".rels")) else None
         with archive.open(info) as stream:
             while True:
                 # A one-byte sentinel distinguishes exact-budget EOF from excess.
@@ -137,7 +210,7 @@ def bounds(value):
     return c1, r1, c2, r2
 
 
-def copy_values(source, output, *, sheet=None, cell_range=None):
+def copy_values(source, output, *, sheet=None, cell_range=None, strict_relationships=False):
     """Export one literal-only sheet to a new XLSX, preserving cell coordinates."""
     selected = bounds(cell_range) if cell_range is not None else None
     source, output = Path(source), Path(output)
@@ -148,7 +221,7 @@ def copy_values(source, output, *, sheet=None, cell_range=None):
     if _xml_functions.fromstring is not _safe_fromstring or _xml_functions.iterparse is not _safe_iterparse:
         raise ValueError('openpyxl requires defusedxml backend without lxml; use the pinned clean environment')
     with _snapshot(source) as captured:
-        _preflight_snapshot(captured)
+        _preflight_snapshot(captured, strict_relationships=strict_relationships)
         captured.seek(0)
         return _export_snapshot(captured, output, sheet=sheet, selected=selected)
 
@@ -201,9 +274,10 @@ def main():
     parser.add_argument('output')
     parser.add_argument('--sheet')
     parser.add_argument('--range', dest='cell_range')
+    parser.add_argument('--strict-relationships', action='store_true', help='require supported internal package relationships')
     args = parser.parse_args()
     try:
-        result = copy_values(args.source, args.output, sheet=args.sheet, cell_range=args.cell_range)
+        result = copy_values(args.source, args.output, sheet=args.sheet, cell_range=args.cell_range, strict_relationships=args.strict_relationships)
     except Exception as exc:
         parser.exit(2, f'error: {exc}\n')
     print(json.dumps(result, sort_keys=True))
