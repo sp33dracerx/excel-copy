@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T21:12:49.327Z",
+  "checked_at": "2026-12-16T21:15:07.849Z",
   "status": "changed_verified",
-  "inspected_revision": "a892ddebe4c86943027cf4e17c91bbcbfd5b998b",
+  "inspected_revision": "628ef03824e2169cdbb227f9fff229ef10787679",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -16,9 +16,9 @@
       "scope": "47 product tests including4 new methods/actual CLI0/2 passed first functional run in existing pinned environment; pip check passed. Public source/test hashes match checked bytes; hosted47 passed49905823242."
     },
     {
-      "name": "runtime_freshness",
-      "result": "partial",
-      "scope": "Inspected workbook20:12/toolkit19:14/inventory19:01UTC reports; inventory older than2hours, no new domain checks inferred. Fresh execution follow-up pending."
+      "name": "fresh_deployed_runtime",
+      "result": "passed",
+      "scope": "Manual run49906418727 passed47 products/17 harness and published628ef03824e2169cdbb227f9fff229ef10787679. Actual repository receipt/exact-commit report bytes verified. Fresh engineering; runtime checked_no_change. Workbook isolated pinned install passed where applicable. No scheduled-event continuity, upstream freshness or live validation claim."
     }
   ],
   "source_freshness": {
@@ -28,7 +28,7 @@
     "scope": "Microsoft workbook/sheet reference guidance reviewed; no upstream dataset/private workbook fetched."
   },
   "evidence": {
-    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49893963674",
+    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
     "workbook_export": {
       "commit": "2dd7bba6f71efbe1ee26ae10148123da0fcebbe5",
       "source_blob": "5ef941434f060fe9f537e0224dc72b2ba8f533b4",
@@ -85,14 +85,14 @@
       "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49893963674",
-      "publication_commit": "200677357b931add13fb2247f501062f12abcc09",
-      "runtime_blob": "2bfc1a6600e766206e780a31879f32a9b2338218",
-      "checked_at": "2026-12-16T20:12:52.916461+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
+      "publication_commit": "628ef03824e2169cdbb227f9fff229ef10787679",
+      "runtime_blob": "a4b69c7cf47426b72dcb53ec897edf60403f8235",
+      "checked_at": "2026-12-16T21:14:16.457032+00:00",
       "status": "checked_no_change",
-      "product_tests": 43,
+      "product_tests": 47,
       "harness_tests": 17,
-      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-commit report bytes verified; manual dispatch, isolated install exit0."
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-commit report verified; manual dispatch."
     },
     "source_snapshot": {
       "commit": "7188e9e71cd8ee24c3215f32c7550bf13ef5b44f",
@@ -189,7 +189,7 @@
   },
   "publication": {
     "scope": "Optional worksheet reference validation/tests/docs/handoff",
-    "verification": "Public checked source/test hashes and hosted47 verified; fresh deployed47 follow-up pending, previous receipts retained with actual timestamps."
+    "verification": "Public source/test hashes and hosted47 workbook capability verified. Fresh assigned runtime reports passed products/harness and actual receipts/exact-commit bytes verified; toolkit partial solely separate missing threat-intel checkpoint. Final public checkpoint read follows commit."
   },
   "unresolved_gaps": [
     "Worksheet-only conventional path/namespace policy; may reject valid OPC.",
