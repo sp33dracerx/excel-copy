@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+ZIP metadata preflight before workbook parsing: fixed file/member/declared-size budgets, encryption-bit and ambiguous-name rejection. Six new synthetic/CLI methods; all 17 product tests pass. Metadata policy does not establish actual expansion or hostile-XML safety.
+
 ## 0.2.0
 
 Explicit bounded --range export with preserved coordinates and recomputed worksheet dimensions. Full-sheet export rejects missing/underreported dimensions. Three failing-before regressions added; 11 product tests pass. No source overwrite, dependency or license changes.
