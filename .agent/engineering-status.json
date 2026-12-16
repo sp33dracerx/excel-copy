@@ -1,36 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T12:19:40.079Z",
+  "checked_at": "2026-12-16T13:14:48.490Z",
   "status": "changed_verified",
-  "inspected_revision": "2f1691d5f038ed3efe4893a0c7230931ef623ba8",
+  "inspected_revision": "7188e9e71cd8ee24c3215f32c7550bf13ef5b44f",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five owned nonarchived heads/latest CI/issues inspected; assigned repos no issues/latest failures; other owners preserved."
+      "scope": "Five fresh owned nonarchived heads/latest successful CI/issues inspected; assigned repos no issues/latest failures; other owners preserved."
     },
     {
       "name": "workbook_product",
       "result": "passed",
-      "tests": 27,
-      "scope": "Fresh venv installed all3 pins, pip check, five new methods and real CLI0/2; exact published bytes rerun locally."
+      "tests": 32,
+      "scope": "Five new methods failed before3 failures/2 errors; all32 passed after; actual CLI0/2; existing pinned venv, no fresh install claim."
     },
     {
       "name": "published_bytes",
       "result": "passed",
-      "scope": "Source, requirements and both changed tests match checked bytes."
+      "scope": "Source and new tests match locally checked bytes."
     },
     {
       "name": "hosted_feature_ci",
       "result": "passed",
-      "tests": 27,
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49794139644"
-    },
-    {
-      "name": "deployed_runtime",
-      "result": "passed",
-      "scope": "Fresh environment/install checks exit0;27 product/17 harness tests; actual publication receipt and report bytes verified."
+      "tests": 32,
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49804785933"
     }
   ],
   "source_freshness": {
@@ -38,8 +33,8 @@
     "publication": null,
     "upstream_fetch": null,
     "source_review_date_utc": "2026-12-16",
-    "source_revision": "defusedxml v0.7.1; installed openpyxl3.1.5",
-    "scope": "Primary parser API/license reviewed; no domain-data refresh."
+    "source_revision": "Python3.12 API documentation",
+    "scope": "Primary BytesIO/fstat/ZipFile semantics reviewed; no data API or upstream data refresh."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49794824421",
@@ -108,18 +103,32 @@
       "harness_tests": 17,
       "dependency_install": "Fresh venv installed all3 pinned distributions successfully",
       "publication_receipt": "Actual repository VERIFIED_PUBLICATION log receipt and exact-commit report bytes inspected; engineering changed_verified fresh age88seconds."
+    },
+    "source_snapshot": {
+      "commit": "7188e9e71cd8ee24c3215f32c7550bf13ef5b44f",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49804785933",
+      "blobs": {
+        "excel_copy.py": "ecfdc735d8366e96d29981931a8d87b75dcc33b4",
+        "tests/test_snapshot.py": "22218c22478a553fee2f04a54a906f238ae7d3ac"
+      },
+      "sources": [
+        "https://docs.python.org/3.12/library/io.html#io.BytesIO",
+        "https://docs.python.org/3.12/library/os.html#os.fstat",
+        "https://docs.python.org/3.12/library/zipfile.html#zipfile.ZipFile"
+      ],
+      "review_date": "2026-12-16"
     }
   },
   "publication": {
-    "scope": "Verified XML policy/code/tests/dependency plus engineering checkpoint",
-    "verification": "Core published hashes and hosted27 passed; all three assigned checkpoints exact-head read; workbook fresh deployed install/product/harness checks and publication receipt/report verified. Final ledger read follows commit."
+    "scope": "Verified bounded snapshot code/tests and engineering checkpoint",
+    "verification": "Source/test hashes and hosted32 passed; final metadata read follows commit; fresh deployed runtime follow-up pending."
   },
   "unresolved_gaps": [
-    "Returned-byte/CRC checks do not establish full compressed expansion or authenticity.",
-    "No parser/decompressor resource sandbox, central-directory allocation budget or source-change race protection.",
-    "Named XML/.rels preflight does not validate OOXML schemas/relationships/nonstandard member extensions; separate defusedxml backend identity is enforced."
+    "Capture metadata is not atomicity/authenticity; concurrent writers can escape detection or produce mixed bytes.",
+    "Special-file/path races and blocking I/O are not contained; regular descriptor check occurs after open.",
+    "Raw capture bound is not total RAM/CPU containment; ZIP expansion/schema/relationship/backend limits remain documented."
   ],
-  "next_task": "Read the excel-copy source once into a bounded private snapshot used for both preflight and workbook parsing; synthetic source-replacement/mutation tests; retain no-clobber output and document snapshot/authenticity limits.",
+  "next_task": "Implement an offline relay-event CSV timeline normalizer with explicit source/event/UTC timestamp fields, deterministic ordering and duplicate handling; original synthetic fixtures and actual CLI tests; no protection-setting recommendations or event-authenticity claims.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
@@ -127,12 +136,13 @@
     "Read-only worksheet dimensions are supplied metadata; recompute actual bounds before claiming a complete sheet export.",
     "Declared ZIP metadata budgets do not establish actual expansion bounds or XML parser safety.",
     "ZipExtFile limits returned data by declared size; counting returned bytes and CRC consistency cannot authenticate full underlying compressed content.",
-    "Optional backends can bypass installed parser defenses; require observed safe entry points and keep source consistency separate."
+    "Optional backends can bypass installed parser defenses; require observed safe entry points and keep source consistency separate.",
+    "One captured image links validation with parsing; metadata observations do not authenticate concurrently written source bytes."
   ],
-  "task_graph": "recover -> primary parser/license -> failing XML fixtures -> strict handlers/backend ->27 tests/CLI -> public hashes/CI -> fresh deployed install/product receipt -> durable handoff",
+  "task_graph": "recover -> primary stream/descriptor semantics -> failing source replacement fixtures -> bounded snapshot ->32 tests/CLI -> hashes/hosted CI -> fresh runtime receipts -> handoff",
   "attempts": {
     "implementation": 1,
     "connector_publication": 1,
-    "browser_publication": "Authorized signed-in publication; Unicode-equivalent published test bytes rerun locally."
+    "browser_publication": "Authorized signed-in source/test publication and byte verification."
   }
 }
