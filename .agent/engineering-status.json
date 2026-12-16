@@ -1,36 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T20:13:29.419Z",
+  "checked_at": "2026-12-16T21:12:49.327Z",
   "status": "changed_verified",
-  "inspected_revision": "200677357b931add13fb2247f501062f12abcc09",
+  "inspected_revision": "a892ddebe4c86943027cf4e17c91bbcbfd5b998b",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five current owned nonarchived heads/instructions/checkpoints/issues/latest CI inspected; no assigned issues/latest failures. ERCOT issue1 and stale queue checkpoint stay with owner."
+      "scope": "Five current owned nonarchived heads/instructions/checkpoints/issues/latest CI inspected; no assigned issues/failures; ERCOT issue1 and stale queue domain remain owner scope."
     },
     {
-      "name": "content_types",
+      "name": "sheet_references",
       "result": "passed",
-      "scope": "Fresh three-pin venv install/pip check and43 product tests passed, including4 new methods and actual CLI0/2, input immutability/no-clobber. Corrected public source/test hashes match checked bytes."
+      "scope": "47 product tests including4 new methods/actual CLI0/2 passed first functional run in existing pinned environment; pip check passed. Public source/test hashes match checked bytes; hosted47 passed49905823242."
     },
     {
-      "name": "final_ascii_audit",
-      "result": "passed",
-      "scope": "Reject original non-ASCII extensions before lowercasing;43 local product/CLI tests passed again and final public source/test hashes match. Prior43/17 runtime49893380153 predates this narrowing; final deployment follow-up pending."
-    },
-    {
-      "name": "final_hosted_and_deployed",
-      "result": "passed",
-      "scope": "Final-source hosted43 passed49893691074. Manual deployed49893963674 passed isolated three-pin install/43 products/17 harness and published200677357b931add13fb2247f501062f12abcc09. Actual repository receipt/exact-commit report blob2bfc1a6600e766206e780a31879f32a9b2338218 verified; engineering fresh changed_verified age41.05seconds, runtimechecked_no_change. No live or scheduled-continuity claim."
+      "name": "runtime_freshness",
+      "result": "partial",
+      "scope": "Inspected workbook20:12/toolkit19:14/inventory19:01UTC reports; inventory older than2hours, no new domain checks inferred. Fresh execution follow-up pending."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": "2026-12-16",
-    "scope": "Microsoft primary packaging/sheet documentation read; no workbook or upstream dataset fetched."
+    "scope": "Microsoft workbook/sheet reference guidance reviewed; no upstream dataset/private workbook fetched."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49893963674",
@@ -174,18 +169,34 @@
       "review_date": "2026-12-16",
       "live_validation": false,
       "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49893691074"
+    },
+    "sheet_references": {
+      "commit": "a892ddebe4c86943027cf4e17c91bbcbfd5b998b",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49905823242",
+      "blobs": {
+        "excel_copy.py": "25c78dadd78b30c436b3f789b705b06cc6423c9c",
+        "tests/test_sheet_references.py": "68d1a13087de47d7403ad962e5bf33a9398bfc0d"
+      },
+      "product_tests": 47,
+      "new_methods": 4,
+      "sources": [
+        "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-sheets",
+        "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/structure-of-a-spreadsheetml-document"
+      ],
+      "review_date": "2026-12-16",
+      "live_validation": false
     }
   },
   "publication": {
-    "scope": "Optional conventional content-type policy/tests/docs/handoff",
-    "verification": "Final source/test hashes match checked bytes; hosted43 and deployed43/17 plus isolated pinned install passed. Actual runtime receipt/exact-commit report verified. Three assigned checkpoints published/read; final workbook checkpoint read follows commit."
+    "scope": "Optional worksheet reference validation/tests/docs/handoff",
+    "verification": "Public checked source/test hashes and hosted47 verified; fresh deployed47 follow-up pending, previous receipts retained with actual timestamps."
   },
   "unresolved_gaps": [
-    "Optional conventional-path policy may reject valid OPC; no full schema/MIME/URI conformance.",
-    "Relationship-Id reference consistency and other part-type semantics remain unverified.",
-    "Existing decompressor/parser CPU-memory and hostile-resource sandbox limits remain."
+    "Worksheet-only conventional path/namespace policy; may reject valid OPC.",
+    "No target-root/schema/content authentication or complete graph/alias validation.",
+    "Existing parser/decompressor and hostile-resource sandbox limits remain."
   ],
-  "next_task": "Audit workbook sheet relationship-Id references against workbook relationships under the optional strict policy; add missing/duplicate/wrong-type synthetic fixtures and actual CLI checks, preserving source capture, XML/ZIP limits, content-type checks and no-clobber export. No full OPC conformance claim.",
+  "next_task": "Implement an offline Modbus read-batch planner over the existing validated point map with explicit register-span/gap policy, deterministic grouping and no point split; verify official protocol limits and add synthetic/actual CLI tests. No network polling or device writes.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
@@ -197,13 +208,13 @@
     "One captured image links validation with parsing; metadata observations do not authenticate concurrently written source bytes.",
     "Resolve targets relative to source parts, not relationship-part directories; compatibility-restricting validation belongs behind an explicit option.",
     "CI passing cannot replace exact checked-byte publication verification; preserve literal regex text during transfer.",
-    "Validate original lexical input before case normalization."
+    "Validate original lexical input before case normalization.",
+    "Relationship records and workbook references require separate consistency checks."
   ],
   "task_graph": "recover -> primary packaging semantics -> failing fixtures -> optional event sink ->39 tests/CLI -> public hashes/CI -> runtime receipts -> handoff",
   "attempts": {
-    "connector": "403 once, no identical retry.",
-    "environment": "Initial imports failed missing defusedxml; fresh venv installed unchanged pins, pip check and43 tests passed.",
-    "publication": "Byte comparison caught JS text replacement changing MIME regex; corrected and added invalid-media fixture; final43 and public hashes passed.",
-    "browser": "Authorized signed-in UI; plugin unavailable/CLI unauthenticated."
+    "connector": "403 once; no identical retry.",
+    "implementation": "First functional47 passed; no repair.",
+    "browser": "Authorized signed-in UI publishing; plugin unavailable and CLI unauthenticated."
   }
 }
