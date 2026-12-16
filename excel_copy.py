@@ -1,5 +1,6 @@
 """Offline literal-value XLSX export. Never calculates formulas or edits inputs."""
 import argparse
+import binascii
 import json
 from pathlib import Path
 import tempfile
@@ -15,10 +16,11 @@ MAX_MEMBERS = 1000
 MAX_MEMBER_BYTES = 10_000_000
 MAX_TOTAL_BYTES = 20_000_000
 MAX_COMPRESSED_BYTES = 20_000_000
+STREAM_CHUNK_BYTES = 65_536
 
 
 def preflight(source):
-    """Check ZIP metadata only; no extraction, inflation or hostile-XML guarantee."""
+    """Check ZIP metadata and returned streams; no hostile-XML guarantee."""
     if Path(source).stat().st_size > MAX_ARCHIVE_BYTES:
         raise ValueError('archive exceeds 20000000-byte file limit')
     with ZipFile(source) as archive:
@@ -47,6 +49,28 @@ def preflight(source):
             compressed += info.compress_size
             if total > MAX_TOTAL_BYTES or compressed > MAX_COMPRESSED_BYTES:
                 raise ValueError('declared ZIP totals exceed 20000000 bytes')
+        _check_streams(archive, entries)
+
+
+def _check_streams(archive, entries):
+    """Count returned bytes and compare CRC/size; never retain whole members."""
+    total = 0
+    for info in entries:
+        count = crc = 0
+        with archive.open(info) as stream:
+            while True:
+                # A one-byte sentinel distinguishes exact-budget EOF from excess.
+                size = min(STREAM_CHUNK_BYTES, MAX_MEMBER_BYTES-count+1, MAX_TOTAL_BYTES-total+1)
+                chunk = stream.read(size)
+                if not chunk:
+                    break
+                count += len(chunk)
+                total += len(chunk)
+                if count > MAX_MEMBER_BYTES or total > MAX_TOTAL_BYTES:
+                    raise ValueError('returned ZIP stream bytes exceed budget')
+                crc = binascii.crc32(chunk, crc)
+        if count != info.file_size or crc != info.CRC:
+            raise ValueError('ZIP stream size or CRC mismatch')
 
 
 def bounds(value):
