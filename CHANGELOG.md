@@ -31,3 +31,7 @@ Original non-destructive literal-value XLSX export, explicit sheet selection, fo
 ## Optional content-type validation
 
 Add --strict-content-types and matching API keyword for conventional workbook/worksheet declaration checks over the existing captured bytes. Default behavior unchanged; reject duplicate/missing/mismatched declarations before loading. Four new synthetic/actual CLI methods;43 product tests. No full OPC conformance, authentication or hostile-resource sandbox claim.
+
+## Optional sheet reference validation
+
+Add --strict-sheet-references and API keyword, implying existing internal relationship checks and requiring each declared worksheet reference to resolve uniquely by ID to a worksheet relationship type. Conventional paths/namespaces only; no full OPC conformance or target authenticity. Four new synthetic/actual CLI methods;47 product tests, unchanged dependencies/licenses and default behavior.
