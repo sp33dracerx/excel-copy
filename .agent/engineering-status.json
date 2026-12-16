@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T17:17:06.990Z",
+  "checked_at": "2026-12-16T18:15:19.242Z",
   "status": "checked_no_change",
-  "inspected_revision": "810e2396910b9bbf664537e0ad4981ee2f82a865",
+  "inspected_revision": "037918bf11a6d9fdb4770b0c52f5370c80e35fee",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "repository_health",
       "result": "passed",
-      "scope": "Fresh owned head/AGENTS/checkpoint/issues/recent CI inspected; no source edits, new local workbook tests or dependency installation this run."
+      "scope": "Fresh owned nonarchived head, applicable instructions, durable state, issues and latest CI inspected; no product edits, new local behavior tests or dependency installation this run."
     },
     {
-      "name": "deployed_runtime",
+      "name": "prior_deployed_runtime",
       "result": "passed",
-      "scope": "Fresh17:15UTC manual run49856585961 passed isolated venv/pinned install/39 products/17 harness. Actual repository publication receipt/exact-head report bytes inspected; fresh engineering, overall checked_no_change. No new local install/tests or scheduled continuity claim."
+      "scope": "Inspected prior17:15UTC run49856585961/report: isolated install,39 product and17 harness checks passed; actual receipt remains recorded. No new runtime execution or scheduled continuity claimed."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "Health/state inspection only; no upstream-data refresh."
+    "scope": "Repository health/state inspection only; no domain source-data refresh."
   },
   "evidence": {
-    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49805573601",
+    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49856585961",
     "workbook_export": {
       "commit": "2dd7bba6f71efbe1ee26ae10148123da0fcebbe5",
       "source_blob": "5ef941434f060fe9f537e0224dc72b2ba8f533b4",
@@ -152,7 +152,7 @@
   },
   "publication": {
     "scope": "Operational engineering checkpoint only",
-    "verification": "Fresh deployed report and actual publication receipt inspected; final checkpoint public read follows commit."
+    "verification": "Prior timestamped runtime report and current repository health inspected; exact public checkpoint read follows commit."
   },
   "unresolved_gaps": [
     "Capture metadata is not atomicity/authenticity; concurrent writers can escape detection or produce mixed bytes.",
@@ -160,7 +160,7 @@
     "Raw capture bound is not total RAM/CPU containment; ZIP expansion/schema/relationship/backend limits remain documented.",
     "Opt-in relationship policy is a narrow internal-only subset; no content-type, required relationship, workbook Id-reference, complete schema/graph, authenticity or parser resource sandbox."
   ],
-  "next_task": "Preserve passed capture/XML/ZIP/optional relationship policies. Content-type and relationship-Id reference coverage remain candidates after toolkit evidence-file manifest node.",
+  "next_task": "Preserve passed capture/XML/ZIP/relationship policies; content-type and relationship-Id references remain candidates after toolkit solar/BESS reserve policy.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
@@ -174,8 +174,7 @@
   ],
   "task_graph": "recover -> primary packaging semantics -> failing fixtures -> optional event sink ->39 tests/CLI -> public hashes/CI -> runtime receipts -> handoff",
   "attempts": {
-    "connector": "403 once, no identical retry.",
-    "implementation": "Two distinct integration incompatibilities in fake entries/callbacks corrected; final39 passed.",
-    "browser": "Authorized signed-in publication."
+    "connector": "Historical integration403 remains unresolved; no repository mutation attempted through connector this run.",
+    "browser": "Authorized signed-in UI checkpoint publication."
   }
 }
