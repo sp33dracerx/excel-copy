@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T20:08:53.558Z",
+  "checked_at": "2026-12-16T20:12:11.865Z",
   "status": "changed_verified",
-  "inspected_revision": "c1a529e33e2d567149c35371ab43b96b974e5e88",
+  "inspected_revision": "7f626a9968c4b69273cd0e5ab83a3c05bf6655af",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -14,6 +14,11 @@
       "name": "content_types",
       "result": "passed",
       "scope": "Fresh three-pin venv install/pip check and43 product tests passed, including4 new methods and actual CLI0/2, input immutability/no-clobber. Corrected public source/test hashes match checked bytes."
+    },
+    {
+      "name": "final_ascii_audit",
+      "result": "passed",
+      "scope": "Reject original non-ASCII extensions before lowercasing;43 local product/CLI tests passed again and final public source/test hashes match. Prior43/17 runtime49893380153 predates this narrowing; final deployment follow-up pending."
     }
   ],
   "source_freshness": {
@@ -150,10 +155,10 @@
       ]
     },
     "content_types": {
-      "commit": "c1a529e33e2d567149c35371ab43b96b974e5e88",
+      "commit": "7f626a9968c4b69273cd0e5ab83a3c05bf6655af",
       "blobs": {
-        "excel_copy.py": "88da6ac7c2dade41289dcbfdf82d81bfd6eaae45",
-        "tests/test_content_types.py": "80ac7b8a3645597642c24f25c27e6c8b40c8f41b"
+        "excel_copy.py": "411038f20a546e05b641b0e049f0b23925407e66",
+        "tests/test_content_types.py": "6f91ce20ddd7b0e84b2739a740a58df3716f299d"
       },
       "product_tests": 43,
       "new_methods": 4,
@@ -162,12 +167,13 @@
         "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-sheets"
       ],
       "review_date": "2026-12-16",
-      "live_validation": false
+      "live_validation": false,
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49893691074"
     }
   },
   "publication": {
     "scope": "Optional conventional content-type policy/tests/docs/handoff",
-    "verification": "Final public checked source/test hashes verified; hosted/deployed follow-up to be recorded after execution. Older runtime receipt retained with actual timestamp."
+    "verification": "Final raw-ASCII source/test bytes match checked local bytes; prior byte-corrected hosted43 and deployed43/17 passed. Final-byte CI/deployment follow-up evidence pending."
   },
   "unresolved_gaps": [
     "Optional conventional-path policy may reject valid OPC; no full schema/MIME/URI conformance.",
@@ -185,7 +191,8 @@
     "Optional backends can bypass installed parser defenses; require observed safe entry points and keep source consistency separate.",
     "One captured image links validation with parsing; metadata observations do not authenticate concurrently written source bytes.",
     "Resolve targets relative to source parts, not relationship-part directories; compatibility-restricting validation belongs behind an explicit option.",
-    "CI passing cannot replace exact checked-byte publication verification; preserve literal regex text during transfer."
+    "CI passing cannot replace exact checked-byte publication verification; preserve literal regex text during transfer.",
+    "Validate original lexical input before case normalization."
   ],
   "task_graph": "recover -> primary packaging semantics -> failing fixtures -> optional event sink ->39 tests/CLI -> public hashes/CI -> runtime receipts -> handoff",
   "attempts": {
