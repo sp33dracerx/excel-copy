@@ -90,6 +90,37 @@ class CopyTests(unittest.TestCase):
         self.assertEqual(self.out.read_bytes(), b'concurrent')
         self.assertEqual(sorted(p.name for p in self.root.iterdir()), ['out.xlsx', 'source.xlsx'])
 
+    def test_underreported_dimensions_rejected_or_explicitly_bounded(self):
+        from zipfile import ZipFile
+        import re
+        with ZipFile(self.src) as z:
+            files = {n: z.read(n) for n in z.namelist()}
+        files['xl/worksheets/sheet1.xml'] = re.sub(b'<dimension ref="[^"]+"', b'<dimension ref="A1:A1"', files['xl/worksheets/sheet1.xml'])
+        with ZipFile(self.src, 'w') as z:
+            for n, data in files.items(): z.writestr(n, data)
+        before = self.src.read_bytes()
+        with self.assertRaises(ValueError): copy_values(self.src, self.out)
+        self.assertFalse(self.out.exists())
+        copy_values(self.src, self.out, cell_range='F3:F3')
+        w = load_workbook(self.out); self.addCleanup(w.close)
+        self.assertEqual(w.active['F3'].value, '=literal')
+        self.assertEqual(self.src.read_bytes(), before)
+
+    def test_range_validation_and_selected_formula_scope(self):
+        for bad in ['A0:B1', 'B2:A1', 'A:A', '$A$1:B2', 'A1', 'A1:XFE1', 'A1:B100000']:
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError): copy_values(self.src, self.out, cell_range=bad)
+        w = load_workbook(self.src); w.active['A1'] = '=1+2'; w.save(self.src); w.close()
+        copy_values(self.src, self.out, cell_range='F3:F3')
+        self.assertTrue(self.out.exists())
+
+    def test_range_cli_success_and_malformed_range(self):
+        script = str(Path(__file__).resolve().parents[1] / 'excel_copy.py')
+        r = subprocess.run([sys.executable, script, str(self.src), str(self.out), '--range', 'F3:F3'], capture_output=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        r = subprocess.run([sys.executable, script, str(self.src), str(self.root/'bad.xlsx'), '--range', 'B2:A1'], capture_output=True)
+        self.assertEqual(r.returncode, 2)
+
     def test_actual_cli(self):
         script = str(Path(__file__).resolve().parents[1] / 'excel_copy.py')
         run = subprocess.run([sys.executable, script, str(self.src), str(self.out)], capture_output=True, text=True)
