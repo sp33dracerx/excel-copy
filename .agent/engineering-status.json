@@ -1,21 +1,22 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T02:13:38.531Z",
+  "checked_at": "2026-12-16T03:07:14.039Z",
   "status": "checked_no_change",
-  "inspected_revision": "29aee511cf1e5565a96415ff09e64a431108f8a7",
+  "inspected_revision": "c6e32b6166a1d879178ffbae0df1c29a65c8113a",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "latest_ci",
+      "name": "latest_hosted_ci",
       "result": "passed",
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49691717800",
-      "scope": "Inspected latest standalone CI; no workbook implementation changes"
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49699618298",
+      "scope": "Latest completed CI inspected; no product modifications this run"
     },
     {
-      "name": "fresh_deployed_runtime",
+      "name": "prior_runtime_inspection",
       "result": "passed",
       "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49699145192",
-      "scope": "Actual isolated venv/install/product checks exit0; published checked_no_change and fresh engineering checkpoint"
+      "checked_at": "2026-12-16T02:10:46.902118+00:00",
+      "scope": "Prior actual isolated environment/install/product checks exit0; no new execution claimed"
     }
   ],
   "source_freshness": {
@@ -46,14 +47,14 @@
     }
   },
   "publication": {
-    "scope": "Engineering heartbeat only",
-    "verification": "Exact-head read after commit"
+    "scope": "Engineering checkpoint only",
+    "verification": "Exact-head checkpoint read after commit"
   },
   "unresolved_gaps": [
     "Trusted local files only; dimension scan occurs before cell-limit rejection and is not a hostile-parser resource sandbox.",
     "No COM, template fidelity or cross-platform filesystem validation."
   ],
-  "next_task": "Review XML parser hardening and bounded enumeration with resource-failure tests; no hostile-file safety claim until verified.",
+  "next_task": "ZIP-container preflight before openpyxl: fixed documented member-count and declared compressed/uncompressed-size budgets; reject encrypted entries, duplicate member names and path anomalies, synthetic archive and CLI tests. Preserve source/no-clobber. Review official docs; no actual expansion or hostile-XML safety claim.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
