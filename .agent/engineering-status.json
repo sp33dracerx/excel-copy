@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T12:17:23.084Z",
+  "checked_at": "2026-12-16T12:19:40.079Z",
   "status": "changed_verified",
-  "inspected_revision": "4af47260640f5116d6f10f3929f1bf4cd08dbdc0",
+  "inspected_revision": "2f1691d5f038ed3efe4893a0c7230931ef623ba8",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -26,6 +26,11 @@
       "result": "passed",
       "tests": 27,
       "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49794139644"
+    },
+    {
+      "name": "deployed_runtime",
+      "result": "passed",
+      "scope": "Fresh environment/install checks exit0;27 product/17 harness tests; actual publication receipt and report bytes verified."
     }
   ],
   "source_freshness": {
@@ -37,7 +42,7 @@
     "scope": "Primary parser API/license reviewed; no domain-data refresh."
   },
   "evidence": {
-    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49716253541",
+    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49794824421",
     "workbook_export": {
       "commit": "2dd7bba6f71efbe1ee26ae10148123da0fcebbe5",
       "source_blob": "5ef941434f060fe9f537e0224dc72b2ba8f533b4",
@@ -92,11 +97,22 @@
       ],
       "review_date": "2026-12-16",
       "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
+    },
+    "runtime_verification": {
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49794824421",
+      "publication_commit": "2f1691d5f038ed3efe4893a0c7230931ef623ba8",
+      "runtime_blob": "9282bb8e4ab96603ffe2a40355028c8be4dbfb51",
+      "checked_at": "2026-12-16T12:18:51.180534+00:00",
+      "status": "checked_no_change",
+      "product_tests": 27,
+      "harness_tests": 17,
+      "dependency_install": "Fresh venv installed all3 pinned distributions successfully",
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION log receipt and exact-commit report bytes inspected; engineering changed_verified fresh age88seconds."
     }
   },
   "publication": {
     "scope": "Verified XML policy/code/tests/dependency plus engineering checkpoint",
-    "verification": "Core bytes and hosted27 verified; final metadata read follows commit; fresh deployed workbook install/product follow-up pending."
+    "verification": "Core published hashes and hosted27 passed; all three assigned checkpoints exact-head read; workbook fresh deployed install/product/harness checks and publication receipt/report verified. Final ledger read follows commit."
   },
   "unresolved_gaps": [
     "Returned-byte/CRC checks do not establish full compressed expansion or authenticity.",
@@ -113,7 +129,7 @@
     "ZipExtFile limits returned data by declared size; counting returned bytes and CRC consistency cannot authenticate full underlying compressed content.",
     "Optional backends can bypass installed parser defenses; require observed safe entry points and keep source consistency separate."
   ],
-  "task_graph": "recover -> primary parser/license -> failing XML fixtures -> strict handlers/backend ->27 tests/CLI -> public hashes/CI -> fresh deployed workbook checks -> durable handoff",
+  "task_graph": "recover -> primary parser/license -> failing XML fixtures -> strict handlers/backend ->27 tests/CLI -> public hashes/CI -> fresh deployed install/product receipt -> durable handoff",
   "attempts": {
     "implementation": 1,
     "connector_publication": 1,
