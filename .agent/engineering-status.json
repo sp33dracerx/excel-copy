@@ -1,32 +1,50 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T03:07:14.039Z",
-  "status": "checked_no_change",
-  "inspected_revision": "c6e32b6166a1d879178ffbae0df1c29a65c8113a",
+  "checked_at": "2026-12-16T04:17:05.822Z",
+  "status": "changed_verified",
+  "inspected_revision": "174937522f2aa92de956d98eb8780264a2a0aa85",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "latest_hosted_ci",
+      "name": "product_and_cli",
       "result": "passed",
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49699618298",
-      "scope": "Latest completed CI inspected; no product modifications this run"
+      "tests": 17,
+      "scope": "Six new preflight methods; source immutability, no-clobber and actual CLI"
     },
     {
-      "name": "prior_runtime_inspection",
+      "name": "fresh_local_venv",
       "result": "passed",
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49699145192",
-      "checked_at": "2026-12-16T02:10:46.902118+00:00",
-      "scope": "Prior actual isolated environment/install/product checks exit0; no new execution claimed"
+      "scope": "Pinned openpyxl3.1.5/et-xmlfile2.0.0 installed;17 tests passed"
+    },
+    {
+      "name": "public_source_test_bytes",
+      "result": "matched",
+      "blobs": {
+        "excel_copy.py": "74687e2c56ab3cfe5d78fb98bf5f3f7e9954e8b0",
+        "tests/test_zip_preflight.py": "a32cc8af757cdd9a773f865409ec35332bd8dcaa"
+      }
+    },
+    {
+      "name": "hosted_ci",
+      "result": "passed",
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49716092809"
+    },
+    {
+      "name": "fresh_deployed_runtime",
+      "result": "passed",
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49716253541",
+      "scope": "Actual isolated install/product checks exit0; runtime checked_no_change"
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "No workbook or upstream domain-data refresh this run"
+    "document_review_date": "2026-12-16",
+    "scope": "Official technical guidance reviewed; synthetic archives only, no operational data"
   },
   "evidence": {
-    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49699145192",
+    "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49716253541",
     "workbook_export": {
       "commit": "2dd7bba6f71efbe1ee26ae10148123da0fcebbe5",
       "source_blob": "5ef941434f060fe9f537e0224dc72b2ba8f533b4",
@@ -44,26 +62,39 @@
       "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680038027",
       "source": "https://openpyxl.readthedocs.io/en/stable/optimized.html",
       "review_date": "2026-12-15"
+    },
+    "zip_preflight": {
+      "commit": "677bd8857284503387ab3dc60ef5dae100c0fcd1",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49716092809",
+      "sources": [
+        "https://docs.python.org/3/library/zipfile.html",
+        "https://raw.githubusercontent.com/python/cpython/3.12/Lib/zipfile/__init__.py",
+        "https://openpyxl.readthedocs.io/en/stable/"
+      ],
+      "review_date": "2026-12-16",
+      "limit": "Retrieved openpyxl docs3.1.3 differ from installed3.1.5"
     }
   },
   "publication": {
-    "scope": "Engineering checkpoint only",
-    "verification": "Exact-head checkpoint read after commit"
+    "scope": "Metadata preflight, tests, README/changelog/handoff/checkpoint",
+    "verification": "Source/test blobs matched and CI passed; exact-head docs/status read follows"
   },
   "unresolved_gaps": [
-    "Trusted local files only; dimension scan occurs before cell-limit rejection and is not a hostile-parser resource sandbox.",
-    "No COM, template fidelity or cross-platform filesystem validation."
+    "Declared sizes are metadata, not verified inflated bytes/CRC; central directory parsed before count check.",
+    "No XML entity/resource sandbox, source-change race protection, COM/template or cross-platform guarantee."
   ],
-  "next_task": "ZIP-container preflight before openpyxl: fixed documented member-count and declared compressed/uncompressed-size budgets; reject encrypted entries, duplicate member names and path anomalies, synthetic archive and CLI tests. Preserve source/no-clobber. Review official docs; no actual expansion or hostile-XML safety claim.",
+  "next_task": "Streamed ZIP validation before openpyxl with per-member/aggregate actual-read byte budgets, CRC error propagation, synthetic corrupt payload/size fixtures and bounded chunks; preserve source/no-clobber; review official stream semantics. No XML sandbox/authenticity claim.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
     "Standalone CI success and separately pinned runtime deployment are independent acceptance gates.",
-    "Read-only worksheet dimensions are supplied metadata; recompute actual bounds before claiming a complete sheet export."
+    "Read-only worksheet dimensions are supplied metadata; recompute actual bounds before claiming a complete sheet export.",
+    "Declared ZIP metadata budgets do not establish actual expansion bounds or XML parser safety."
   ],
-  "task_graph": "Original export verified -> isolated dependency/product regressions passed -> shared runtime byte-verified -> five consumer pins verified -> deployed product checks passed",
+  "task_graph": "recover -> primary ZIP semantics -> bounded policy -> failing fixtures ->17 tests/CLI and fresh venv -> public hashes/CI -> deployed report -> handoff",
   "attempts": {
-    "connector_publication": "Known integration403 verified once in toolkit; no repeated denied write",
-    "browser_publication": "succeeded"
+    "implementation": 1,
+    "connector_publication": 1,
+    "browser_publication": "succeeded with transient navigation/editor recovery"
   }
 }
