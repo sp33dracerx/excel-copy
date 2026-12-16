@@ -1,41 +1,29 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T00:07:13.955Z",
-  "status": "changed_verified",
-  "inspected_revision": "fc4806ec517ceaf02ce6cd361f5fd30e9fff38e7",
+  "checked_at": "2026-12-16T01:19:35.723Z",
+  "status": "checked_no_change",
+  "inspected_revision": "c0f1cda10b937c38e803ea7076dacf90eec2b0fa",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "product_tests",
+      "name": "latest_hosted_ci",
       "result": "passed",
-      "tests": 11,
-      "includes": "Three failing-before range/dimension regressions, source immutability, no-clobber and actual CLI"
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680808628",
+      "scope": "Latest completed successful CI inspected; no workbook product edits this run"
     },
     {
-      "name": "remote_source_test_bytes",
-      "result": "matched",
-      "blobs": {
-        "excel_copy.py": "910ccc7ea0f602fb472d5a7f27b2fba1922f6892",
-        "tests/test_excel_copy.py": "04b2301a9755c4d635626a612698a71466451ec3"
-      }
-    },
-    {
-      "name": "hosted_ci",
-      "result": "passed",
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680038027"
-    },
-    {
-      "name": "fresh_deployed_runtime",
+      "name": "prior_deployed_runtime_inspection",
       "result": "passed",
       "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680534082",
-      "scope": "Isolated dependencies and actual product suite passed; fresh engineering checkpoint consumed; runtime published checked_no_change"
+      "checked_at": "2026-12-16T00:08:36.071612+00:00",
+      "scope": "Prior actual isolated venv/dependency/product checks exit0; report checked_no_change, not a new test execution"
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "Official library documentation read; no workbook/customer data or external service queried"
+    "scope": "No external workbook data, documentation refresh or customer files used this run"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680534082",
@@ -59,8 +47,8 @@
     }
   },
   "publication": {
-    "scope": "Source/tests/README/HANDOFF/changelog and engineering checkpoint",
-    "verification": "Checked source/test hashes matched remote bytes; hosted CI passed"
+    "scope": "Engineering heartbeat only",
+    "verification": "Compare exact-head checkpoint after publication"
   },
   "unresolved_gaps": [
     "Trusted local files only; dimension scan occurs before cell-limit rejection and is not a hostile-parser resource sandbox.",
@@ -75,8 +63,7 @@
   ],
   "task_graph": "Original export verified -> isolated dependency/product regressions passed -> shared runtime byte-verified -> five consumer pins verified -> deployed product checks passed",
   "attempts": {
-    "implementation": 1,
-    "connector_publication": 1,
+    "connector_publication": "Known integration403 verified once in toolkit; no repeated denied write",
     "browser_publication": "succeeded"
   }
 }
