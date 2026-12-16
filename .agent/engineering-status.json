@@ -1,31 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T16:14:54.481Z",
-  "status": "changed_verified",
-  "inspected_revision": "312117e4d3b99368f5623a4d527dfc8027bedc03",
+  "checked_at": "2026-12-16T17:13:49.558Z",
+  "status": "checked_no_change",
+  "inspected_revision": "16287604523d4a56209d132c23442f3ae7aaf98a",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "owned_health",
+      "name": "repository_health",
       "result": "passed",
-      "scope": "Five fresh owned nonarchived heads/AGENTS/current handoffs/issues/recent CI inspected; no assigned issues/failures. ERCOT issue1 remains owner scope."
+      "scope": "Fresh owned head/AGENTS/checkpoint/issues/recent CI inspected; no source edits, new local workbook tests or dependency installation this run."
     },
     {
-      "name": "product",
-      "result": "passed",
-      "scope": "39 local tests including7 new synthetic/strict CLI0/2; pip check in existing pinned environment. Public source/test blobs matched; hosted39 and clean three-pin install passed49842413533."
-    },
-    {
-      "name": "deployed_runtime",
-      "result": "passed",
-      "scope": "Fresh16:13UTC workbook49843049344 passed isolated venv/pinned install/39 products and17 harness. Exact-head report and actual repository publication receipt verified. Fresh toolkit170/inventory7 and17 harness each separately verified."
+      "name": "runtime_boundary",
+      "result": "recorded_prior",
+      "scope": "Existing ledger16:13UTC isolated install/39 product/17 harness evidence is prior execution; no new execution claimed."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": "2026-12-16",
-    "scope": "Microsoft primary packaging API documentation reviewed; no workbook/source-data refresh."
+    "upstream_fetch": null,
+    "scope": "Health/state inspection only; no upstream-data refresh."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49805573601",
@@ -156,8 +151,8 @@
     }
   },
   "publication": {
-    "scope": "Optional relationship policy source/tests/docs/handoff",
-    "verification": "Checked source/test public hashes, hosted39 and fresh deployed39/17 with exact report/receipt verified. Final checkpoint read follows commit."
+    "scope": "Operational engineering checkpoint only",
+    "verification": "Narrow fresh edit; exact public read follows commit."
   },
   "unresolved_gaps": [
     "Capture metadata is not atomicity/authenticity; concurrent writers can escape detection or produce mixed bytes.",
@@ -165,7 +160,7 @@
     "Raw capture bound is not total RAM/CPU containment; ZIP expansion/schema/relationship/backend limits remain documented.",
     "Opt-in relationship policy is a narrow internal-only subset; no content-type, required relationship, workbook Id-reference, complete schema/graph, authenticity or parser resource sandbox."
   ],
-  "next_task": "Audit Scepscrap URL/base-element handling with synthetic malformed-port, credential, fragment and cross-origin fixtures; fix demonstrated defects with actual CLI checks and preserve offline inventory scope.",
+  "next_task": "Preserve passed capture/XML/ZIP/optional relationship policies. Content-type and relationship-Id reference coverage remain candidates after toolkit evidence-file manifest node.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
