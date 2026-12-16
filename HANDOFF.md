@@ -1,5 +1,13 @@
 # Engineering handoff
 
+## Authoritative continuation, range validation, 2026-12-15
+
+Explicit --range selection and recomputed dimension checks are complete. Three added regressions failed before implementation; all 11 behavior/CLI tests passed afterward. Synthetic XLSX XML fixtures underreport dimensions, demonstrating old omission and new default rejection; explicit bounded selection recovers selected values at original coordinates. Source/test blobs match checked local bytes: 910ccc7ea0f602fb472d5a7f27b2fba1922f6892 and 04b2301a9755c4d635626a612698a71466451ec3. Hosted CI passed at 9371c83d2441645cd4dc5ef6977ea6c8a62aceae: https://github.com/sp33dracerx/excel-copy/actions/runs/49680038027 .
+
+Graph completed: current head/instructions -> official openpyxl dimension-reset guidance -> strict range/default rejection contract -> failing-before fixtures -> passing tests/CLI -> byte comparison and hosted CI. Existing pinned MIT dependencies unchanged. Source and no-clobber guarantees preserved. README records exact range grammar, limit and formula-selection scope. Trusted input only; recomputing dimensions scans before bound enforcement and is not a hostile-file resource sandbox. No COM/template fidelity claims. Earlier continuation sections below are historical.
+
+Exact next workbook candidate: XML parser hardening and bounded enumeration with explicit resource-failure tests, after dependency/source review. Next cross-domain engineering candidate is offline Modbus point-map validation with synthetic register layouts; no device reads/writes. Keep shared harness pin 267e7a486c53603aa1c9cbd7271f7582d213281e and no other-owner checkpoint edits. Recent runtime reports were stale and must be verified separately from standalone CI.
+
 ## Verified capability, 2026-12-15
 
 Original excel_copy.py exports one selected XLSX sheet's literal values into a new workbook. Eight synthetic unittest cases and real CLI success/failure checks passed locally. Source/test/dependency/license/CI Git blob hashes matched tested local bytes. Hosted CI passed at https://github.com/sp33dracerx/excel-copy/actions/runs/49635643555 . Later documentation runs have independent evidence.
