@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T16:11:57.453Z",
+  "checked_at": "2026-12-16T16:14:54.481Z",
   "status": "changed_verified",
-  "inspected_revision": "adaa0167e3b80e5e71fbcf701bf25009f21227a4",
+  "inspected_revision": "312117e4d3b99368f5623a4d527dfc8027bedc03",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -16,9 +16,9 @@
       "scope": "39 local tests including7 new synthetic/strict CLI0/2; pip check in existing pinned environment. Public source/test blobs matched; hosted39 and clean three-pin install passed49842413533."
     },
     {
-      "name": "runtime",
-      "result": "inspected",
-      "scope": "Prior workbook14:22 report predates39-test capability; fresh dispatch pending. No live data checks."
+      "name": "deployed_runtime",
+      "result": "passed",
+      "scope": "Fresh16:13UTC workbook49843049344 passed isolated venv/pinned install/39 products and17 harness. Exact-head report and actual repository publication receipt verified. Fresh toolkit170/inventory7 and17 harness each separately verified."
     }
   ],
   "source_freshness": {
@@ -85,14 +85,14 @@
       "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49818709527",
-      "publication_commit": "48472cdfb262d3569f9188b670d48bae862c9187",
-      "runtime_blob": "0ba89258516687b7e7ad671a19cce98b6b815593",
-      "checked_at": "2026-12-16T14:22:51.679606+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49843049344",
+      "publication_commit": "312117e4d3b99368f5623a4d527dfc8027bedc03",
+      "runtime_blob": "f8eadfa5f71043062126662ad5dfc6bb2cf5354c",
+      "checked_at": "2026-12-16T16:13:36.871086+00:00",
       "status": "checked_no_change",
-      "product_tests": 32,
+      "product_tests": 39,
       "harness_tests": 17,
-      "publication_receipt": "Actual VERIFIED_PUBLICATION repository receipt and exact-head bytes verified; isolated dependency install exit0."
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-head bytes inspected; isolated install exit0."
     },
     "source_snapshot": {
       "commit": "7188e9e71cd8ee24c3215f32c7550bf13ef5b44f",
@@ -110,31 +110,31 @@
     },
     "assigned_runtime_runs": [
       {
-        "repository": "toolkit",
-        "run": 49818598427,
-        "publication_commit": "0cc4c67380fb0ec2d4c7c16672f72127b4ec65b7",
-        "runtime_blob": "7b7df8382322d35fa11b460568df827d3f02f1c2",
-        "checked_at": "2026-12-16T14:22:21.111675+00:00",
-        "status": "partial",
-        "product_tests": 164,
+        "repository": "workbook",
+        "run": 49843049344,
+        "publication_commit": "312117e4d3b99368f5623a4d527dfc8027bedc03",
+        "runtime_blob": "f8eadfa5f71043062126662ad5dfc6bb2cf5354c",
+        "checked_at": "2026-12-16T16:13:36.871086+00:00",
+        "status": "checked_no_change",
+        "product_tests": 39,
         "harness_tests": 17
       },
       {
-        "repository": "workbook",
-        "run": 49818709527,
-        "publication_commit": "48472cdfb262d3569f9188b670d48bae862c9187",
-        "runtime_blob": "0ba89258516687b7e7ad671a19cce98b6b815593",
-        "checked_at": "2026-12-16T14:22:51.679606+00:00",
-        "status": "checked_no_change",
-        "product_tests": 32,
+        "repository": "toolkit",
+        "run": 49843183228,
+        "publication_commit": "1e44f0326f2f9a766be0ba278f9f33729b7ba652",
+        "runtime_blob": "fdc4023dab97d06df926b36dfe651425dd3831ad",
+        "checked_at": "2026-12-16T16:14:07.593233+00:00",
+        "status": "partial",
+        "product_tests": 170,
         "harness_tests": 17
       },
       {
         "repository": "inventory",
-        "run": 49818796967,
-        "publication_commit": "d62e77da1f3b8b01c32898514db9a40524d48103",
-        "runtime_blob": "2c59e8b95b48c3215b62c8ecb959647f1218f00d",
-        "checked_at": "2026-12-16T14:23:07.734109+00:00",
+        "run": 49843139054,
+        "publication_commit": "5846483ff1ff33f4d3a6cd7400df801fcc05ffaf",
+        "runtime_blob": "15ad592feece595a0173da651a186431f94cc88d",
+        "checked_at": "2026-12-16T16:14:00.719057+00:00",
         "status": "checked_no_change",
         "product_tests": 7,
         "harness_tests": 17
@@ -157,7 +157,7 @@
   },
   "publication": {
     "scope": "Optional relationship policy source/tests/docs/handoff",
-    "verification": "Public source/test checked hashes and hosted39 verified; final checkpoint read follows commit."
+    "verification": "Checked source/test public hashes, hosted39 and fresh deployed39/17 with exact report/receipt verified. Final checkpoint read follows commit."
   },
   "unresolved_gaps": [
     "Capture metadata is not atomicity/authenticity; concurrent writers can escape detection or produce mixed bytes.",
