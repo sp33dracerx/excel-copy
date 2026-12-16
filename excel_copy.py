@@ -1,6 +1,8 @@
 """Offline literal-value XLSX export. Never calculates formulas or edits inputs."""
 import argparse
 import binascii
+import io
+import stat
 import json
 from pathlib import Path
 import tempfile
@@ -23,10 +25,32 @@ MAX_COMPRESSED_BYTES = 20_000_000
 STREAM_CHUNK_BYTES = 65_536
 
 
-def preflight(source):
-    """Check ZIP metadata and returned streams; no hostile-XML guarantee."""
-    if Path(source).stat().st_size > MAX_ARCHIVE_BYTES:
+def _snapshot(source):
+    """Capture bounded bytes from one descriptor; metadata is not authenticity."""
+    with open(source, 'rb') as stream:
+        before = os.fstat(stream.fileno())
+        if not stat.S_ISREG(before.st_mode):
+            raise ValueError('source must be a regular file')
+        if before.st_size > MAX_ARCHIVE_BYTES:
+            raise ValueError('archive exceeds 20000000-byte file limit')
+        raw = stream.read(MAX_ARCHIVE_BYTES + 1)
+        after = os.fstat(stream.fileno())
+    if len(raw) > MAX_ARCHIVE_BYTES:
         raise ValueError('archive exceeds 20000000-byte file limit')
+    attributes = ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+    if len(raw) != before.st_size or any(getattr(before, key) != getattr(after, key) for key in attributes):
+        raise ValueError('source changed while snapshot was captured')
+    return io.BytesIO(raw)
+
+
+def preflight(source):
+    """Validate a bounded capture of a local path without exporting values."""
+    with _snapshot(source) as captured:
+        _preflight_snapshot(captured)
+
+
+def _preflight_snapshot(source):
+    """Validate the same in-memory bytes later supplied to workbook parsing."""
     with ZipFile(source) as archive:
         entries = archive.infolist()
         if not 1 <= len(entries) <= MAX_MEMBERS:
@@ -123,8 +147,14 @@ def copy_values(source, output, *, sheet=None, cell_range=None):
         raise ValueError('output must be a new path distinct from source')
     if _xml_functions.fromstring is not _safe_fromstring or _xml_functions.iterparse is not _safe_iterparse:
         raise ValueError('openpyxl requires defusedxml backend without lxml; use the pinned clean environment')
-    preflight(source)
-    src = load_workbook(source, read_only=True, data_only=False, keep_links=False)
+    with _snapshot(source) as captured:
+        _preflight_snapshot(captured)
+        captured.seek(0)
+        return _export_snapshot(captured, output, sheet=sheet, selected=selected)
+
+
+def _export_snapshot(captured, output, *, sheet, selected):
+    src = load_workbook(captured, read_only=True, data_only=False, keep_links=False)
     dst = Workbook()
     temp = None
     try:
