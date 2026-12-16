@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+Read all ZIP member streams before workbook parsing with bounded requests, per-member/aggregate returned-byte budgets and size/CRC comparisons. Five new synthetic/CLI methods; 22 product tests total. Returned stream consistency is not authenticity, unrestricted expansion validation or an XML sandbox.
+
 ## 0.3.0
 
 ZIP metadata preflight before workbook parsing: fixed file/member/declared-size budgets, encryption-bit and ambiguous-name rejection. Six new synthetic/CLI methods; all 17 product tests pass. Metadata policy does not establish actual expansion or hostile-XML safety.
