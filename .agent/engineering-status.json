@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T14:24:19.578Z",
+  "checked_at": "2026-12-16T15:15:54.007Z",
   "status": "checked_no_change",
-  "inspected_revision": "48472cdfb262d3569f9188b670d48bae862c9187",
+  "inspected_revision": "e3a44e99b870dd210c66c7f5b2c48f98a192a832",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "repository_health",
       "result": "passed",
-      "scope": "Fresh head, AGENTS/HANDOFF/checkpoints, ownership, recent CI and issues inspected; no source change, no new local workbook tests/install this run."
+      "scope": "Fresh head/AGENTS/checkpoints/ownership/recent CI/issues inspected; no source edits or new local workbook tests/install this run."
     },
     {
       "name": "deployed_runtime",
-      "result": "passed",
-      "scope": "Fresh14:22UTC run49818709527:17 harness/32 workbook tests, isolated venv and pinned three-package installation passed. Actual repository publication receipt and exact-head report inspected; engineering fresh, overall checked_no_change."
+      "result": "inspected",
+      "scope": "14:22UTC report49818709527 passes isolated install/product checks; prior verified32 product/17 harness. No new runtime execution claimed."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "No upstream-data refresh; health/state inspection only."
+    "scope": "Health/state inspection only; no upstream data refresh."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49805573601",
@@ -138,14 +138,14 @@
   },
   "publication": {
     "scope": "Operational engineering checkpoint only",
-    "verification": "Fresh engineering/runtime report bytes and actual runtime publication receipt inspected; final checkpoint read follows commit."
+    "verification": "Narrow fresh file edit; exact public bytes checked after commit."
   },
   "unresolved_gaps": [
     "Capture metadata is not atomicity/authenticity; concurrent writers can escape detection or produce mixed bytes.",
     "Special-file/path races and blocking I/O are not contained; regular descriptor check occurs after open.",
     "Raw capture bound is not total RAM/CPU containment; ZIP expansion/schema/relationship/backend limits remain documented."
   ],
-  "next_task": "Preserve passed source-capture/XML/ZIP/export checks. Candidate: bounded OOXML relationship/schema validation after toolkit solar/BESS interval node; no arbitrary hostile-document guarantee.",
+  "next_task": "Implement bounded offline OOXML relationship-target validation in excel-copy using official primary format references and synthetic internal/external/path fixtures; preserve capture, ZIP/XML budgets, source immutability and no-clobber output; no full schema or hostile-document guarantee.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
