@@ -1,28 +1,21 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T08:51:25.578Z",
+  "checked_at": "2026-12-16T09:16:22.323Z",
   "status": "checked_no_change",
-  "inspected_revision": "ba0de018ad447ee265245b6b879726dd58752edc",
+  "inspected_revision": "d77993f33da921a67a18d3aa86ff46fcc5088cbf",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh head/ownership/open issues inspected; no assigned open issues or domain-code changes."
-    },
-    {
-      "name": "prior_runtime_report",
-      "result": "passed",
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49743497415",
-      "checked_at": "2026-12-16T07:24:58.055766+00:00",
-      "scope": "Existing deployed product checks passed with fresh domain at execution; no new product execution claimed."
+      "scope": "Fresh head/ownership/latest successful CI/open issues inspected; no domain-code changes or open issues."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "No upstream data/source refresh; repository health and existing evidence inspected."
+    "scope": "No data refresh or new local product checks; fresh runtime follow-up is separate."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49716253541",
@@ -68,13 +61,13 @@
   },
   "publication": {
     "scope": "Engineering heartbeat",
-    "verification": "Exact-head public status read follows commit."
+    "verification": "Exact-head read after commit; runtime follow-up pending."
   },
   "unresolved_gaps": [
     "Returned-byte/CRC checks do not prove full underlying compressed-payload expansion or authenticity.",
     "No XML/entity or decompressor CPU-memory sandbox, central-directory allocation budget or source-change race protection."
   ],
-  "next_task": "Maintain existing product contract; infrastructure continuation: Offline waste-heat planning balance with explicit mining electric load, recoverable fraction, heat demand and parasitic power; primary-source applicability review, seasonal synthetic scenarios and CLI tests, no control or guaranteed savings claims.",
+  "next_task": "Maintain product contract; infrastructure continuation: Offline balanced single/three-phase AC current and capacity budget with explicit voltage reference, real power, power factor and caller-supplied usable rating; primary formula review and synthetic/CLI tests; no universal 80% factor or code-compliance claim.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
@@ -85,8 +78,7 @@
   ],
   "task_graph": "recover -> official ZipExtFile semantics -> failing corrupt/size fixtures -> bounded reader ->22 tests and CLI -> public hashes/CI -> durable handoff",
   "attempts": {
-    "product_checks": "Prior verified22 workbook/7 inventory checks retained; no new product run claimed.",
-    "connector_publication": "Toolkit403 once, no repeated denied writes.",
-    "browser_publication": "Authorized signed-in browser recovered."
+    "connector": "Toolkit probe403 once; no repeated denied writes.",
+    "browser": "Authorized signed-in publication"
   }
 }
