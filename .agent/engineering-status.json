@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T19:13:43.804Z",
-  "status": "checked_no_change",
-  "inspected_revision": "10b934f075b3bef3458be9aee950845f36899e20",
+  "checked_at": "2026-12-16T20:08:53.558Z",
+  "status": "changed_verified",
+  "inspected_revision": "c1a529e33e2d567149c35371ab43b96b974e5e88",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "repository_health",
+      "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh head/owned nonarchived status/AGENTS/checkpoint/issues/latest CI inspected. No source edits or new local product tests/install this run."
+      "scope": "Five current owned nonarchived heads/instructions/checkpoints/issues/latest CI inspected; no assigned issues/latest failures. ERCOT issue1 and stale queue checkpoint stay with owner."
     },
     {
-      "name": "observed_runtime",
+      "name": "content_types",
       "result": "passed",
-      "scope": "Inspected runtime report 2026-12-16T18:59:32.725046+00:00 from run49878622404; actual check exit codes passed. This is an earlier execution, not refreshed domain data or a new local test."
+      "scope": "Fresh three-pin venv install/pip check and43 product tests passed, including4 new methods and actual CLI0/2, input immutability/no-clobber. Corrected public source/test hashes match checked bytes."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": null,
-    "scope": "Health/state inspection only; no upstream-data refresh."
+    "upstream_fetch": "2026-12-16",
+    "scope": "Microsoft primary packaging/sheet documentation read; no workbook or upstream dataset fetched."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49856585961",
@@ -148,19 +148,33 @@
         "https://learn.microsoft.com/en-us/dotnet/api/system.io.packaging.packagerelationship.targeturi?view=netframework-4.8.1",
         "https://learn.microsoft.com/en-us/dotnet/api/system.io.packaging.packagepart.createrelationship?view=windowsdesktop-11.0"
       ]
+    },
+    "content_types": {
+      "commit": "c1a529e33e2d567149c35371ab43b96b974e5e88",
+      "blobs": {
+        "excel_copy.py": "88da6ac7c2dade41289dcbfdf82d81bfd6eaae45",
+        "tests/test_content_types.py": "80ac7b8a3645597642c24f25c27e6c8b40c8f41b"
+      },
+      "product_tests": 43,
+      "new_methods": 4,
+      "sources": [
+        "https://learn.microsoft.com/en-us/office/open-xml/about-the-open-xml-sdk",
+        "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-sheets"
+      ],
+      "review_date": "2026-12-16",
+      "live_validation": false
     }
   },
   "publication": {
-    "scope": "Operational engineering heartbeat only",
-    "verification": "Current head/instructions/CI and earlier runtime report inspected; public exact-head checkpoint verification follows commit."
+    "scope": "Optional conventional content-type policy/tests/docs/handoff",
+    "verification": "Final public checked source/test hashes verified; hosted/deployed follow-up to be recorded after execution. Older runtime receipt retained with actual timestamp."
   },
   "unresolved_gaps": [
-    "Capture metadata is not atomicity/authenticity; concurrent writers can escape detection or produce mixed bytes.",
-    "Special-file/path races and blocking I/O are not contained; regular descriptor check occurs after open.",
-    "Raw capture bound is not total RAM/CPU containment; ZIP expansion/schema/relationship/backend limits remain documented.",
-    "Opt-in relationship policy is a narrow internal-only subset; no content-type, required relationship, workbook Id-reference, complete schema/graph, authenticity or parser resource sandbox."
+    "Optional conventional-path policy may reject valid OPC; no full schema/MIME/URI conformance.",
+    "Relationship-Id reference consistency and other part-type semantics remain unverified.",
+    "Existing decompressor/parser CPU-memory and hostile-resource sandbox limits remain."
   ],
-  "next_task": "Audit excel-copy content-type declarations for supported workbook/worksheet parts; reject demonstrated declaration mismatches with synthetic and actual CLI fixtures while preserving captured-source, XML/ZIP budgets, relationship checks, source immutability and no-clobber output. Do not claim full OPC/OOXML conformance.",
+  "next_task": "Audit workbook sheet relationship-Id references against workbook relationships under the optional strict policy; add missing/duplicate/wrong-type synthetic fixtures and actual CLI checks, preserving source capture, XML/ZIP limits, content-type checks and no-clobber export. No full OPC conformance claim.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
@@ -170,11 +184,14 @@
     "ZipExtFile limits returned data by declared size; counting returned bytes and CRC consistency cannot authenticate full underlying compressed content.",
     "Optional backends can bypass installed parser defenses; require observed safe entry points and keep source consistency separate.",
     "One captured image links validation with parsing; metadata observations do not authenticate concurrently written source bytes.",
-    "Resolve targets relative to source parts, not relationship-part directories; compatibility-restricting validation belongs behind an explicit option."
+    "Resolve targets relative to source parts, not relationship-part directories; compatibility-restricting validation belongs behind an explicit option.",
+    "CI passing cannot replace exact checked-byte publication verification; preserve literal regex text during transfer."
   ],
   "task_graph": "recover -> primary packaging semantics -> failing fixtures -> optional event sink ->39 tests/CLI -> public hashes/CI -> runtime receipts -> handoff",
   "attempts": {
-    "connector": "No connector mutation attempted in this repository; toolkit probe403 once.",
-    "browser": "Authorized signed-in UI checkpoint publication."
+    "connector": "403 once, no identical retry.",
+    "environment": "Initial imports failed missing defusedxml; fresh venv installed unchanged pins, pip check and43 tests passed.",
+    "publication": "Byte comparison caught JS text replacement changing MIME regex; corrected and added invalid-media fixture; final43 and public hashes passed.",
+    "browser": "Authorized signed-in UI; plugin unavailable/CLI unauthenticated."
   }
 }
