@@ -9,6 +9,10 @@ import re
 from openpyxl.utils.cell import range_boundaries
 from zipfile import ZipFile
 from openpyxl import Workbook, load_workbook
+from openpyxl.xml import functions as _xml_functions
+from defusedxml.ElementTree import XMLParser, ParseError
+from defusedxml.ElementTree import fromstring as _safe_fromstring, iterparse as _safe_iterparse
+from defusedxml.common import DefusedXmlException
 
 
 MAX_ARCHIVE_BYTES = 20_000_000
@@ -52,11 +56,28 @@ def preflight(source):
         _check_streams(archive, entries)
 
 
+class _XMLSink:
+    """Discard element/text events instead of retaining a document tree."""
+    def start(self, tag, attrs):
+        pass
+
+    def end(self, tag):
+        pass
+
+    def data(self, text):
+        pass
+
+    def close(self):
+        return None
+
+
 def _check_streams(archive, entries):
     """Count returned bytes and compare CRC/size; never retain whole members."""
     total = 0
     for info in entries:
         count = crc = 0
+        name = getattr(info, "filename", "").casefold()
+        parser = XMLParser(target=_XMLSink(), forbid_dtd=True, forbid_entities=True, forbid_external=True) if name.endswith((".xml", ".rels")) else None
         with archive.open(info) as stream:
             while True:
                 # A one-byte sentinel distinguishes exact-budget EOF from excess.
@@ -69,8 +90,18 @@ def _check_streams(archive, entries):
                 if count > MAX_MEMBER_BYTES or total > MAX_TOTAL_BYTES:
                     raise ValueError('returned ZIP stream bytes exceed budget')
                 crc = binascii.crc32(chunk, crc)
+                if parser is not None:
+                    try:
+                        parser.feed(chunk)
+                    except (DefusedXmlException, ParseError) as exc:
+                        raise ValueError("XML member rejected: " + info.filename) from exc
         if count != info.file_size or crc != info.CRC:
             raise ValueError('ZIP stream size or CRC mismatch')
+        if parser is not None:
+            try:
+                parser.close()
+            except (DefusedXmlException, ParseError) as exc:
+                raise ValueError('XML member rejected: ' + info.filename) from exc
 
 
 def bounds(value):
@@ -90,6 +121,8 @@ def copy_values(source, output, *, sheet=None, cell_range=None):
         raise ValueError('source and output must use .xlsx')
     if source.resolve() == output.resolve() or output.exists() or output.is_symlink():
         raise ValueError('output must be a new path distinct from source')
+    if _xml_functions.fromstring is not _safe_fromstring or _xml_functions.iterparse is not _safe_iterparse:
+        raise ValueError('openpyxl requires defusedxml backend without lxml; use the pinned clean environment')
     preflight(source)
     src = load_workbook(source, read_only=True, data_only=False, keep_links=False)
     dst = Workbook()
