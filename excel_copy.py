@@ -10,6 +10,45 @@ from zipfile import ZipFile
 from openpyxl import Workbook, load_workbook
 
 
+MAX_ARCHIVE_BYTES = 20_000_000
+MAX_MEMBERS = 1000
+MAX_MEMBER_BYTES = 10_000_000
+MAX_TOTAL_BYTES = 20_000_000
+MAX_COMPRESSED_BYTES = 20_000_000
+
+
+def preflight(source):
+    """Check ZIP metadata only; no extraction, inflation or hostile-XML guarantee."""
+    if Path(source).stat().st_size > MAX_ARCHIVE_BYTES:
+        raise ValueError('archive exceeds 20000000-byte file limit')
+    with ZipFile(source) as archive:
+        entries = archive.infolist()
+        if not 1 <= len(entries) <= MAX_MEMBERS:
+            raise ValueError('archive must contain 1..1000 members')
+        names = set()
+        total = compressed = 0
+        for info in entries:
+            name = info.orig_filename
+            parts = name.rstrip('/').split('/')
+            if (name != info.filename or not name or name.startswith('/')
+                    or '\\' in name or ':' in name or name.endswith('//')
+                    or any(not part or part in ('.', '..') for part in parts)
+                    or any(ord(c) < 32 or ord(c) == 127 for c in name)):
+                raise ValueError('ambiguous ZIP member path')
+            canonical = name.rstrip('/').casefold()
+            if canonical in names:
+                raise ValueError('duplicate or case-ambiguous ZIP member name')
+            names.add(canonical)
+            if info.flag_bits & 65:
+                raise ValueError('encrypted ZIP members are unsupported')
+            if info.file_size > MAX_MEMBER_BYTES:
+                raise ValueError('declared member size exceeds 10000000 bytes')
+            total += info.file_size
+            compressed += info.compress_size
+            if total > MAX_TOTAL_BYTES or compressed > MAX_COMPRESSED_BYTES:
+                raise ValueError('declared ZIP totals exceed 20000000 bytes')
+
+
 def bounds(value):
     if not isinstance(value, str) or not re.fullmatch(r'[A-Z]{1,3}[1-9][0-9]{0,6}:[A-Z]{1,3}[1-9][0-9]{0,6}', value):
         raise ValueError('range must be uppercase A1:B2 notation without dollar signs')
@@ -27,10 +66,7 @@ def copy_values(source, output, *, sheet=None, cell_range=None):
         raise ValueError('source and output must use .xlsx')
     if source.resolve() == output.resolve() or output.exists() or output.is_symlink():
         raise ValueError('output must be a new path distinct from source')
-    # Bound normal local workbooks; this is not an untrusted-document sandbox.
-    with ZipFile(source) as archive:
-        if sum(i.file_size for i in archive.infolist()) > 20_000_000:
-            raise ValueError('expanded workbook exceeds 20 MB limit')
+    preflight(source)
     src = load_workbook(source, read_only=True, data_only=False, keep_links=False)
     dst = Workbook()
     temp = None
