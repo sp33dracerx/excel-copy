@@ -1,26 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T15:15:54.007Z",
-  "status": "checked_no_change",
-  "inspected_revision": "e3a44e99b870dd210c66c7f5b2c48f98a192a832",
+  "checked_at": "2026-12-16T16:11:57.453Z",
+  "status": "changed_verified",
+  "inspected_revision": "adaa0167e3b80e5e71fbcf701bf25009f21227a4",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "repository_health",
+      "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh head/AGENTS/checkpoints/ownership/recent CI/issues inspected; no source edits or new local workbook tests/install this run."
+      "scope": "Five fresh owned nonarchived heads/AGENTS/current handoffs/issues/recent CI inspected; no assigned issues/failures. ERCOT issue1 remains owner scope."
     },
     {
-      "name": "deployed_runtime",
+      "name": "product",
+      "result": "passed",
+      "scope": "39 local tests including7 new synthetic/strict CLI0/2; pip check in existing pinned environment. Public source/test blobs matched; hosted39 and clean three-pin install passed49842413533."
+    },
+    {
+      "name": "runtime",
       "result": "inspected",
-      "scope": "14:22UTC report49818709527 passes isolated install/product checks; prior verified32 product/17 harness. No new runtime execution claimed."
+      "scope": "Prior workbook14:22 report predates39-test capability; fresh dispatch pending. No live data checks."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": null,
-    "scope": "Health/state inspection only; no upstream data refresh."
+    "upstream_fetch": "2026-12-16",
+    "scope": "Microsoft primary packaging API documentation reviewed; no workbook/source-data refresh."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49805573601",
@@ -134,18 +139,33 @@
         "product_tests": 7,
         "harness_tests": 17
       }
-    ]
+    ],
+    "relationships": {
+      "commit": "adaa0167e3b80e5e71fbcf701bf25009f21227a4",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49842413533",
+      "blobs": {
+        "excel_copy.py": "9eedee9d21550147bfc695108518fc482e8748f8",
+        "tests/test_relationships.py": "c26537875e384bb024ef97c570a26735068fe55f"
+      },
+      "source_review_date": "2026-12-16",
+      "sources": [
+        "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/opc/relationships-overview",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.io.packaging.packagerelationship.targeturi?view=netframework-4.8.1",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.io.packaging.packagepart.createrelationship?view=windowsdesktop-11.0"
+      ]
+    }
   },
   "publication": {
-    "scope": "Operational engineering checkpoint only",
-    "verification": "Narrow fresh file edit; exact public bytes checked after commit."
+    "scope": "Optional relationship policy source/tests/docs/handoff",
+    "verification": "Public source/test checked hashes and hosted39 verified; final checkpoint read follows commit."
   },
   "unresolved_gaps": [
     "Capture metadata is not atomicity/authenticity; concurrent writers can escape detection or produce mixed bytes.",
     "Special-file/path races and blocking I/O are not contained; regular descriptor check occurs after open.",
-    "Raw capture bound is not total RAM/CPU containment; ZIP expansion/schema/relationship/backend limits remain documented."
+    "Raw capture bound is not total RAM/CPU containment; ZIP expansion/schema/relationship/backend limits remain documented.",
+    "Opt-in relationship policy is a narrow internal-only subset; no content-type, required relationship, workbook Id-reference, complete schema/graph, authenticity or parser resource sandbox."
   ],
-  "next_task": "Implement bounded offline OOXML relationship-target validation in excel-copy using official primary format references and synthetic internal/external/path fixtures; preserve capture, ZIP/XML budgets, source immutability and no-clobber output; no full schema or hostile-document guarantee.",
+  "next_task": "Audit Scepscrap URL/base-element handling with synthetic malformed-port, credential, fragment and cross-origin fixtures; fix demonstrated defects with actual CLI checks and preserve offline inventory scope.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
@@ -154,12 +174,13 @@
     "Declared ZIP metadata budgets do not establish actual expansion bounds or XML parser safety.",
     "ZipExtFile limits returned data by declared size; counting returned bytes and CRC consistency cannot authenticate full underlying compressed content.",
     "Optional backends can bypass installed parser defenses; require observed safe entry points and keep source consistency separate.",
-    "One captured image links validation with parsing; metadata observations do not authenticate concurrently written source bytes."
+    "One captured image links validation with parsing; metadata observations do not authenticate concurrently written source bytes.",
+    "Resolve targets relative to source parts, not relationship-part directories; compatibility-restricting validation belongs behind an explicit option."
   ],
-  "task_graph": "recover -> primary descriptor semantics -> failing replacement fixtures -> bounded snapshot ->32 tests/CLI -> hashes/hosted CI -> three deployed receipts -> durable handoff",
+  "task_graph": "recover -> primary packaging semantics -> failing fixtures -> optional event sink ->39 tests/CLI -> public hashes/CI -> runtime receipts -> handoff",
   "attempts": {
-    "implementation": 1,
-    "connector_publication": 1,
-    "browser_publication": "Authorized signed-in source/test publication and byte verification."
+    "connector": "403 once, no identical retry.",
+    "implementation": "Two distinct integration incompatibilities in fake entries/callbacks corrected; final39 passed.",
+    "browser": "Authorized signed-in publication."
   }
 }
