@@ -21,7 +21,7 @@ class PreflightTests(unittest.TestCase):
         with warnings.catch_warnings():
             warnings.simplefilter('ignore', UserWarning)
             with ZipFile(self.source, 'w', compression=ZIP_DEFLATED) as archive:
-                for name in names: archive.writestr(name, b'x')
+                for name in names: archive.writestr(name, b'<r/>' if name.lower().endswith(('.xml', '.rels')) else b'x')
 
     def test_canonical_names_and_directory_entries(self):
         self.archive(['xl/', 'xl/worksheets/sheet1.xml', '[Content_Types].xml'])
