@@ -1,14 +1,19 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T23:08:02.213Z",
+  "checked_at": "2026-12-16T23:10:07.583Z",
   "status": "checked_no_change",
-  "inspected_revision": "e1c65b15519b7a955d632dafd796e33e9d7f7bf0",
+  "inspected_revision": "a2300a24c84461c2f67982ba28fb63ad9319a5b4",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "repository_health",
       "result": "passed",
       "scope": "Current owned nonarchived head, AGENTS/status/runtime/issues/latest CI inspected; no open issues or failed CI. Earlier21:14 runtime47 product/17 harness and isolated install passed; fresh deployed verification pending, no local workbook product run this execution."
+    },
+    {
+      "name": "current_deployed_runtime",
+      "result": "passed",
+      "scope": "Manual49928344469 passed47 product/17 harness and isolated pinned installation. Actual VERIFIED_PUBLICATION and exact-commit runtime bytes verified; fresh engineering, overall checked_no_change. No source-data refresh or scheduled continuity claim."
     }
   ],
   "source_freshness": {
@@ -75,14 +80,13 @@
       "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
-      "publication_commit": "628ef03824e2169cdbb227f9fff229ef10787679",
-      "runtime_blob": "a4b69c7cf47426b72dcb53ec897edf60403f8235",
-      "checked_at": "2026-12-16T21:14:16.457032+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49928344469",
+      "publication_commit": "a2300a24c84461c2f67982ba28fb63ad9319a5b4",
+      "runtime_blob": "83e8588acbefb4fd892273682f6cdb0a5391a50a",
+      "checked_at": "2026-12-16T23:08:49.882527+00:00",
       "status": "checked_no_change",
       "product_tests": 47,
-      "harness_tests": 17,
-      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-commit report verified; manual dispatch."
+      "harness_tests": 17
     },
     "source_snapshot": {
       "commit": "7188e9e71cd8ee24c3215f32c7550bf13ef5b44f",
@@ -179,7 +183,7 @@
   },
   "publication": {
     "scope": "Engineering operational checkpoint only",
-    "verification": "Engineering checkpoint published; exact-head read and fresh unchanged-product runtime verification pending. No upstream data freshness claimed."
+    "verification": "Fresh deployed47/17 plus isolated installation and exact publication receipt/report verified; engineering checkpoint published and read at exact head."
   },
   "unresolved_gaps": [
     "Worksheet-only conventional path/namespace policy; may reject valid OPC.",
