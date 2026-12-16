@@ -1,45 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T13:18:04.845Z",
-  "status": "changed_verified",
-  "inspected_revision": "f15ed896ac3ac7548690df303fc1337deb026d70",
+  "checked_at": "2026-12-16T14:21:24.802Z",
+  "status": "checked_no_change",
+  "inspected_revision": "8419b247d32f85676ccfb91dbbdfbcd803f1169c",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "owned_health",
+      "name": "repository_health",
       "result": "passed",
-      "scope": "Five fresh owned nonarchived heads/latest successful CI/issues inspected; assigned repos no issues/latest failures; other owners preserved."
-    },
-    {
-      "name": "workbook_product",
-      "result": "passed",
-      "tests": 32,
-      "scope": "Five new methods failed before3 failures/2 errors; all32 passed after; actual CLI0/2; existing pinned venv, no fresh install claim."
-    },
-    {
-      "name": "published_bytes",
-      "result": "passed",
-      "scope": "Source and new tests match locally checked bytes."
-    },
-    {
-      "name": "hosted_feature_ci",
-      "result": "passed",
-      "tests": 32,
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49804785933"
+      "scope": "Fresh head, AGENTS/HANDOFF/checkpoints, ownership, recent CI and issues inspected; no source change, no new local workbook tests/install this run."
     },
     {
       "name": "deployed_runtime",
-      "result": "passed",
-      "scope": "Fresh workbook environment/install/product exit0,32 tests/17 harness. Three actual publication receipts and exact-head reports inspected; toolkit partial solely missing separate threat-intel checkpoint."
+      "result": "inspected",
+      "scope": "13:16UTC report run49805573601 checked_no_change; environment/install/product exit0,32 product/17 harness from prior verified run. Follow-up dispatch pending."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "source_review_date_utc": "2026-12-16",
-    "source_revision": "Python3.12 API documentation",
-    "scope": "Primary BytesIO/fstat/ZipFile semantics reviewed; no data API or upstream data refresh."
+    "scope": "No upstream-data refresh; health/state inspection only."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49805573601",
@@ -154,15 +135,15 @@
     ]
   },
   "publication": {
-    "scope": "Verified bounded snapshot code/tests and engineering checkpoint",
-    "verification": "Source/test hashes and hosted32 passed; three owner checkpoints read at exact heads; fresh deployed workbook install/32 tests and three assigned runtime receipts/reports verified. Final ledger read follows commit."
+    "scope": "Operational engineering checkpoint only",
+    "verification": "Fresh expected file edited narrowly; exact public bytes checked after commit."
   },
   "unresolved_gaps": [
     "Capture metadata is not atomicity/authenticity; concurrent writers can escape detection or produce mixed bytes.",
     "Special-file/path races and blocking I/O are not contained; regular descriptor check occurs after open.",
     "Raw capture bound is not total RAM/CPU containment; ZIP expansion/schema/relationship/backend limits remain documented."
   ],
-  "next_task": "Implement an offline relay-event CSV timeline normalizer with explicit source/event/UTC timestamp fields, deterministic ordering and duplicate handling; original synthetic fixtures and actual CLI tests; no protection-setting recommendations or event-authenticity claims.",
+  "next_task": "Preserve passed source-capture/XML/ZIP/export checks. Candidate: bounded OOXML relationship/schema validation after toolkit solar/BESS interval node; no arbitrary hostile-document guarantee.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
