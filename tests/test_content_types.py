@@ -43,6 +43,7 @@ class ContentTests(unittest.TestCase):
     def test_missing_duplicate_namespace_and_unknown_fields(self):
         changes=[lambda s:None,lambda s:s.replace(NS,'urn:wrong'),
                  lambda s:s.replace(PREFIX+'worksheet+xml','text/plain:extra'),
+                 lambda s:s.replace('</Types>','<Default Extension="'+chr(0x212a)+'" ContentType="application/xml"/></Types>'),
                  lambda s:s.replace('</Types>','<Default Extension="XML" ContentType="application/xml"/></Types>'),
                  lambda s:s.replace('</Types>','<Override PartName="/xl/workbook.xml" ContentType="text/plain"/></Types>'),
                  lambda s:s.replace('PartName="/xl/workbook.xml"','Other="x" PartName="/xl/workbook.xml"'),
