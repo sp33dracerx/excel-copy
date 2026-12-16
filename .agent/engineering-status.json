@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T06:25:09.814Z",
+  "checked_at": "2026-12-16T07:14:55.187Z",
   "status": "checked_no_change",
-  "inspected_revision": "478b3c0ac49aa0978da42dac6599c3a0765c0ac7",
+  "inspected_revision": "185b6ffeefa8b2888edc7a3f6e7b45b91c6d6e8d",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -14,14 +14,21 @@
       "name": "offline_product",
       "result": "passed",
       "tests": 22,
-      "scope": "Existing pinned-dependency environment; actual CLI tests included. No fresh dependency install claimed."
+      "scope": "Local behavior and actual CLI tests in existing pinned environment; no fresh install claimed."
+    },
+    {
+      "name": "prior_hourly_runtime",
+      "result": "passed",
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49735124468",
+      "checked_at": "2026-12-16T06:28:43.634527+00:00",
+      "scope": "Recent deployed product checks and fresh engineering domain at execution; no new workflow run claimed."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "No upstream data refresh; offline product checks only."
+    "scope": "No upstream source-data refresh; offline local behavior audit only."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49716253541",
@@ -67,13 +74,13 @@
   },
   "publication": {
     "scope": "Engineering heartbeat",
-    "verification": "Exact-head read after browser commit; fresh runtime follow-up pending."
+    "verification": "Exact-head status read follows browser commit; prior runtime evidence remains separately timed."
   },
   "unresolved_gaps": [
     "Returned-byte/CRC checks do not prove full underlying compressed-payload expansion or authenticity.",
     "No XML/entity or decompressor CPU-memory sandbox, central-directory allocation budget or source-change race protection."
   ],
-  "next_task": "Maintain current product contracts; engineering next: Offline cgminer DEVS fixture normalizer: explicit device IDs/status, per-device MHS av and temperature semantics, missing watts null, synthetic/CLI tests; no aggregation, network polling or vendor compatibility claims.",
+  "next_task": "Maintain current product contract; engineering continuation: Define and implement offline timestamped fleet-snapshot comparison with explicit caller-declared stable identity, counter reset/replacement/missing-device handling and interval timing before deriving share deltas; synthetic/CLI tests, no polling or automatic dispatch.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
@@ -85,7 +92,7 @@
   "task_graph": "recover -> official ZipExtFile semantics -> failing corrupt/size fixtures -> bounded reader ->22 tests and CLI -> public hashes/CI -> durable handoff",
   "attempts": {
     "product_checks": 1,
-    "connector_publication": "Denied403 in toolkit; no duplicate denied requests.",
-    "browser_publication": "authorized signed-in browser"
+    "connector_publication": "Toolkit capability probe denied403 once; no repeated denied calls.",
+    "browser_publication": "Authorized signed-in publication; stale editor prompts verified before replay."
   }
 }
