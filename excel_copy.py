@@ -230,7 +230,7 @@ class _ContentTypesSink(_XMLSink):
             else:
                 raise ValueError('unsupported content-type declaration')
             value = attrs['ContentType']
-            if key in mapping or not re.fullmatch(r'[A-Za-z0-9!#def bounds(value):^_.+-]+/[A-Za-z0-9!#def bounds(value):^_.+-]{1,200}', value):
+            if key in mapping or not re.fullmatch(r'[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]{1,200}', value):
                 raise ValueError('duplicate or unsupported content type')
             mapping[key] = value
             if len(self.defaults) + len(self.overrides) > 2000:
