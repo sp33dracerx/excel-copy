@@ -1,21 +1,40 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T11:07:51.629Z",
-  "status": "checked_no_change",
-  "inspected_revision": "82586bb64012135df1955bfb21d46ca3f5ff6d39",
+  "checked_at": "2026-12-16T12:17:23.084Z",
+  "status": "changed_verified",
+  "inspected_revision": "4af47260640f5116d6f10f3929f1bf4cd08dbdc0",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh owned nonarchived head/latest successful CI/open issues inspected; no issues or domain code changes."
+      "scope": "Five owned nonarchived heads/latest CI/issues inspected; assigned repos no issues/latest failures; other owners preserved."
+    },
+    {
+      "name": "workbook_product",
+      "result": "passed",
+      "tests": 27,
+      "scope": "Fresh venv installed all3 pins, pip check, five new methods and real CLI0/2; exact published bytes rerun locally."
+    },
+    {
+      "name": "published_bytes",
+      "result": "passed",
+      "scope": "Source, requirements and both changed tests match checked bytes."
+    },
+    {
+      "name": "hosted_feature_ci",
+      "result": "passed",
+      "tests": 27,
+      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49794139644"
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "No live source-data refresh or new local product checks; deployed runtime follow-up separate."
+    "source_review_date_utc": "2026-12-16",
+    "source_revision": "defusedxml v0.7.1; installed openpyxl3.1.5",
+    "scope": "Primary parser API/license reviewed; no domain-data refresh."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49716253541",
@@ -57,28 +76,47 @@
       ],
       "review_date": "2026-12-16",
       "limit": "CPython3.12 branch is moving; returned data constrained by declared length"
+    },
+    "xml_preflight": {
+      "commit": "4af47260640f5116d6f10f3929f1bf4cd08dbdc0",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49794139644",
+      "blobs": {
+        "excel_copy.py": "a88e30ca6bf62f690d4a11d3ada9ca25c7b25739",
+        "requirements.txt": "fad8eab8f2c02a8bc660f736cf363cfb22f5bb3d",
+        "tests/test_xml_preflight.py": "2e594f788b3fa0f328d9f6488f66545b12edf130",
+        "tests/test_zip_preflight.py": "230a4f5af144dd16bd3d99b7b8525e4b0e5c74dc"
+      },
+      "sources": [
+        "https://pypi.org/project/defusedxml/0.7.1/",
+        "https://github.com/tiran/defusedxml/blob/v0.7.1/defusedxml/ElementTree.py"
+      ],
+      "review_date": "2026-12-16",
+      "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
     }
   },
   "publication": {
-    "scope": "Engineering health checkpoint",
-    "verification": "Exact-head read after commit; runtime follow-up pending."
+    "scope": "Verified XML policy/code/tests/dependency plus engineering checkpoint",
+    "verification": "Core bytes and hosted27 verified; final metadata read follows commit; fresh deployed workbook install/product follow-up pending."
   },
   "unresolved_gaps": [
-    "Returned-byte/CRC checks do not prove full underlying compressed-payload expansion or authenticity.",
-    "No XML/entity or decompressor CPU-memory sandbox, central-directory allocation budget or source-change race protection."
+    "Returned-byte/CRC checks do not establish full compressed expansion or authenticity.",
+    "No parser/decompressor resource sandbox, central-directory allocation budget or source-change race protection.",
+    "Named XML/.rels preflight does not validate OOXML schemas/relationships/nonstandard member extensions; separate defusedxml backend identity is enforced."
   ],
-  "next_task": "Audit and harden excel-copy XML parsing against entity expansion with compatible pinned parser configuration and synthetic fixtures; preserve ZIP budgets, source immutability and no-clobber output; document remaining parser and sandbox limits.",
+  "next_task": "Read the excel-copy source once into a bounded private snapshot used for both preflight and workbook parsing; synthetic source-replacement/mutation tests; retain no-clobber output and document snapshot/authenticity limits.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
     "Standalone CI success and separately pinned runtime deployment are independent acceptance gates.",
     "Read-only worksheet dimensions are supplied metadata; recompute actual bounds before claiming a complete sheet export.",
     "Declared ZIP metadata budgets do not establish actual expansion bounds or XML parser safety.",
-    "ZipExtFile limits returned data by declared size; counting returned bytes and CRC consistency cannot authenticate full underlying compressed content."
+    "ZipExtFile limits returned data by declared size; counting returned bytes and CRC consistency cannot authenticate full underlying compressed content.",
+    "Optional backends can bypass installed parser defenses; require observed safe entry points and keep source consistency separate."
   ],
-  "task_graph": "recover -> official ZipExtFile semantics -> failing corrupt/size fixtures -> bounded reader ->22 tests and CLI -> public hashes/CI -> durable handoff",
+  "task_graph": "recover -> primary parser/license -> failing XML fixtures -> strict handlers/backend ->27 tests/CLI -> public hashes/CI -> fresh deployed workbook checks -> durable handoff",
   "attempts": {
-    "connector": "Toolkit probe403 once, no repeated denied writes.",
-    "browser": "Authorized signed-in publication."
+    "implementation": 1,
+    "connector_publication": 1,
+    "browser_publication": "Authorized signed-in publication; Unicode-equivalent published test bytes rerun locally."
   }
 }
