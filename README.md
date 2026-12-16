@@ -18,7 +18,7 @@ Use trusted local workbooks only. ZIP metadata budgets below and a 100000-cell r
 
 ## Verification and runtime
 
-Seventeen synthetic behavioral tests include literal preservation, date/boolean values, sheet selection, source immutability, formula/error rejection, malformed input, bounds, concurrent output creation and actual CLI execution. Standalone CI installs pinned dependencies in a fresh environment and runs these tests. The shared hourly runtime now creates a fresh temporary virtual environment, installs these pinned requirements and executes the nonempty product suite. Failed installation, empty suites and test failures cannot pass. Deployed check evidence is in .agent/engineering-status.json.
+Twenty-two synthetic behavioral tests include literal preservation, date/boolean values, sheet selection, source immutability, formula/error rejection, malformed input, bounds, concurrent output creation and actual CLI execution. Standalone CI installs pinned dependencies in a fresh environment and runs these tests. The shared hourly runtime now creates a fresh temporary virtual environment, installs these pinned requirements and executes the nonempty product suite. Failed installation, empty suites and test failures cannot pass. Deployed check evidence is in .agent/engineering-status.json.
 
 ## Sources and licensing
 
@@ -43,7 +43,7 @@ Primary reference reviewed 2026-12-15: https://openpyxl.readthedocs.io/en/stable
 
 ## ZIP metadata preflight
 
-Every export calls preflight(source) before load_workbook. No new options or dependencies. The metadata-only API returns None on acceptance; policy rejections raise ValueError, invalid ZIP/filesystem errors may retain native exceptions. CLI failures exit 2 without output publication. No members are extracted or inflated during preflight.
+Every export calls preflight(source) before load_workbook. No new options or dependencies. The preflight API returns None on acceptance; policy rejections raise ValueError, invalid ZIP/filesystem errors may retain native exceptions. CLI failures exit 2 without output publication. No members are extracted. After metadata acceptance, all member streams are read as described below.
 
 | Budget | Inclusive maximum |
 | --- | --- |
@@ -57,6 +57,16 @@ Fixed policies can reject otherwise valid large workbooks. Names cannot contain 
 
 Six new synthetic methods cover paths/duplicates, inclusive boundaries using small patched budgets, encryption/NUL fixtures, rejection before the workbook parser, source preservation and real CLI success/error. All 17 tests include existing no-clobber/range/literal behavior.
 
-These are declared metadata limits, not verified expansion bounds. ZipFile parses the central directory before the count check. No CRC scan, actual streamed expansion accounting, XML entity defense, source-change race protection or parser CPU/memory sandbox is implemented. Trusted, stable local files only. Passing preflight proves neither XLSX validity nor safe XML.
+These are declared metadata limits, not verified expansion bounds. ZipFile parses the central directory before the count check. CRC and returned-byte checks are described below; XML entity defense, source-change race protection and parser CPU/memory sandbox remain unimplemented. Trusted, stable local files only. Passing preflight proves neither XLSX validity nor safe XML.
 
 Primary references reviewed 2026-12-16 UTC: https://docs.python.org/3/library/zipfile.html (size/flag fields, decompression pitfalls); https://raw.githubusercontent.com/python/cpython/3.12/Lib/zipfile/__init__.py (encryption masks and original filename handling); https://openpyxl.readthedocs.io/en/stable/ (security limitations). The retrieved openpyxl page identifies documentation 3.1.3, distinct from pinned installed package 3.1.5. Sources linked for API facts, not redistributed. Original policy/code under existing MIT, unchanged pinned dependencies/licenses. No operational data, credentials, rate limits or source-freshness claims.
+
+## ZIP stream integrity checks
+
+After every member passes metadata policy, preflight opens each member as a read-only ZipExtFile stream. Requests are at most 65,536 bytes and shrink near the existing 10,000,000-byte per-member and 20,000,000-byte aggregate budgets. A one-byte sentinel distinguishes exact-budget EOF from excess; exceeding either returned-byte budget aborts before load_workbook. Bytes are counted and discarded, not extracted or retained as whole members. Empty members are allowed. At EOF, returned length and computed CRC32 must equal the declared length and CRC, including for empty streams. Native zipfile corruption/CRC exceptions propagate; the CLI converts failures to exit 2 with no output publication.
+
+No new command options: run the existing documented export or `python -m unittest discover -s tests -v`. Five new synthetic methods cover a corrupt stored payload before parser entry, inconsistent declared lengths including zero, bounded requests/exact-budget EOF/empty streams, independent returned-byte budgets using instrumented fake streams, explicit CRC mismatch and actual corrupt-member CLI rejection. All 22 product tests pass, including existing valid CLI, source immutability, selection and no-clobber behavior. Fake-stream budget tests are distinguished from real ZIP corruption fixtures.
+
+These checks cover bytes returned by ZipExtFile. CPython constrains returned data using declared sizes; counting returned bytes does not independently establish full underlying compressed-payload expansion, decompressor CPU/memory bounds or detection of forged metadata/CRC pairs. CRC is error detection, not authenticity. The workbook is reopened for parsing, so inputs must remain trusted and stable. Central-directory allocation and XML parsing are outside these stream budgets. This tool is not an XML/entity or hostile-document sandbox.
+
+Primary implementation references reviewed 2026-12-16 UTC: https://docs.python.org/3.12/library/zipfile.html (ZipFile.open read-only file-like/context-manager semantics) and https://raw.githubusercontent.com/python/cpython/3.12/Lib/zipfile/__init__.py (ZipExtFile returned-data limiting and CRC handling). The branch reference is moving, not a pinned interpreter implementation; tests above establish behavior only in tested environments. Facts referenced, no upstream code or documentation redistributed. Original implementation, unchanged pinned dependencies and existing MIT license. No live source data or freshness claims.
