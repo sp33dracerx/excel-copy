@@ -1,5 +1,23 @@
 # excel-copy
 
+## Optional row and cell-coordinate consistency
+
+The existing --strict-sheet-references flag and strict_sheet_references=True APIs now require explicit coordinates on core worksheet rows and cells, before openpyxl. Default False is unchanged. Install the pinned requirements, then run:
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 excel_copy.py source.xlsx new-output.xlsx --strict-sheet-references
+python3 -m unittest discover -s tests -v
+```
+
+Every row requires an unqualified r attribute with canonical ASCII decimal1..1048576, no leading zeros/sign/whitespace. Row indices must strictly increase across the table, allowing gaps and empty rows. Each cell requires unqualified r in uppercase A1 notation:1..3 ASCII letters followed by canonical positive decimal row digits. Columns must be A..XFD (1..16384), strictly increasing within each row; cell row digits must equal its containing row index. Missing coordinates, duplicate/out-of-order rows or cells, mismatched row numbers, out-of-grid bounds, lowercase/Unicode, dollar signs, ranges and qualified sheet references reject. Sparse gaps and empty/absent tables retain acceptance. Per-target state retains only the current row/column integers plus the existing bounded stack, no coordinate set or retained XML tree. Every referenced target is checked, including unselected sheets; namespace prefixes remain interchangeable through expanded names.
+
+API rejects with ValueError; CLI exits2/stderr/no partial output, before loader entry. Source bytes and existing output remain unchanged. Existing source capture, XML/ZIP/CRC/depth and origin-rectangle export limits apply; preflight acceptance at XFD1048576 does not authorize exporting an oversized origin rectangle. Other row/cell attributes, spans/dimensions semantics, values/types/formulas, merge/shared-string consistency, extension semantics, authenticity and complete schema remain unchecked. Explicit coordinates, canonical spelling and strict ordering are an original supported-subset policy; valid packages using omitted/inferred coordinates or other lexical forms can reject. This does not claim complete OOXML conformance, document safety, successful loading or a hostile-resource sandbox. No Excel/COM/template, network or equipment operation.
+
+Five new synthetic/actual CLI methods and64 workbook tests pass;281 unchanged toolkit tests/17 harness also pass. New fixtures produced24 failures against previous checks, then all64 passed after implementation without repair. Cases include missing/noncanonical/bounded indices, row mismatch, duplicate/descending records, sparse values, empty rows/table, preflight grid boundaries, three-byte chunks, unselected targets, source immutability and no-clobber output. Existing prefix/root/child tests remain passing. Uses existing pinned environment; pip check passed, no fresh local installation claim. Hosted/deployed evidence recorded separately in engineering-status.
+
+Primary references read2026-12-17UTC: [Microsoft working with sheets](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-sheets), row index and A1 cell references; [Excel specifications and limits](https://support.microsoft.com/en-us/excel/excel-specifications-and-limits),1048576 rows and16384 columns. Public rendered material read, no restricted sign-in attempted. These support coordinate concepts/bounds, not the entire strict policy. No source prose/code, paid standard text, figures or private workbooks copied. Original MIT code/fixtures; unchanged openpyxl3.1.5/et-xmlfile2.0.0 MIT, defusedxml0.7.1 PSF2 pins/notices. No credentials/rate limits or upstream-data measurement/publication refresh. Earlier exclusions below are superseded only for this coordinate subset.
+
 ## Optional worksheet child structure
 
 The existing --strict-sheet-references / strict_sheet_references=True option now checks a bounded cell-table subset in every referenced worksheet, including unselected targets, before openpyxl. Default False retains prior behavior. Install with python3 -m pip install -r requirements.txt, then run:
