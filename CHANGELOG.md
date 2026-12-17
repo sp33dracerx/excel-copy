@@ -1,5 +1,9 @@
 # Changelog
 
+## Explicit worksheet coordinate consistency
+
+Extend optional strict-sheet-references with explicit canonical row indices/A1 cell references, grid bounds, matching containing rows and increasing unique row/column order. Five synthetic/actual CLI methods;64 workbook tests. Default/source/no-clobber behavior and dependencies/licenses unchanged. Narrow supported subset can reject valid omitted/inferred-coordinate packages; no full schema guarantee.
+
 ## Supported worksheet child structure
 
 Extend optional strict-sheet-references to enforce main2006 sheetData/row/c namespace and direct ancestry, at most one table and row/cell-only direct table children. Six new regression/actual CLI methods;59 product tests. Defaults, dependencies, licensing and source/no-clobber behavior unchanged. Missing tables and other schema semantics remain outside this bounded policy.
