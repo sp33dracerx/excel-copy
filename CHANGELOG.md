@@ -1,5 +1,9 @@
 # Changelog
 
+## Referenced worksheet root validation
+
+Extend optional strict-sheet-references to parse every referenced worksheet target, require the supported worksheet root/namespace and reject malformed/DTD/deep target XML before openpyxl. Six new methods;53 workbook tests. Default behavior, dependencies and licenses unchanged. No full schema/authenticity/sandbox claim.
+
 ## Optional relationship checks
 
 Add --strict-relationships and matching keyword APIs for a bounded streaming internal-only relationship policy. Resolve source/root-relative targets, require existing exact-case members, reject external/unsupported URI forms and duplicate Ids, and enforce a shared relationship count budget. Defaults preserve prior behavior. Seven synthetic/CLI methods;39 product tests. No full OPC/OOXML schema or hostile-document guarantee.
