@@ -1,5 +1,18 @@
 # excel-copy
 
+## Opt-in cell child policy
+
+With `--strict-sheet-references`, preflight now checks recognized cell children `f`, `v`, and `is` in every referenced worksheet, including unselected targets. Each must use the supported SpreadsheetML namespace and appear directly inside a cell. Each occurs at most once per cell; inline content cannot coexist with formula/value content; a formula must precede its cached value. Formula/value elements cannot contain nested markup. Empty cells/elements and inline rich-text descendants remain accepted at this stage.
+
+```sh
+python3 excel_copy.py source.xlsx new-output.xlsx --strict-sheet-references
+python3 -m unittest discover -s tests
+```
+
+A formula followed by its cached value can pass preflight; values-only export still rejects formulas. These checks do not validate cell type/value agreement, formula syntax or cached-value freshness, inline rich-text grammar, shared strings, extension semantics, full OOXML conformance or document authenticity. Defaults, captured-source immutability and no-clobber publication are unchanged. No hostile-document sandbox guarantee.
+
+Technical references read 2026-12-17: [Microsoft Cell class, Open XML3.0.1](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.cell?view=openxml-3.0.1) and [Working with formulas](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-formulas). Original narrow subset policy/code/synthetic fixtures under existing MIT; no source prose/code/paid standards or private workbooks copied. No live-source-data freshness claim. Existing dependency pins/notices unchanged.
+
 ## Optional row and cell-coordinate consistency
 
 The existing --strict-sheet-references flag and strict_sheet_references=True APIs now require explicit coordinates on core worksheet rows and cells, before openpyxl. Default False is unchanged. Install the pinned requirements, then run:
