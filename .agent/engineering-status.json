@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T22:13:10.678Z",
+  "checked_at": "2026-12-17T22:16:02.181Z",
   "status": "checked_no_change",
   "inspected_revision": "4bbcf9086f25d06e0b1e0949759682c266324d55",
   "execution": "scheduled_engineering",
@@ -372,16 +372,25 @@
     "checks": [
       "Fresh head/instructions/state/latestCI inspected; no open issue returned",
       "69 workbook tests passed in existing isolated pinned environment",
-      "20:13 deployed isolated-install/product report inspected; fresh runtime refresh pending"
+      "Fresh deployed69 product/17 harness and isolated dependency installation passed; actual publication receipt and exact public report bytes verified"
     ],
     "source_freshness": "Offline synthetic tests only; no upstream refresh",
     "publication": "Engineering heartbeat only; source unchanged",
-    "unresolved_gaps": [
-      "Prior runtime over2h or approaching2h; actual refresh pending"
-    ],
+    "unresolved_gaps": [],
     "next_task": "Recover workbook policy/state and select a demonstrated bounded improvement; preserve defaults, source snapshot and no-clobber.",
     "blockers": [
       "Connector403; authorized browser works"
-    ]
+    ],
+    "deployed": {
+      "run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50170586754",
+      "publication_commit": "a864c8933f11fb98e1ea2e009b2b16ee0718ebe5",
+      "runtime_blob": "d9b6eca76cb5b5ba72a71c629103d475ab1ea6f5",
+      "checked_at": "2026-12-17T22:14:49.658690+00:00",
+      "product_tests": 69,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "status": "checked_no_change",
+      "receipt": "Observed actual repository VERIFIED_PUBLICATION and matching public report blob at exact commit"
+    }
   }
 }
