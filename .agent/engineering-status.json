@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T18:14:40Z",
+  "checked_at": "2026-12-17T19:17:01.254Z",
   "status": "checked_no_change",
-  "inspected_revision": "8398bc243764daba509b471dc6a61b49b9a8bb43",
+  "inspected_revision": "656c9870f70b006574fffc2e559ca9aca7f7df3d",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -296,7 +296,7 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "On the next run, recover fresh workbook head/instructions/issues/CI/runtime and inspect the bounded coordinate/XML policy before selecting another demonstrated improvement. Preserve default behavior, captured source immutability and no-clobber output.",
+  "next_task": "Rotate to excel-copy: recover fresh head/instructions/status and audit duplicate or conflicting cell value/formula child elements under the existing opt-in worksheet policy. Demonstrate any gap with minimal synthetic failing fixtures before changing code; define a bounded policy, preserve defaults, captured source immutability and no-clobber publication, and verify actual CLI. No full OOXML schema/authenticity claim.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing."
@@ -339,13 +339,14 @@
   "current_run_health": {
     "checks": [
       "64 workbook tests passed in existing isolated pinned environment",
-      "Latest hostedCI passed;17:17 isolated install/product runtime report inspected, checked_no_change"
+      "Fresh head/instructions/status/issues/latestCI and17:17 runtime inspected; no open issue returned",
+      "Product unchanged; new deployed runtime verification pending because prior execution exceeds2h"
     ],
     "source_freshness": "Offline synthetic tests only; no upstream refresh",
-    "publication": "Heartbeat only; workbook source unchanged",
+    "publication": "Engineering heartbeat only; workbook source unchanged",
     "blockers": [
-      "Connector403; browser publishing works"
+      "Connector403; authorized signed-in browser works"
     ],
-    "next_task": "On the next run, recover fresh workbook head/instructions/issues/CI/runtime and inspect the bounded coordinate/XML policy before selecting another demonstrated improvement. Preserve default behavior, captured source immutability and no-clobber output."
+    "next_task": "Rotate to excel-copy: recover fresh head/instructions/status and audit duplicate or conflicting cell value/formula child elements under the existing opt-in worksheet policy. Demonstrate any gap with minimal synthetic failing fixtures before changing code; define a bounded policy, preserve defaults, captured source immutability and no-clobber publication, and verify actual CLI. No full OOXML schema/authenticity claim."
   }
 }
