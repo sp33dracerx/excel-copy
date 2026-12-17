@@ -1,5 +1,9 @@
 # Changelog
 
+## Supported worksheet child structure
+
+Extend optional strict-sheet-references to enforce main2006 sheetData/row/c namespace and direct ancestry, at most one table and row/cell-only direct table children. Six new regression/actual CLI methods;59 product tests. Defaults, dependencies, licensing and source/no-clobber behavior unchanged. Missing tables and other schema semantics remain outside this bounded policy.
+
 ## Referenced worksheet root validation
 
 Extend optional strict-sheet-references to parse every referenced worksheet target, require the supported worksheet root/namespace and reject malformed/DTD/deep target XML before openpyxl. Six new methods;53 workbook tests. Default behavior, dependencies and licenses unchanged. No full schema/authenticity/sandbox claim.
