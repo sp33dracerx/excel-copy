@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked_at": "2026-12-17T07:17:45.978Z",
-  "status": "partial",
+  "status": "checked_no_change",
   "inspected_revision": "12ada7fca01f02d0441bfa7a6dd8e4dc3d0fd2c9",
   "execution": "scheduled_engineering",
   "checks": [
@@ -255,7 +255,7 @@
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Existing worksheet-root capability remains public; this checkpoint records health only. Fresh deployed53 follow-up pending."
+    "scope": "Existing worksheet-root capability remains public; health inspection found no product change. Prior05:12UTC execution is separately stale; fresh deployed53 follow-up pending."
   },
   "unresolved_gaps": [
     "Root check does not validate child namespaces/sheetData/attributes/numeric sheetId/names or full schema.",
