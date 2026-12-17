@@ -1,41 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T06:14:45.787Z",
-  "status": "checked_no_change",
-  "inspected_revision": "903d70d2921a51fcabc49953608c420a6aa5708f",
+  "checked_at": "2026-12-17T07:17:45.978Z",
+  "status": "partial",
+  "inspected_revision": "12ada7fca01f02d0441bfa7a6dd8e4dc3d0fd2c9",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five owned nonarchived fresh heads/AGENTS/state/issues/latest CI inspected. Assigned issues/latest failures clear; ERCOT issue1/stale queue and separate missing threat-intel checkpoint remain owner scope."
+      "scope": "Fresh owned head/AGENTS/domain/runtime/issues/latest CI inspected; no assigned issue/CI failure or product changes."
     },
     {
-      "name": "local_behavior",
+      "name": "prior_deployed_behavior",
       "result": "passed",
-      "scope": "53 workbook product tests passed in pinned environment; no product changes."
-    },
-    {
-      "name": "publication",
-      "result": "passed",
-      "scope": "Toolkit POOLS source0e38f9b000ba0f9c0f75aafe05d3ab568e192a0d/test23a111f257b23783dfe40938df428c29237f1836 match checked bytes. Hosted242 CI49989639186 passed. README/HANDOFF/CHANGELOG0.29.0 public."
-    },
-    {
-      "name": "prior_runtime_inspection",
-      "result": "passed",
-      "scope": "Earlier05:12-05:13UTC reports passed236 toolkit/53 workbook/18 inventory and17 harness, workbook isolated install0. These predate242 toolkit; fresh toolkit follow-up recorded separately. No execution/source freshness from heartbeat."
-    },
-    {
-      "name": "current_toolkit_deployed_runtime",
-      "result": "passed",
-      "scope": "Manual49990117380 passed242 product/17 harness. Actual VERIFIED_PUBLICATION and exact-commit runtime bytes verified; engineering fresh changed_verified. Overall partial solely missing separate threat-intel checkpoint. Prior workbook/inventory05:12UTC53/18 plus17 harness and isolated install passed; those retain earlier execution times. Shared pin267e7a486c53603aa1c9cbd7271f7582d213281e unchanged. Manual run does not establish scheduled continuity."
+      "scope": "Prior05:12UTC runtime passed53 workbook/17 harness with isolated pinned dependency installation exit0. That execution is now older than2h, not refreshed by this checkpoint; fresh manual execution pending. No local workbook suite run in this engineering session."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "No new upstream data or source freshness claim."
+    "scope": "No product/source-data refresh; health and prior execution inspection only."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -270,33 +255,25 @@
   },
   "publication": {
     "status": "verified_public",
-    "scope": "POOLS source/test bytes, hosted242 CI49989639186, docs/handoff and deployed242 runtime49990117380 verified. No release object created."
+    "scope": "Existing worksheet-root capability remains public; this checkpoint records health only. Fresh deployed53 follow-up pending."
   },
   "unresolved_gaps": [
     "Root check does not validate child namespaces/sheetData/attributes/numeric sheetId/names or full schema.",
     "No content authenticity, target alias rejection, complete OPC conformance or hostile-resource sandbox.",
     "Conventional paths/Transitional subset can reject otherwise valid packages."
   ],
-  "next_task": "Implement an offline commissioning deficiency/punch-list validator with unique deficiency IDs, open/closed states, closure evidence references and links to current retest revisions. Preserve open deficiencies and reject missing/stale closure references using synthetic histories and actual CLI tests; no evidence authentication, certification or energization approval.",
+  "next_task": "Verify fresh assigned hourly runtime and its exact-commit report for53 workbook tests/17 harness/isolated dependencies. Preserve workbook limitations and continue relevant bounded workbook backlog after toolkit motor calculation rotation.",
   "lessons": [
-    "Absent counters are unknown, not zero; response-local indices do not establish identity across reconfiguration.",
-    "Allowlist output and fixed CLI errors avoid echoing connection/worker/free-text fields, including duplicate JSON keys."
+    "A fresh engineering checkpoint cannot refresh an older product execution."
   ],
   "task_graph": {
     "completed": [
-      "recover_heads_instructions_health",
-      "primary_api_contract_license_review",
-      "original_pools_allowlist",
-      "242_product_17_harness_53_workbook_18_inventory",
-      "privacy_license_review",
-      "public_hashes_hosted242",
-      "deployed242_receipt_verified"
+      "fresh_head_instructions_issues_CI_prior_runtime"
     ],
-    "next": "commissioning_deficiency_closure_validator"
+    "next": "fresh_workbook_runtime_receipt"
   },
   "attempts": {
-    "connector": "Toolkit expected-SHA same-content probe403 once, no identical retry.",
-    "implementation": "First functional242 and17 harness passed, no code repair.",
-    "browser": "Authorized signed-in publication succeeded; no credential/access/identity/history changes."
+    "publication": "Narrow authorized signed-in status edit; no product/dependency/license/other-owner changes.",
+    "checks": "Fresh deployed follow-up pending; no local workbook tests claimed."
   }
 }
