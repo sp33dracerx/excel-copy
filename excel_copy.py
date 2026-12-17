@@ -249,6 +249,7 @@ class _WorksheetRootSink(_XMLSink):
     def __init__(self):
         self.stack = []
         self.tables = 0
+        self.row = self.column = 0
 
     def start(self, tag, attrs):
         ns = _SheetReferenceSink.NS
@@ -271,6 +272,21 @@ class _WorksheetRootSink(_XMLSink):
             expected = ns + ('row' if self.stack[-1] == ns + 'sheetData' else 'c')
             if tag != expected:
                 raise ValueError('unsupported worksheet child in cell table')
+        if tag == ns + 'row':
+            index = attrs.get('r', '')
+            if not re.fullmatch(r'[1-9][0-9]{0,6}', index) or not self.row < int(index) <= 1048576:
+                raise ValueError('unsupported worksheet child row coordinate')
+            self.row, self.column = int(index), 0
+        elif tag == ns + 'c':
+            match = re.fullmatch(r'([A-Z]{1,3})([1-9][0-9]{0,6})', attrs.get('r', ''))
+            if match is None or int(match[2]) != self.row:
+                raise ValueError('unsupported worksheet child cell coordinate')
+            column = 0
+            for letter in match[1]:
+                column = column * 26 + ord(letter) - ord('A') + 1
+            if not self.column < column <= 16384:
+                raise ValueError('unsupported worksheet child column coordinate')
+            self.column = column
         self.stack.append(tag)
 
     def end(self, tag):
