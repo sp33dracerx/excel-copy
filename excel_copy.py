@@ -250,6 +250,7 @@ class _WorksheetRootSink(_XMLSink):
         self.stack = []
         self.tables = 0
         self.row = self.column = 0
+        self.cell_children = set()
 
     def start(self, tag, attrs):
         ns = _SheetReferenceSink.NS
@@ -258,6 +259,15 @@ class _WorksheetRootSink(_XMLSink):
         if len(self.stack) >= 64:
             raise ValueError('worksheet XML nesting exceeds policy')
         local = tag.rsplit('}', 1)[-1]
+        if self.stack and self.stack[-1] in (ns + 'v', ns + 'f'):
+            raise ValueError('unsupported cell child nested scalar markup')
+        if local in ('v', 'f', 'is'):
+            if tag != ns + local or self.stack != [ns + n for n in ('worksheet', 'sheetData', 'row', 'c')]:
+                raise ValueError('unsupported cell child namespace or placement')
+            seen = self.cell_children
+            if local in seen or (local == 'is' and seen) or ('is' in seen) or (local == 'f' and 'v' in seen):
+                raise ValueError('duplicate, conflicting or out-of-order cell child')
+            seen.add(local)
         parents = {'sheetData': [ns + 'worksheet'],
                    'row': [ns + 'worksheet', ns + 'sheetData'],
                    'c': [ns + 'worksheet', ns + 'sheetData', ns + 'row']}
@@ -278,6 +288,7 @@ class _WorksheetRootSink(_XMLSink):
                 raise ValueError('unsupported worksheet child row coordinate')
             self.row, self.column = int(index), 0
         elif tag == ns + 'c':
+            self.cell_children = set()
             match = re.fullmatch(r'([A-Z]{1,3})([1-9][0-9]{0,6})', attrs.get('r', ''))
             if match is None or int(match[2]) != self.row:
                 raise ValueError('unsupported worksheet child cell coordinate')
