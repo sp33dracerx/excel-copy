@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T12:16:36.979Z",
+  "checked_at": "2026-12-17T13:15:39.895Z",
   "status": "checked_no_change",
-  "inspected_revision": "be7380ec72ac7d689da855c5a167cddbb9c9365b",
+  "inspected_revision": "6fb7947e46631ac3328d9f6d76bd70347a9290ad",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh owned head/AGENTS/domain/runtime/issues/latest CI inspected; no assigned issue/CI failure or code change."
+      "scope": "Fresh owned head/AGENTS/domain/runtime/issues/latest CI inspected; no assigned issue/CI failure/product change."
     },
     {
       "name": "runtime_inspection",
-      "result": "passed",
-      "scope": "Existing11:19:17UTC runtime50040664710 passed59 product/17 harness, isolated install/product0 and fresh domain. Prior execution under2h, not newly executed; no new local suite/source-data freshness."
+      "result": "pending",
+      "scope": "Prior11:19:17UTC runtime50040664710 passed59/17 and isolated install0; approaching2h, new deployed refresh pending. No local workbook suite or source-data refresh claimed."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "Health and existing runtime inspection only; no new workbook/source data."
+    "scope": "Health only, no workbook/source-data refresh."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -272,14 +272,14 @@
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Existing child policy and runtime healthy; engineering heartbeat only."
+    "scope": "Existing workbook tool healthy; operational checkpoint only, fresh runtime follow-up pending."
   },
   "unresolved_gaps": [
     "Missing sheetData and cell/attribute/address/type/value semantics remain unchecked.",
     "Reserved local names inside extensions reject too; supported subset can reject valid extended packages.",
     "No full schema/OPC/authenticity/completeness or hostile-resource sandbox guarantee."
   ],
-  "next_task": "Inspect fresh workbook head/instructions/CI/runtime and investigate cell-reference coordinate consistency only after the current toolkit generator planning node; no full schema claim.",
+  "next_task": "Rotate to excel-copy: audit optional strict-sheet-references row indices and A1 cell-coordinate consistency with minimal synthetic fixtures. Define a bounded supported policy before changing code, preserve default behavior, source capture and no-clobber output, and verify actual CLI. No full OOXML schema or document-authenticity claim.",
   "lessons": [
     "Root identity does not establish core child identity; unchecked semantic scope remains explicit.",
     "A fresh engineering checkpoint cannot refresh an older runtime execution.",
@@ -289,9 +289,9 @@
     "completed": [
       "fresh_owned_health_runtime_inspection"
     ],
-    "next": "recover_next_fresh_workbook_health_and_supported_subset"
+    "next": "deployed_refresh_then_coordinate_policy_audit"
   },
   "attempts": {
-    "checks": "Read-only health; no workbook edit/new local suite."
+    "checks": "Read-only workbook health, no code/new local suite."
   }
 }
