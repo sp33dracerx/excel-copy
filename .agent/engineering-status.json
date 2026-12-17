@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T19:17:01.254Z",
+  "checked_at": "2026-12-17T19:19:43.542Z",
   "status": "checked_no_change",
   "inspected_revision": "656c9870f70b006574fffc2e559ca9aca7f7df3d",
   "execution": "scheduled_engineering",
@@ -340,13 +340,25 @@
     "checks": [
       "64 workbook tests passed in existing isolated pinned environment",
       "Fresh head/instructions/status/issues/latestCI and17:17 runtime inspected; no open issue returned",
-      "Product unchanged; new deployed runtime verification pending because prior execution exceeds2h"
+      "Fresh deployed64 product/17 harness and isolated dependency install passed; actual publication receipt and exact-commit runtime bytes verified"
     ],
     "source_freshness": "Offline synthetic tests only; no upstream refresh",
     "publication": "Engineering heartbeat only; workbook source unchanged",
     "blockers": [
       "Connector403; authorized signed-in browser works"
     ],
-    "next_task": "Rotate to excel-copy: recover fresh head/instructions/status and audit duplicate or conflicting cell value/formula child elements under the existing opt-in worksheet policy. Demonstrate any gap with minimal synthetic failing fixtures before changing code; define a bounded policy, preserve defaults, captured source immutability and no-clobber publication, and verify actual CLI. No full OOXML schema/authenticity claim."
+    "next_task": "Rotate to excel-copy: recover fresh head/instructions/status and audit duplicate or conflicting cell value/formula child elements under the existing opt-in worksheet policy. Demonstrate any gap with minimal synthetic failing fixtures before changing code; define a bounded policy, preserve defaults, captured source immutability and no-clobber publication, and verify actual CLI. No full OOXML schema/authenticity claim.",
+    "deployed": {
+      "run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50136413060",
+      "publication_commit": "3b96648c163ca4c8be46791b97ac524a147c7866",
+      "runtime_blob": "e1939e462d398977be620b3a9c57e3f8f0d835e5",
+      "checked_at": "2026-12-17T19:18:32.614095+00:00",
+      "inspected_revision": "c138df8173a22b09e3148fa340ba6f2c960f1507",
+      "product_tests": 64,
+      "harness_tests": 17,
+      "status": "checked_no_change",
+      "engineering_fresh": true,
+      "receipt": "Observed actual repository VERIFIED_PUBLICATION and matching report blob at exact publication commit"
+    }
   }
 }
