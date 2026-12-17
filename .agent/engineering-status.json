@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T14:14:46.740Z",
+  "checked_at": "2026-12-17T14:18:36.561Z",
   "status": "changed_verified",
-  "inspected_revision": "a6290cc77261dd4cefd41f03c122c4ca85537f99",
+  "inspected_revision": "a04dd6dd5253d382f7401dd42aaa38fe7c1a77f0",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -21,9 +21,9 @@
       "scope": "Source1c8366f4a3583df4c709bed9a7878e9e840cc1ad/testc47d29381378c8d3b68b79e31fe7c499f9db748a match checked bytes; hosted64 CI50071922785 passed. README/CHANGELOG/HANDOFF public."
     },
     {
-      "name": "runtime_inspection",
-      "result": "pending",
-      "scope": "Prior13:17UTC59/17 runtime remains earlier actual execution; fresh64 deployed follow-up pending."
+      "name": "deployed_runtime",
+      "result": "passed",
+      "scope": "Manual50073685518 passed64 product/17 harness, isolated venv/install/product0. Actual owner/repository VERIFIED_PUBLICATION and exact-commit JSON inspected. checked_no_change, fresh changed_verified engineering age180.281458seconds; deployed source/test hashes match checked bytes and shared pin unchanged."
     }
   ],
   "source_freshness": {
@@ -90,12 +90,12 @@
       "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50061806777",
-      "publication_commit": "965b4fa0f37f7763e96921f7effad44ce730d252",
-      "runtime_blob": "b0bc44f315fba0bce16160dea38d5c43836cdaed",
-      "checked_at": "2026-12-17T13:17:08.881149+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50073685518",
+      "publication_commit": "a04dd6dd5253d382f7401dd42aaa38fe7c1a77f0",
+      "runtime_blob": "f28cedb63567dcdb5bc59ff4ccde98f8062704c8",
+      "checked_at": "2026-12-17T14:17:47.021458+00:00",
       "status": "checked_no_change",
-      "product_tests": 59,
+      "product_tests": 64,
       "harness_tests": 17,
       "publication_receipt": "Actual repository-scoped log receipt and exact-commit report verified; manual dispatch."
     },
@@ -293,12 +293,13 @@
         "https://support.microsoft.com/en-us/excel/excel-specifications-and-limits"
       ],
       "review_date": "2026-12-17",
-      "live_validation": false
+      "live_validation": false,
+      "runtime_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50073685518"
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Exact code/test and hosted64 verified; fresh64 deployed follow-up pending. No release object."
+    "scope": "Exact source/test, hosted64 CI50071922785, README/CHANGELOG/HANDOFF and deployed64 runtime50073685518 verified. No release object or live workbook/field validation."
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -316,9 +317,10 @@
       "primary_coordinates_grid",
       "failing24_regressions",
       "64_281_17_CLI",
-      "public_hashes_hosted64"
+      "public_hashes_hosted64",
+      "deployed64_report_receipt_bytes_verified"
     ],
-    "next": "verify_deployed64_then_service_work_order_history"
+    "next": "service_work_order_history"
   },
   "attempts": {
     "connector": "Expected-SHA same-content403 once/no retry; CLI unauthenticated/browser plugin unavailable.",
