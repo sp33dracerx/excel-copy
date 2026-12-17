@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T17:12:29Z",
+  "checked_at": "2026-12-17T17:17:31Z",
   "status": "checked_no_change",
   "inspected_revision": "e95d9476513343815a74b641c552ae671e284029",
   "execution": "scheduled_engineering",
@@ -314,16 +314,26 @@
   "current_run": {
     "checks": [
       "64 workbook tests passed in existing isolated pinned environment",
-      "Latest hostedCI runs succeeded;15:11 runtime isolated install/product report inspected"
+      "Latest hostedCI runs succeeded;15:11 runtime isolated install/product report inspected",
+      "Fresh deployed64 product/17 harness and isolated dependency installation passed; stale runtime execution gap resolved"
     ],
     "source_freshness": "Offline synthetic tests only; no upstream refresh",
     "publication": "Heartbeat only; source unchanged",
-    "unresolved_gaps": [
-      "Runtime execution now older than2hours; fresh dispatch/report pending"
-    ],
+    "unresolved_gaps": [],
     "blockers": [
       "Connector403; signed-in browser works"
     ],
-    "next_task": "On the next run, recover fresh workbook head/instructions/issues/CI/runtime and inspect the bounded coordinate/XML policy before selecting another demonstrated improvement. Preserve default behavior, captured source immutability and no-clobber output."
+    "next_task": "On the next run, recover fresh workbook head/instructions/issues/CI/runtime and inspect the bounded coordinate/XML policy before selecting another demonstrated improvement. Preserve default behavior, captured source immutability and no-clobber output.",
+    "deployed": {
+      "run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50111753322",
+      "publication_commit": "02615b252edb7daafd5f1af164ec6c5aaff1cdb0",
+      "runtime_blob": "ab15b9aaafe497bfdae5ba2cd7738c2729ab0d5e",
+      "checked_at": "2026-12-17T17:17:28.298785+00:00",
+      "product_tests": 64,
+      "harness_tests": 17,
+      "status": "checked_no_change",
+      "engineering_fresh": true,
+      "receipt": "Observed actual job VERIFIED_PUBLICATION and public report; isolated install/product checks passed"
+    }
   }
 }
