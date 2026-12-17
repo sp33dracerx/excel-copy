@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T01:19:50.324Z",
+  "checked_at": "2026-12-17T02:13:01.844Z",
   "status": "checked_no_change",
-  "inspected_revision": "74b7cf866175e86c8f9946adfa22278293c1bb4a",
+  "inspected_revision": "6f4a6fa4b5d483edc1ef545495bf6a136ab304bd",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health_runtime_inspection",
       "result": "passed",
-      "scope": "Fresh owned head/AGENTS/state/issues/latest CI inspected, no issues/failures. Earlier actual00:58UTC47 product/17 harness and isolated install passed; report inspected, no new local workbook checks or source refresh."
+      "scope": "Fresh owned head/AGENTS/checkpoints/issues/latest CI inspected, no issues/failures. Earlier00:58UTC deployed47 product/17 harness plus isolated install passed; actual report inspected. No new local workbook product checks or upstream source refresh."
     }
   ],
   "source_freshness": {
@@ -178,14 +178,14 @@
   },
   "publication": {
     "scope": "Engineering operational checkpoint only",
-    "verification": "Assigned engineering checkpoint published and exact-head inspected; earlier verified runtime receipts retained at actual execution times. No workbook product edit or new source freshness."
+    "verification": "Assigned health checkpoint published; earlier verified runtime evidence retained at actual execution times. No workbook product edit."
   },
   "unresolved_gaps": [
     "Worksheet-only conventional path/namespace policy; may reject valid OPC.",
     "No target-root/schema/content authentication or complete graph/alias validation.",
     "Existing parser/decompressor and hostile-resource sandbox limits remain."
   ],
-  "next_task": "Implement an offline tank and irrigation water-balance simulator with explicit litres, timestep duration, inflow and withdrawal requests, pump-flow limits, initial/capacity bounds, overflow and unmet demand. Use deterministic conservation and synthetic/actual CLI tests. No sensor/network reads or actuation.",
+  "next_task": "Extend Scepscrap offline HTML inventory with deterministic per-reason rejection counts while preserving existing aggregate rejection and successful URL semantics. Distinguish missing/duplicate href, invalid URL, outside-origin and non-PEM suffix cases using synthetic/actual CLI tests. No fetching or certificate trust claims.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
