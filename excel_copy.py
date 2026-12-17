@@ -247,17 +247,34 @@ class _WorkbookLinksSink(_RelationshipSink):
 
 class _WorksheetRootSink(_XMLSink):
     def __init__(self):
-        self.depth = 0
+        self.stack = []
+        self.tables = 0
 
     def start(self, tag, attrs):
-        if self.depth == 0 and tag != _SheetReferenceSink.NS + 'worksheet':
+        ns = _SheetReferenceSink.NS
+        if not self.stack and tag != ns + 'worksheet':
             raise ValueError('unsupported worksheet root or namespace')
-        if self.depth >= 64:
+        if len(self.stack) >= 64:
             raise ValueError('worksheet XML nesting exceeds policy')
-        self.depth += 1
+        local = tag.rsplit('}', 1)[-1]
+        parents = {'sheetData': [ns + 'worksheet'],
+                   'row': [ns + 'worksheet', ns + 'sheetData'],
+                   'c': [ns + 'worksheet', ns + 'sheetData', ns + 'row']}
+        if local in parents:
+            if tag != ns + local or self.stack != parents[local]:
+                raise ValueError('unsupported worksheet child namespace or placement')
+            if local == 'sheetData':
+                self.tables += 1
+                if self.tables > 1:
+                    raise ValueError('duplicate worksheet child sheetData')
+        if self.stack and self.stack[-1] in (ns + 'sheetData', ns + 'row'):
+            expected = ns + ('row' if self.stack[-1] == ns + 'sheetData' else 'c')
+            if tag != expected:
+                raise ValueError('unsupported worksheet child in cell table')
+        self.stack.append(tag)
 
     def end(self, tag):
-        self.depth -= 1
+        self.stack.pop()
 
 
 def _check_sheet_references(captured):
