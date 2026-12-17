@@ -1,26 +1,36 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T10:14:14.816Z",
-  "status": "checked_no_change",
-  "inspected_revision": "f45c2945cc558bd542e9686266b48dc7dd59560b",
+  "checked_at": "2026-12-17T11:15:08.780Z",
+  "status": "changed_verified",
+  "inspected_revision": "c55276917a4429e6d488b2e800e5d06f78f2e4e9",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh head/AGENTS/domain/runtime/issues/latest CI and current HANDOFF inspected; no issue/CI failure or product change."
+      "scope": "Fresh five owned heads/AGENTS/state/issues/latest CI inspected. Assigned issues/CI clear; other owner gaps untouched."
+    },
+    {
+      "name": "local_behavior",
+      "result": "passed",
+      "scope": "59 workbook tests in fresh three-pin venv, pip check, actual CLI0/2, source immutability/no-clobber and tiny chunks;269 toolkit/17 harness also passed."
+    },
+    {
+      "name": "publication",
+      "result": "passed",
+      "scope": "Source/test blobs match checked bytes; hosted59 CI50039341437 passed. README/CHANGELOG/HANDOFF public."
     },
     {
       "name": "runtime_inspection",
-      "result": "passed",
-      "scope": "Existing09:11:37UTC runtime50017741712 passed53 product/17 harness, isolated install/product exit0. Earlier execution time retained; no new local suite or source-data freshness claimed."
+      "result": "pending",
+      "scope": "Prior09:11:37UTC runtime53/17 is now older than2h. New deployed59 execution will be verified separately; heartbeat is not execution evidence."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": null,
-    "scope": "No product/source-data refresh; health and prior execution inspection only."
+    "upstream_fetch": "2026-12-17",
+    "scope": "Primary worksheet hierarchy documentation read; no workbook measurement or source-data refresh."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -251,28 +261,52 @@
       "runtime_publication_commit": "06964827fa424d3aa77639814d4278c9f931bee5",
       "runtime_blob": "2bfdbf6223e12f47be31a946d9e48f455c55782d",
       "runtime_checked_at": "2026-12-17T06:13:47.598966+00:00"
+    },
+    "worksheet_children": {
+      "commit": "04102789f07b8f7f6c5047955eb2473af0b3ba21",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50039341437",
+      "blobs": {
+        "excel_copy.py": "1fbac4dc01283ba8087a4cb552d47ebc7c2c370f",
+        "tests/test_worksheet_children.py": "1566b34cb8c1da31ef8b7a5e1661395aeb94ad32"
+      },
+      "product_tests": 59,
+      "new_methods": 6,
+      "sources": [
+        "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-sheets",
+        "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/structure-of-a-spreadsheetml-document"
+      ],
+      "review_date": "2026-12-17",
+      "live_validation": false
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Existing workbook capability/runtime inspected; engineering health and child-namespace investigation handoff only. No product/dependency/license change."
+    "scope": "Optional child policy source/test exact bytes and hosted59 verified; deployed runtime follow-up pending. No release object."
   },
   "unresolved_gaps": [
-    "Root check does not validate child namespaces/sheetData/attributes/numeric sheetId/names or full schema.",
-    "No content authenticity, target alias rejection, complete OPC conformance or hostile-resource sandbox.",
-    "Conventional paths/Transitional subset can reject otherwise valid packages."
+    "Missing sheetData and cell/attribute/address/type/value semantics remain unchecked.",
+    "Reserved local names inside extensions reject too; supported subset can reject valid extended packages.",
+    "No full schema/OPC/authenticity/completeness or hostile-resource sandbox guarantee."
   ],
-  "next_task": "Rotate to excel-copy: investigate --strict-sheet-references acceptance of a valid worksheet root containing foreign-namespace sheetData/row/c elements. Add a minimal synthetic regression, define a bounded supported child-structure policy before implementation, preserve default behavior/source immutability/no-clobber output, and verify actual CLI. No full schema or hostile-resource guarantee.",
+  "next_task": "Implement an offline Modbus03/04 response-PDU decoder with explicit request function/quantity, exact byte-count/length validation and preserved exception responses; verify the official protocol source and synthetic/actual CLI cases. No ADU/CRC/network polling or device writes.",
   "lessons": [
-    "A fresh engineering checkpoint cannot refresh an older product execution."
+    "Root identity does not establish core child identity; unchecked semantic scope remains explicit.",
+    "A fresh engineering checkpoint cannot refresh an older runtime execution."
   ],
   "task_graph": {
     "completed": [
-      "fresh_head_instructions_health_runtime_handoff"
+      "fresh_owned_health",
+      "primary_sheet_hierarchy",
+      "failing_child_lookalikes",
+      "bounded_streaming_policy",
+      "59_269_17_CLI",
+      "public_blobs_hosted59"
     ],
-    "next": "investigate_supported_worksheet_child_namespaces"
+    "next": "verify_three_assigned_deployed_runtime_reports_then_Modbus_response_PDU"
   },
   "attempts": {
-    "checks": "Read-only health/runtime inspection; no product edit or new local execution."
+    "connector": "Expected-SHA same-content403 once, no retry; CLI unauthenticated/browser plugin unavailable.",
+    "implementation": "Before:17 failures/1 error. After:success fixture missing dimension corrected;59 passed. Wrong-directory repeat10 import errors corrected; exact public source59 passed.",
+    "browser": "Signed-in narrow edits succeeded; no identity/access/history changes."
   }
 }
