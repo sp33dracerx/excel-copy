@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T22:16:02.181Z",
+  "checked_at": "2026-12-17T23:15:31.775Z",
   "status": "checked_no_change",
-  "inspected_revision": "4bbcf9086f25d06e0b1e0949759682c266324d55",
+  "inspected_revision": "ba3b073ef5a0afeeddcc50acceba5ca6036b8797",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -296,7 +296,7 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Recover toolkit cooling/exchanger contracts and implement an offline two-stream sensible heat-balance comparison with explicit mass flow, heat capacity, terminal temperatures and absolute mismatch tolerance. Report both duties and residual without inferring UA or certifying field performance; analytical/synthetic/actual CLI tests and primary sources required.",
+  "next_task": "Rotate to excel-copy: audit Boolean literal cells under the opt-in worksheet policy using minimal synthetic fixtures. Demonstrate any ambiguous or coerced t=b values before implementing a bounded explicit 0/1 literal check from the captured snapshot. Preserve default behavior/source immutability/no-clobber, test unselected sheets and actual CLI; no formula evaluation or full OOXML claim.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing."
@@ -370,27 +370,18 @@
   },
   "current_run_health": {
     "checks": [
-      "Fresh head/instructions/state/latestCI inspected; no open issue returned",
+      "Fresh head/instructions/state/latestCI/runtime inspected; no open issue returned",
       "69 workbook tests passed in existing isolated pinned environment",
-      "Fresh deployed69 product/17 harness and isolated dependency installation passed; actual publication receipt and exact public report bytes verified"
+      "22:14 deployed isolated-install/product report inspected, checked_no_change"
     ],
     "source_freshness": "Offline synthetic tests only; no upstream refresh",
-    "publication": "Engineering heartbeat only; source unchanged",
-    "unresolved_gaps": [],
-    "next_task": "Recover workbook policy/state and select a demonstrated bounded improvement; preserve defaults, source snapshot and no-clobber.",
-    "blockers": [
-      "Connector403; authorized browser works"
+    "publication": "Engineering heartbeat only; workbook source unchanged",
+    "unresolved_gaps": [
+      "Opt-in cell policy is not full OOXML/authenticity validation"
     ],
-    "deployed": {
-      "run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50170586754",
-      "publication_commit": "a864c8933f11fb98e1ea2e009b2b16ee0718ebe5",
-      "runtime_blob": "d9b6eca76cb5b5ba72a71c629103d475ab1ea6f5",
-      "checked_at": "2026-12-17T22:14:49.658690+00:00",
-      "product_tests": 69,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "status": "checked_no_change",
-      "receipt": "Observed actual repository VERIFIED_PUBLICATION and matching public report blob at exact commit"
-    }
+    "next_task": "Rotate to excel-copy: audit Boolean literal cells under the opt-in worksheet policy using minimal synthetic fixtures. Demonstrate any ambiguous or coerced t=b values before implementing a bounded explicit 0/1 literal check from the captured snapshot. Preserve default behavior/source immutability/no-clobber, test unselected sheets and actual CLI; no formula evaluation or full OOXML claim.",
+    "blockers": [
+      "Connector403; authorized browser publishing works"
+    ]
   }
 }
