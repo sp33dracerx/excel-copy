@@ -1,5 +1,22 @@
 # excel-copy
 
+## Optional worksheet child structure
+
+The existing --strict-sheet-references / strict_sheet_references=True option now checks a bounded cell-table subset in every referenced worksheet, including unselected targets, before openpyxl. Default False retains prior behavior. Install with python3 -m pip install -r requirements.txt, then run:
+
+```sh
+python3 excel_copy.py source.xlsx new-output.xlsx --strict-sheet-references
+python3 -m unittest discover -s tests -v
+```
+
+Any element whose local name is sheetData, row or c must use the SpreadsheetML2006 main namespace and occur on exactly the worksheet/sheetData/row/c chain. At most one sheetData is permitted. Direct children of sheetData must be rows; direct children of rows must be cells. Foreign/unqualified lookalikes, misplaced core elements, duplicate tables and wrapper elements inside that chain reject with API ValueError or CLI2/stderr before loader entry, with no output or source change. Namespace prefixes are interchangeable. Existing output bytes remain intact on refusal. Existing bounded capture, depth64, ZIP/CRC/XML checks and independent content-type policy still apply, without a second filesystem read or retained element tree.
+
+This deliberately narrow policy does not require sheetData to exist: absent/empty tables retain previous preflight acceptance, although the format describes a required cell table and export may independently reject missing dimensions. Attributes, row/cell addresses, types, cell children/values, ordering of other worksheet children, extension semantics and full schema validity remain unchecked. Unknown names outside sheetData/row can pass unless they use one of the three reserved local names. Even extension content with a reserved local name rejects; this supported subset may reject valid extended packages. No complete OOXML/OPC, authenticity, completeness, hostile-resource or successful-loading guarantee. No formula calculation, template/COM, network or equipment operations.
+
+Six new synthetic/actual CLI methods and59 workbook tests pass in a fresh pinned environment; pip check passes. Covers foreign/unqualified children, wrong parents, duplicates/wrappers, unselected sheets, three-byte chunks, prefixed populated and empty/absent tables, actual CLI0/2, source immutability and no-clobber output. Regressions failed against prior code. One populated success fixture initially lacked a dimension declaration and correctly hit the existing export refusal; the fixture was corrected without weakening that check.
+
+Primary context read2026-12-17UTC: [Microsoft working with sheets](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-sheets), particularly the cell-table/row/cell hierarchy, and [document structure](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/structure-of-a-spreadsheetml-document), updated2025-01-14, for worksheet namespace context. Public rendered text was readable despite generic authorization banners; no restricted access attempted. Only technical concepts referenced, no upstream prose/code, standard text, figures or private workbook materials copied. Original MIT implementation/fixtures; unchanged openpyxl3.1.5 and et-xmlfile2.0.0 MIT, defusedxml0.7.1 PSF2 dependencies. No API credentials/rates, live integration or upstream measurement/publication freshness claim. Earlier root-only limitations below describe the previous stage and are superseded for these three child names.
+
 Offline literal-value export from one XLSX sheet to a **new** XLSX workbook. Python 3.12; no Excel installation or COM required.
 
 ```sh
