@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T20:13:59.981Z",
-  "status": "changed_verified",
-  "inspected_revision": "339f58ef6b4a146722bd578cf06ba0a1896be6d9",
+  "checked_at": "2026-12-17T21:06:07.417Z",
+  "status": "checked_no_change",
+  "inspected_revision": "68c9eca39aed79a9ee24f5ea778f0641a05c1bc3",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -370,27 +370,18 @@
   },
   "current_run_health": {
     "checks": [
-      "64 workbook tests passed in existing isolated pinned environment",
-      "Fresh head/instructions/status/issues/latestCI and17:17 runtime inspected; no open issue returned",
-      "Fresh deployed64 product/17 harness and isolated dependency install passed; actual publication receipt and exact-commit runtime bytes verified"
+      "Fresh head/instructions/checkpoints/latestCI inspected; no open issues returned",
+      "69 workbook tests passed in existing isolated pinned environment",
+      "20:13 deployed69 isolated-install/runtime report inspected: checked_no_change"
     ],
     "source_freshness": "Offline synthetic tests only; no upstream refresh",
-    "publication": "Engineering heartbeat only; workbook source unchanged",
+    "publication": "Engineering heartbeat only; workbook code unchanged",
+    "unresolved_gaps": [
+      "Cell child policy is narrow opt-in, not full schema/authenticity verification"
+    ],
+    "next_task": "Recover fresh workbook head/state and inspect opt-in type/value consistency before selecting a demonstrated bounded improvement; preserve defaults, captured source and no-clobber output.",
     "blockers": [
       "Connector403; authorized signed-in browser works"
-    ],
-    "next_task": "Rotate to excel-copy: recover fresh head/instructions/status and audit duplicate or conflicting cell value/formula child elements under the existing opt-in worksheet policy. Demonstrate any gap with minimal synthetic failing fixtures before changing code; define a bounded policy, preserve defaults, captured source immutability and no-clobber publication, and verify actual CLI. No full OOXML schema/authenticity claim.",
-    "deployed": {
-      "run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50136413060",
-      "publication_commit": "3b96648c163ca4c8be46791b97ac524a147c7866",
-      "runtime_blob": "e1939e462d398977be620b3a9c57e3f8f0d835e5",
-      "checked_at": "2026-12-17T19:18:32.614095+00:00",
-      "inspected_revision": "c138df8173a22b09e3148fa340ba6f2c960f1507",
-      "product_tests": 64,
-      "harness_tests": 17,
-      "status": "checked_no_change",
-      "engineering_fresh": true,
-      "receipt": "Observed actual repository VERIFIED_PUBLICATION and matching report blob at exact publication commit"
-    }
+    ]
   }
 }
