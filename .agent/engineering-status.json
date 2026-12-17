@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T00:07:45.740Z",
+  "checked_at": "2026-12-17T01:11:08.175Z",
   "status": "checked_no_change",
-  "inspected_revision": "dbcc12c02889ac0dfa11f008f1ffd47a064b876a",
+  "inspected_revision": "50c15a73c051f6a9220415e5434c93f0597bfbe2",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "health_and_runtime_inspection",
+      "name": "owned_health_runtime_inspection",
       "result": "passed",
-      "scope": "Fresh owned head/AGENTS/status/issues/latest CI inspected; no assigned issues/failures. Deployed23:08UTC run49928344469 passed47 product/17 harness and isolated pinned installation; actual earlier report inspected, no new local workbook test or source-data refresh."
+      "scope": "Fresh head/AGENTS/checkpoints/issues/latest CI inspected; no issues/failures. Actual deployed00:58:07UTC report49946255645 product/isolated install exits0 and fresh engineering inspected. Earlier execution, not a new local test or upstream data refresh."
     }
   ],
   "source_freshness": {
@@ -178,14 +178,14 @@
   },
   "publication": {
     "scope": "Engineering operational checkpoint only",
-    "verification": "Fresh engineering health checkpoint; prior verified deployed47/17 receipt retained at actual execution time. No workbook product edit this run."
+    "verification": "Fresh assigned engineering checkpoint; exact-head read pending. No workbook product changes. Earlier runtime evidence retained separately."
   },
   "unresolved_gaps": [
     "Worksheet-only conventional path/namespace policy; may reject valid OPC.",
     "No target-root/schema/content authentication or complete graph/alias validation.",
     "Existing parser/decompressor and hostile-resource sandbox limits remain."
   ],
-  "next_task": "Implement an offline commissioning evidence-reference coverage validator joining declared evidence IDs to manifest paths and digests. Reject ambiguous bindings and report missing references explicitly; keep byte consistency separate from evidence acceptance, authenticity and readiness. Add synthetic and actual CLI tests, with no equipment access.",
+  "next_task": "Implement an offline pump hydraulic and electrical power balance from explicit SI flow, head, density and pump/motor/VFD efficiencies. Add unit, zero-flow, finite-value and analytical/actual CLI tests. Do not infer system operating points, equipment suitability or guaranteed savings.",
   "lessons": [
     "Source preservation and no-clobber publication require explicit contracts; do not treat cached formula values as current calculations.",
     "Run documented tests from repository root; parent workspace discovery does not establish product failure.",
