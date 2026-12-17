@@ -1,26 +1,36 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T13:18:10.360Z",
-  "status": "checked_no_change",
-  "inspected_revision": "965b4fa0f37f7763e96921f7effad44ce730d252",
+  "checked_at": "2026-12-17T14:14:46.740Z",
+  "status": "changed_verified",
+  "inspected_revision": "a6290cc77261dd4cefd41f03c122c4ca85537f99",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh owned head/AGENTS/domain/runtime/issues/latest CI inspected; no assigned issue/CI failure/product change."
+      "scope": "Fresh five owned heads/AGENTS/domain/runtime/issues/latest CI inspected; assigned clear and other-owner gaps untouched."
     },
     {
-      "name": "deployed_runtime",
+      "name": "local_behavior",
       "result": "passed",
-      "scope": "Manual50061806777 passed59 product/17 harness, isolated venv/install/product0. Actual owner/repository VERIFIED_PUBLICATION and exact-commit report inspected; checked_no_change with fresh engineering age88.986149seconds. No live/source-data refresh."
+      "scope": "Five methods produced24 failures before; all64 workbook/281 toolkit/17 harness passed after, including actual CLI0/2, tiny chunks, source/no-clobber. Existing pinned environment pip check passed; no fresh local install."
+    },
+    {
+      "name": "publication",
+      "result": "passed",
+      "scope": "Source1c8366f4a3583df4c709bed9a7878e9e840cc1ad/testc47d29381378c8d3b68b79e31fe7c499f9db748a match checked bytes; hosted64 CI50071922785 passed. README/CHANGELOG/HANDOFF public."
+    },
+    {
+      "name": "runtime_inspection",
+      "result": "pending",
+      "scope": "Prior13:17UTC59/17 runtime remains earlier actual execution; fresh64 deployed follow-up pending."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": null,
-    "scope": "Health only, no workbook/source-data refresh."
+    "upstream_fetch": "2026-12-17",
+    "scope": "Microsoft coordinate concepts/grid limits read, no workbook or upstream measured dataset refresh."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -268,31 +278,51 @@
       "review_date": "2026-12-17",
       "live_validation": false,
       "runtime_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50040664710"
+    },
+    "coordinates": {
+      "commit": "228252de2484b88e8646f12d74375249b3fc5159",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50071922785",
+      "blobs": {
+        "excel_copy.py": "1c8366f4a3583df4c709bed9a7878e9e840cc1ad",
+        "tests/test_coordinates.py": "c47d29381378c8d3b68b79e31fe7c499f9db748a"
+      },
+      "product_tests": 64,
+      "new_methods": 5,
+      "sources": [
+        "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-sheets",
+        "https://support.microsoft.com/en-us/excel/excel-specifications-and-limits"
+      ],
+      "review_date": "2026-12-17",
+      "live_validation": false
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Workbook code unchanged; fresh engineering checkpoint and deployed59 report verified."
+    "scope": "Exact code/test and hosted64 verified; fresh64 deployed follow-up pending. No release object."
   },
   "unresolved_gaps": [
-    "Missing sheetData and cell/attribute/address/type/value semantics remain unchecked.",
-    "Reserved local names inside extensions reject too; supported subset can reject valid extended packages.",
-    "No full schema/OPC/authenticity/completeness or hostile-resource sandbox guarantee."
+    "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
+    "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
+    "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Rotate to excel-copy: audit optional strict-sheet-references row indices and A1 cell-coordinate consistency with minimal synthetic fixtures. Define a bounded supported policy before changing code, preserve default behavior, source capture and no-clobber output, and verify actual CLI. No full OOXML schema or document-authenticity claim.",
+  "next_task": "Implement an offline service work-order history validator with explicit allowed state transitions, strictly increasing UTC event times and evidence required for closure. Add original synthetic/actual CLI tests, reject invalid transitions without claiming verified repair, and keep dispatch, messages and equipment access out of scope.",
   "lessons": [
-    "Root identity does not establish core child identity; unchecked semantic scope remains explicit.",
-    "A fresh engineering checkpoint cannot refresh an older runtime execution.",
-    "Harness self-tests emit example publication receipts; match the exact owner/repository receipt before reading its commit."
+    "Valid XML does not establish consistent row/cell coordinates.",
+    "UI hydration may clear a new filename; inspect live filename/editor state before committing."
   ],
   "task_graph": {
     "completed": [
-      "fresh_owned_health_runtime_inspection",
-      "deployed59_fresh_report_verified"
+      "fresh_owned_health",
+      "primary_coordinates_grid",
+      "failing24_regressions",
+      "64_281_17_CLI",
+      "public_hashes_hosted64"
     ],
-    "next": "coordinate_policy_audit"
+    "next": "verify_deployed64_then_service_work_order_history"
   },
   "attempts": {
-    "checks": "Read-only workbook health, no code/new local suite."
+    "connector": "Expected-SHA same-content403 once/no retry; CLI unauthenticated/browser plugin unavailable.",
+    "implementation": "24 failures before;64 passed first integrated run; no repair.",
+    "browser": "Signed-in publication recovered editor/dialog hydration and cleared filename after fresh state reads; no overwrite/access/identity/history changes."
   }
 }
