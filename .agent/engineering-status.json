@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T01:11:08.175Z",
+  "checked_at": "2026-12-17T01:12:59.012Z",
   "status": "checked_no_change",
   "inspected_revision": "50c15a73c051f6a9220415e5434c93f0597bfbe2",
   "execution": "scheduled_engineering",
@@ -75,10 +75,10 @@
       "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49928344469",
-      "publication_commit": "a2300a24c84461c2f67982ba28fb63ad9319a5b4",
-      "runtime_blob": "83e8588acbefb4fd892273682f6cdb0a5391a50a",
-      "checked_at": "2026-12-16T23:08:49.882527+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49946255645",
+      "publication_commit": "50c15a73c051f6a9220415e5434c93f0597bfbe2",
+      "runtime_blob": "2bce46d8d8322ab008048c202858f01fe1fa0e0a",
+      "checked_at": "2026-12-17T00:58:07.543713+00:00",
       "status": "checked_no_change",
       "product_tests": 47,
       "harness_tests": 17
@@ -178,7 +178,7 @@
   },
   "publication": {
     "scope": "Engineering operational checkpoint only",
-    "verification": "Fresh assigned engineering checkpoint; exact-head read pending. No workbook product changes. Earlier runtime evidence retained separately."
+    "verification": "Engineering checkpoint exact-head read verified; recent00:58UTC deployed47/17, isolated installation and actual publication receipt/report verified. No new workbook product edits or upstream freshness claim."
   },
   "unresolved_gaps": [
     "Worksheet-only conventional path/namespace policy; may reject valid OPC.",
