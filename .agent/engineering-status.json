@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T19:19:43.542Z",
-  "status": "checked_no_change",
-  "inspected_revision": "656c9870f70b006574fffc2e559ca9aca7f7df3d",
+  "checked_at": "2026-12-17T20:12:12.225Z",
+  "status": "changed_verified",
+  "inspected_revision": "339f58ef6b4a146722bd578cf06ba0a1896be6d9",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -296,16 +296,23 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Rotate to excel-copy: recover fresh head/instructions/status and audit duplicate or conflicting cell value/formula child elements under the existing opt-in worksheet policy. Demonstrate any gap with minimal synthetic failing fixtures before changing code; define a bounded policy, preserve defaults, captured source immutability and no-clobber publication, and verify actual CLI. No full OOXML schema/authenticity claim.",
+  "next_task": "Recover toolkit cooling/exchanger contracts and implement an offline two-stream sensible heat-balance comparison with explicit mass flow, heat capacity, terminal temperatures and absolute mismatch tolerance. Report both duties and residual without inferring UA or certifying field performance; analytical/synthetic/actual CLI tests and primary sources required.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing."
   ],
   "task_graph": {
     "completed": [
-      "fresh_owned_health_runtime_inspection"
+      "fresh_owned_health",
+      "primary_semantics",
+      "baseline_regressions",
+      "bounded_streaming_policy",
+      "69_312_17_22_CLI",
+      "privacy_license_review",
+      "public_hashes_hosted69",
+      "docs_handoff"
     ],
-    "next": "recover_next_fresh_workbook_health_and_policy"
+    "next": "deployed69_receipt_then_stream_heat_balance"
   },
   "attempts": {
     "health_inspection": 1,
@@ -313,28 +320,40 @@
   },
   "current_run": {
     "checks": [
-      "64 workbook tests passed in existing isolated pinned environment",
-      "Latest hostedCI runs succeeded;15:11 runtime isolated install/product report inspected",
-      "Fresh deployed64 product/17 harness and isolated dependency installation passed; stale runtime execution gap resolved"
+      "Fresh five owned heads/instructions/state/issues/latestCI/runtime inspected; no open issues returned",
+      "69 workbook tests including5 new synthetic/actualCLI methods passed; source immutability/no-clobber preserved",
+      "312 toolkit/17 harness/22 inventory passed; existing pinned-environment pip check passed",
+      "Public source/test blobs match checked bytes; hosted69 CI50146778393 passed",
+      "Whitespace/privacy/credential-pattern/original-MIT and unchanged dependency-license review passed"
     ],
-    "source_freshness": "Offline synthetic tests only; no upstream refresh",
-    "publication": "Heartbeat only; source unchanged",
-    "unresolved_gaps": [],
-    "blockers": [
-      "Connector403; signed-in browser works"
+    "source_freshness": {
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.cell?view=openxml-3.0.1",
+        "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-formulas"
+      ],
+      "read_date_utc": "2026-12-17",
+      "upstream_measurements": null,
+      "scope": "Primary cell semantics; original bounded opt-in policy, no data refresh"
+    },
+    "publication": {
+      "status": "verified_public",
+      "commit": "b7d8b9e822c27cc3a048e70eeef02fedd4fd7a4d",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50146778393",
+      "source_blob": "543b46b5a25bb30b8e4d77038a81f66f4841033b",
+      "test_blob": "53eb6a39833b4a2efc412c75b0ccce17601d09dd"
+    },
+    "attempts": {
+      "baseline": "5 methods1 failure16 errors; absent rejection reached patched loader; fixture discovery corrected",
+      "implementation": 1,
+      "repair": 0,
+      "connector": "403 once/no retry",
+      "browser": "published"
+    },
+    "unresolved_gaps": [
+      "No full schema, type/value agreement, formula/cache/rich-text/authenticity verification",
+      "Deployed69 verification pending;19:47 report executed64"
     ],
-    "next_task": "On the next run, recover fresh workbook head/instructions/issues/CI/runtime and inspect the bounded coordinate/XML policy before selecting another demonstrated improvement. Preserve default behavior, captured source immutability and no-clobber output.",
-    "deployed": {
-      "run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50111753322",
-      "publication_commit": "02615b252edb7daafd5f1af164ec6c5aaff1cdb0",
-      "runtime_blob": "ab15b9aaafe497bfdae5ba2cd7738c2729ab0d5e",
-      "checked_at": "2026-12-17T17:17:28.298785+00:00",
-      "product_tests": 64,
-      "harness_tests": 17,
-      "status": "checked_no_change",
-      "engineering_fresh": true,
-      "receipt": "Observed actual job VERIFIED_PUBLICATION and public report; isolated install/product checks passed"
-    }
+    "next_task": "Recover toolkit cooling/exchanger contracts and implement an offline two-stream sensible heat-balance comparison with explicit mass flow, heat capacity, terminal temperatures and absolute mismatch tolerance. Report both duties and residual without inferring UA or certifying field performance; analytical/synthetic/actual CLI tests and primary sources required."
   },
   "current_run_health": {
     "checks": [
