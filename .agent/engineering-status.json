@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T21:06:07.417Z",
+  "checked_at": "2026-12-17T22:13:10.678Z",
   "status": "checked_no_change",
-  "inspected_revision": "68c9eca39aed79a9ee24f5ea778f0641a05c1bc3",
+  "inspected_revision": "4bbcf9086f25d06e0b1e0949759682c266324d55",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -370,18 +370,18 @@
   },
   "current_run_health": {
     "checks": [
-      "Fresh head/instructions/checkpoints/latestCI inspected; no open issues returned",
+      "Fresh head/instructions/state/latestCI inspected; no open issue returned",
       "69 workbook tests passed in existing isolated pinned environment",
-      "20:13 deployed69 isolated-install/runtime report inspected: checked_no_change"
+      "20:13 deployed isolated-install/product report inspected; fresh runtime refresh pending"
     ],
     "source_freshness": "Offline synthetic tests only; no upstream refresh",
-    "publication": "Engineering heartbeat only; workbook code unchanged",
+    "publication": "Engineering heartbeat only; source unchanged",
     "unresolved_gaps": [
-      "Cell child policy is narrow opt-in, not full schema/authenticity verification"
+      "Prior runtime over2h or approaching2h; actual refresh pending"
     ],
-    "next_task": "Recover fresh workbook head/state and inspect opt-in type/value consistency before selecting a demonstrated bounded improvement; preserve defaults, captured source and no-clobber output.",
+    "next_task": "Recover workbook policy/state and select a demonstrated bounded improvement; preserve defaults, source snapshot and no-clobber.",
     "blockers": [
-      "Connector403; authorized signed-in browser works"
+      "Connector403; authorized browser works"
     ]
   }
 }
