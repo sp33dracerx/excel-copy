@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T07:17:45.978Z",
+  "checked_at": "2026-12-17T07:21:12.754Z",
   "status": "checked_no_change",
-  "inspected_revision": "12ada7fca01f02d0441bfa7a6dd8e4dc3d0fd2c9",
+  "inspected_revision": "9343e3c0516da72d6d4a29ec779f8a988c0f06d7",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -11,9 +11,9 @@
       "scope": "Fresh owned head/AGENTS/domain/runtime/issues/latest CI inspected; no assigned issue/CI failure or product changes."
     },
     {
-      "name": "prior_deployed_behavior",
+      "name": "current_deployed_behavior",
       "result": "passed",
-      "scope": "Prior05:12UTC runtime passed53 workbook/17 harness with isolated pinned dependency installation exit0. That execution is now older than2h, not refreshed by this checkpoint; fresh manual execution pending. No local workbook suite run in this engineering session."
+      "scope": "Manual49999645638 passed53 workbook/17 harness; isolated venv creation/pinned dependency installation/product checks all exit0. VERIFIED_PUBLICATION and exact-commit runtime report verified. Engineering fresh age110.505928s checked_no_change; overall checked_no_change. No local workbook suite claimed and no source-data refresh; manual dispatch does not prove scheduled continuity."
     }
   ],
   "source_freshness": {
@@ -80,14 +80,14 @@
       "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49981726428",
-      "publication_commit": "d1ba814c6ea92c376b7fb226f09320577f0b61cd",
-      "runtime_blob": "a01e6584687d2ca46646465f3de2e7cb7b3b0811",
-      "checked_at": "2026-12-17T05:12:29.239663+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49999645638",
+      "publication_commit": "9343e3c0516da72d6d4a29ec779f8a988c0f06d7",
+      "runtime_blob": "7130fe3dab3af60c16c0f18d18e57aa4674437eb",
+      "checked_at": "2026-12-17T07:19:36.483928+00:00",
       "status": "checked_no_change",
       "product_tests": 53,
       "harness_tests": 17,
-      "publication_receipt": "Actual VERIFIED_PUBLICATION and exact-commit runtime bytes verified; manual dispatch."
+      "publication_receipt": "Actual VERIFIED_PUBLICATION and exact-commit report inspected; manual dispatch."
     },
     "source_snapshot": {
       "commit": "7188e9e71cd8ee24c3215f32c7550bf13ef5b44f",
@@ -255,25 +255,26 @@
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Existing worksheet-root capability remains public; health inspection found no product change. Prior05:12UTC execution is separately stale; fresh deployed53 follow-up pending."
+    "scope": "Fresh engineering health and deployed53/17 isolated runtime49999645638 verified public. No product/dependency/license changes or release."
   },
   "unresolved_gaps": [
     "Root check does not validate child namespaces/sheetData/attributes/numeric sheetId/names or full schema.",
     "No content authenticity, target alias rejection, complete OPC conformance or hostile-resource sandbox.",
     "Conventional paths/Transitional subset can reject otherwise valid packages."
   ],
-  "next_task": "Verify fresh assigned hourly runtime and its exact-commit report for53 workbook tests/17 harness/isolated dependencies. Preserve workbook limitations and continue relevant bounded workbook backlog after toolkit motor calculation rotation.",
+  "next_task": "On the next run, inspect fresh workbook head/instructions/issues/CI/runtime and the existing HANDOFF before selecting a bounded workbook improvement. Preserve source capture/no-clobber behavior and documented strict-subset limits.",
   "lessons": [
     "A fresh engineering checkpoint cannot refresh an older product execution."
   ],
   "task_graph": {
     "completed": [
-      "fresh_head_instructions_issues_CI_prior_runtime"
+      "fresh_head_instructions_issues_CI_prior_runtime",
+      "fresh53_17_isolated_runtime_receipt"
     ],
-    "next": "fresh_workbook_runtime_receipt"
+    "next": "recover_fresh_workbook_health_and_handoff"
   },
   "attempts": {
     "publication": "Narrow authorized signed-in status edit; no product/dependency/license/other-owner changes.",
-    "checks": "Fresh deployed follow-up pending; no local workbook tests claimed."
+    "checks": "Fresh deployed53/17 and isolated dependencies passed; no local workbook suite claimed."
   }
 }
