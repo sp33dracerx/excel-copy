@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T11:15:08.780Z",
+  "checked_at": "2026-12-17T11:20:25.172Z",
   "status": "changed_verified",
-  "inspected_revision": "c55276917a4429e6d488b2e800e5d06f78f2e4e9",
+  "inspected_revision": "c8a708151f8cda106a15c7adcab4ff9f50a64599",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -21,9 +21,9 @@
       "scope": "Source/test blobs match checked bytes; hosted59 CI50039341437 passed. README/CHANGELOG/HANDOFF public."
     },
     {
-      "name": "runtime_inspection",
-      "result": "pending",
-      "scope": "Prior09:11:37UTC runtime53/17 is now older than2h. New deployed59 execution will be verified separately; heartbeat is not execution evidence."
+      "name": "deployed_runtime",
+      "result": "passed",
+      "scope": "Manual50040664710 passed59 product/17 harness, isolated venv/install/product exit0. Actual repository-scoped VERIFIED_PUBLICATION and exact-commit JSON inspected; report checked_no_change with fresh changed_verified engineering age248.980742seconds. Deployed source blob matches locally checked source. Shared pin unchanged."
     }
   ],
   "source_freshness": {
@@ -90,14 +90,14 @@
       "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50017741712",
-      "publication_commit": "64ae0e32296c65c6e000e91af6e36d5ba6933d9a",
-      "runtime_blob": "2e3be052f237bf646f498abeaa86c20025cfe182",
-      "checked_at": "2026-12-17T09:11:37.622687+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50040664710",
+      "publication_commit": "c8a708151f8cda106a15c7adcab4ff9f50a64599",
+      "runtime_blob": "16428692a9f6e4bac1eb277a0f579c06b38300f2",
+      "checked_at": "2026-12-17T11:19:17.760742+00:00",
       "status": "checked_no_change",
-      "product_tests": 53,
+      "product_tests": 59,
       "harness_tests": 17,
-      "publication_receipt": "Actual VERIFIED_PUBLICATION and exact-commit report inspected; manual dispatch."
+      "publication_receipt": "Actual repository-scoped log receipt and report at exact commit verified; manual dispatch."
     },
     "source_snapshot": {
       "commit": "7188e9e71cd8ee24c3215f32c7550bf13ef5b44f",
@@ -276,12 +276,13 @@
         "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/structure-of-a-spreadsheetml-document"
       ],
       "review_date": "2026-12-17",
-      "live_validation": false
+      "live_validation": false,
+      "runtime_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50040664710"
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Optional child policy source/test exact bytes and hosted59 verified; deployed runtime follow-up pending. No release object."
+    "scope": "Exact source/test blobs, hosted59 CI50039341437, README/CHANGELOG/HANDOFF and deployed59 runtime50040664710 verified. No release object or live workbook/field validation."
   },
   "unresolved_gaps": [
     "Missing sheetData and cell/attribute/address/type/value semantics remain unchecked.",
@@ -291,7 +292,8 @@
   "next_task": "Implement an offline Modbus03/04 response-PDU decoder with explicit request function/quantity, exact byte-count/length validation and preserved exception responses; verify the official protocol source and synthetic/actual CLI cases. No ADU/CRC/network polling or device writes.",
   "lessons": [
     "Root identity does not establish core child identity; unchecked semantic scope remains explicit.",
-    "A fresh engineering checkpoint cannot refresh an older runtime execution."
+    "A fresh engineering checkpoint cannot refresh an older runtime execution.",
+    "Harness self-tests emit example publication receipts; match the exact owner/repository receipt before reading its commit."
   ],
   "task_graph": {
     "completed": [
@@ -300,13 +302,16 @@
       "failing_child_lookalikes",
       "bounded_streaming_policy",
       "59_269_17_CLI",
-      "public_blobs_hosted59"
+      "public_blobs_hosted59",
+      "deployed59_runtime_receipt_verified"
     ],
-    "next": "verify_three_assigned_deployed_runtime_reports_then_Modbus_response_PDU"
+    "next": "offline_Modbus_response_PDU"
   },
   "attempts": {
     "connector": "Expected-SHA same-content403 once, no retry; CLI unauthenticated/browser plugin unavailable.",
     "implementation": "Before:17 failures/1 error. After:success fixture missing dimension corrected;59 passed. Wrong-directory repeat10 import errors corrected; exact public source59 passed.",
-    "browser": "Signed-in narrow edits succeeded; no identity/access/history changes."
+    "browser": "Signed-in narrow edits succeeded; no identity/access/history changes.",
+    "receipts": "Initial generic receipt parser selected example hash and returned404; changed to exact owner/repository matching and verified actual reports. No success claimed from fixture receipt.",
+    "dispatch": "Initial workbook button selection did not dispatch; API inspection confirmed absence, then explicit loaded-dialog confirmation dispatched one actual run."
   }
 }
