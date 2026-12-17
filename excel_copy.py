@@ -8,6 +8,7 @@ from pathlib import Path
 import tempfile
 import os
 import re
+import posixpath
 from openpyxl.utils.cell import range_boundaries
 from zipfile import ZipFile
 from openpyxl import Workbook, load_workbook
@@ -233,12 +234,30 @@ class _SheetReferenceSink(_XMLSink):
 class _WorkbookLinksSink(_RelationshipSink):
     def __init__(self, members):
         super().__init__('xl/_rels/workbook.xml.rels', members, [0])
-        self.types = {}
+        self.types, self.targets = {}, {}
 
     def start(self, tag, attrs):
         super().start(tag, attrs)
         if self.depth == 2:
             self.types[attrs['Id']] = attrs['Type']
+            # The parent has already validated the literal internal path.
+            self.targets[attrs['Id']] = posixpath.normpath(
+                posixpath.join('xl', attrs['Target'])).lstrip('/')
+
+
+class _WorksheetRootSink(_XMLSink):
+    def __init__(self):
+        self.depth = 0
+
+    def start(self, tag, attrs):
+        if self.depth == 0 and tag != _SheetReferenceSink.NS + 'worksheet':
+            raise ValueError('unsupported worksheet root or namespace')
+        if self.depth >= 64:
+            raise ValueError('worksheet XML nesting exceeds policy')
+        self.depth += 1
+
+    def end(self, tag):
+        self.depth -= 1
 
 
 def _check_sheet_references(captured):
@@ -257,6 +276,17 @@ def _check_sheet_references(captured):
         kind = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet'
         if not sheets.references or any(links.types.get(identifier) != kind for identifier in sheets.references):
             raise ValueError('missing or wrong-type worksheet relationship')
+        # Validate each unique referenced target, including non-XML suffixes.
+        for name in sorted({links.targets[i] for i in sheets.references}):
+            parser = XMLParser(target=_WorksheetRootSink(), forbid_dtd=True,
+                               forbid_entities=True, forbid_external=True)
+            try:
+                with archive.open(name) as stream:
+                    for chunk in iter(lambda: stream.read(STREAM_CHUNK_BYTES), b''):
+                        parser.feed(chunk)
+                parser.close()
+            except (DefusedXmlException, ParseError) as exc:
+                raise ValueError('worksheet target XML rejected: ' + name) from exc
 
 
 class _ContentTypesSink(_XMLSink):
