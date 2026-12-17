@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T03:17:28.170Z",
+  "checked_at": "2026-12-17T04:12:29.150Z",
   "status": "checked_no_change",
-  "inspected_revision": "d679821cf8baf4dd16618f5673cedd3f7c54d5a3",
+  "inspected_revision": "255ceb9045ba6729884f9f14caf811807b2969f8",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five owned nonarchived heads/instructions/state/issues/latest CI inspected. Assigned issues/latest failures clear; ERCOT issue1/stale queue remain owner scope."
+      "scope": "Five owned heads/AGENTS/state/latest CI/issues inspected; assigned issues/latest failures clear. ERCOT issue1/stale queue and separate missing threat-intel checkpoint remain owner scope."
     },
     {
       "name": "local_behavior",
       "result": "passed",
-      "scope": "47 product tests passed in existing pinned environment. Base interpreter first lacked defusedxml; corrected environment without code changes."
+      "scope": "47 product tests passed in existing pinned environment; no product changes."
     },
     {
       "name": "publication",
       "result": "passed",
-      "scope": "No domain product changes; assigned heartbeat and continuation only."
+      "scope": "Toolkit inverse-flow source/test hashes match checked bytes; hosted236 CI49973509707 passed. README/CHANGELOG0.28.0 and authoritative HANDOFF public."
     },
     {
-      "name": "current_deployed_runtime",
+      "name": "runtime_inspection",
       "result": "passed",
-      "scope": "Manual runtime 49966115664 passed 47 product/17 harness; actual VERIFIED_PUBLICATION and exact-commit runtime bytes verified. Engineering checkpoint fresh. Workbook isolated venv/install/product exit0. Inventory/workbook healthy; toolkit partial solely separate missing threat-intel checkpoint. Shared pin unchanged. Manual runs do not establish schedule continuity."
+      "scope": "Earlier03:15-03:16UTC assigned reports passed229 toolkit/47 workbook/18 inventory and17 harness; workbook isolated install0. They predate236 toolkit. Current toolkit follow-up will be recorded separately. No schedule-continuity claim."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "Local counting extension uses existing source ledger. No new upstream/source-data freshness claim."
+    "scope": "No new upstream data fetch or freshness claim."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -207,43 +207,53 @@
       "ercot_mcp_checked_at": "2026-12-17T02:30:27.911467+00:00",
       "ercot_queue_checked_at": "2026-12-16T07:31:43.925527+00:00",
       "scope": "Owner states partial; queue stale. No other-owner edits."
+    },
+    "inverse_flow_uncertainty": {
+      "commit": "5ed0eec3cd06b727740deac9772d6b053a1561a1",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49973509707",
+      "blobs": {
+        "cooling_flow_uncertainty.py": "306c1689b9806eca800fc16f07809134f78afb6d",
+        "tests/test_cooling_flow_uncertainty.py": "1890929e7b6fd9f7d406354138cd0b21a1d61adb"
+      },
+      "product_tests": 236,
+      "new_methods": 7,
+      "harness_tests": 17,
+      "sources": [
+        "https://physics.nist.gov/cuu/Uncertainty/combination.html",
+        "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty"
+      ],
+      "review_date": "2026-12-17",
+      "live_validation": false
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Source/test hashes and hosted18 inventory CI verified; all three assigned fresh manual runtime receipts and exact-commit report bytes inspected. No release object created."
+    "scope": "Capability bytes and hosted236 verified; new236 deployed follow-up pending separate receipt."
   },
   "unresolved_gaps": [
     "Worksheet-only conventional path/namespace policy; may reject valid OPC.",
     "No target-root/schema/content authentication or complete graph/alias validation.",
     "Existing parser/decompressor and hostile-resource sandbox limits remain."
   ],
-  "next_task": "Extend toolkit cooling uncertainty to inverse-flow estimates with explicit heat/density/heat-capacity/delta-T uncertainties, positive denominator interval bounds and independent first-order standard propagation. Preserve existing forward API; add analytical and actual CLI tests, with no coverage-probability or physical-validation claim.",
+  "next_task": "Extend excel-copy strict sheet-reference validation to require each referenced worksheet XML root and namespace to match the supported worksheet contract before openpyxl export. Add synthetic foreign-root/namespace and mislabeled-target fixtures, actual CLI rejection, and preserve source immutability/no-clobber output.",
   "lessons": [
-    "Partition rejection labels with first-failure precedence; retain aggregate and accepted URL semantics.",
-    "Compare old output fields against baseline; keep runtime execution receipts separate from engineering heartbeats."
+    "Inverse denominators require opposite interval corners and a strictly positive domain.",
+    "Standard propagation is a local approximation; shared sensor/property errors can invalidate asserted independence."
   ],
   "task_graph": {
     "completed": [
-      "recover_owned_heads_instructions_state_health",
-      "define_rejection_partition_acceptance",
-      "failing_synthetic_cli_regressions",
-      "additive_reason_classification",
-      "18_product_500_baseline_229_toolkit_47_workbook_17_harness",
-      "privacy_license_diff_review",
-      "public_blob_and_hosted_ci_verification",
-      "three_fresh_deployed_runtime_receipts"
+      "recover_heads_instructions_health",
+      "primary_metrology_review",
+      "inverse_positive_domain_implementation",
+      "236_product_17_harness_47_workbook_18_inventory",
+      "privacy_license_review",
+      "remote_hashes_hosted236"
     ],
-    "next": "inverse_flow_cooling_uncertainty",
-    "dependencies": [
-      "positive_denominator_interval_domain",
-      "explicit_independent_standard_propagation",
-      "preserve_forward_api"
-    ]
+    "next": "worksheet_target_root_validation"
   },
   "attempts": {
-    "connector": "Scepscrap expected-SHA same-content write probe403 once; no identical retry.",
-    "implementation": "Five new test methods failed before; first post-change18 passed;500 prior-output comparisons passed. Workbook base-interpreter dependency failure corrected by existing pinned environment,47 passed.",
-    "browser": "Authorized signed-in UI publication succeeded; no credential/access/identity/history changes."
+    "connector": "Expected-SHA toolkit same-content probe403 once; no identical retry.",
+    "implementation": "First invocation wrong cwd/import failure; corrected cwd236 product/17 harness passed. No code repair.",
+    "browser": "Authorized signed-in publication; no access/identity/history changes."
   }
 }
