@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T07:21:12.754Z",
+  "checked_at": "2026-12-17T08:06:26.503Z",
   "status": "checked_no_change",
-  "inspected_revision": "9343e3c0516da72d6d4a29ec779f8a988c0f06d7",
+  "inspected_revision": "3ea7d0522a0ebcf2afd1bad567ce47ab0f293174",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh owned head/AGENTS/domain/runtime/issues/latest CI inspected; no assigned issue/CI failure or product changes."
+      "scope": "Fresh owned head/AGENTS/domain/runtime/issues/latest CI inspected; no issue/CI failure or product change."
     },
     {
-      "name": "current_deployed_behavior",
+      "name": "deployed_runtime_inspection",
       "result": "passed",
-      "scope": "Manual49999645638 passed53 workbook/17 harness; isolated venv creation/pinned dependency installation/product checks all exit0. VERIFIED_PUBLICATION and exact-commit runtime report verified. Engineering fresh age110.505928s checked_no_change; overall checked_no_change. No local workbook suite claimed and no source-data refresh; manual dispatch does not prove scheduled continuity."
+      "scope": "Existing run50000175566 report checked07:23:03.611872UTC inspected at current head. Venv/dependency install/product exit0; engineering fresh and overall checked_no_change. Earlier execution time retained, no local suite or new execution claimed."
     }
   ],
   "source_freshness": {
@@ -255,7 +255,7 @@
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Fresh engineering health and deployed53/17 isolated runtime49999645638 verified public. No product/dependency/license changes or release."
+    "scope": "Existing workbook capability and current operational state inspected; health checkpoint only. No feature/dependency/license or source-data change."
   },
   "unresolved_gaps": [
     "Root check does not validate child namespaces/sheetData/attributes/numeric sheetId/names or full schema.",
@@ -268,13 +268,11 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh_head_instructions_issues_CI_prior_runtime",
-      "fresh53_17_isolated_runtime_receipt"
+      "fresh_head_instructions_health_runtime_inspection"
     ],
-    "next": "recover_fresh_workbook_health_and_handoff"
+    "next": "recover_next_fresh_head_and_existing_workbook_handoff"
   },
   "attempts": {
-    "publication": "Narrow authorized signed-in status edit; no product/dependency/license/other-owner changes.",
-    "checks": "Fresh deployed53/17 and isolated dependencies passed; no local workbook suite claimed."
+    "checks": "Read-only health/runtime inspection; no product edit or new local execution."
   }
 }
