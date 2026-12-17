@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T13:15:39.895Z",
+  "checked_at": "2026-12-17T13:18:10.360Z",
   "status": "checked_no_change",
-  "inspected_revision": "6fb7947e46631ac3328d9f6d76bd70347a9290ad",
+  "inspected_revision": "965b4fa0f37f7763e96921f7effad44ce730d252",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -11,9 +11,9 @@
       "scope": "Fresh owned head/AGENTS/domain/runtime/issues/latest CI inspected; no assigned issue/CI failure/product change."
     },
     {
-      "name": "runtime_inspection",
-      "result": "pending",
-      "scope": "Prior11:19:17UTC runtime50040664710 passed59/17 and isolated install0; approaching2h, new deployed refresh pending. No local workbook suite or source-data refresh claimed."
+      "name": "deployed_runtime",
+      "result": "passed",
+      "scope": "Manual50061806777 passed59 product/17 harness, isolated venv/install/product0. Actual owner/repository VERIFIED_PUBLICATION and exact-commit report inspected; checked_no_change with fresh engineering age88.986149seconds. No live/source-data refresh."
     }
   ],
   "source_freshness": {
@@ -80,14 +80,14 @@
       "dependency_license": "defusedxml0.7.1 PSF License Version2; installed distribution retains notices, no vendoring"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50040664710",
-      "publication_commit": "c8a708151f8cda106a15c7adcab4ff9f50a64599",
-      "runtime_blob": "16428692a9f6e4bac1eb277a0f579c06b38300f2",
-      "checked_at": "2026-12-17T11:19:17.760742+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50061806777",
+      "publication_commit": "965b4fa0f37f7763e96921f7effad44ce730d252",
+      "runtime_blob": "b0bc44f315fba0bce16160dea38d5c43836cdaed",
+      "checked_at": "2026-12-17T13:17:08.881149+00:00",
       "status": "checked_no_change",
       "product_tests": 59,
       "harness_tests": 17,
-      "publication_receipt": "Actual repository-scoped log receipt and report at exact commit verified; manual dispatch."
+      "publication_receipt": "Actual repository-scoped log receipt and exact-commit report verified; manual dispatch."
     },
     "source_snapshot": {
       "commit": "7188e9e71cd8ee24c3215f32c7550bf13ef5b44f",
@@ -272,7 +272,7 @@
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Existing workbook tool healthy; operational checkpoint only, fresh runtime follow-up pending."
+    "scope": "Workbook code unchanged; fresh engineering checkpoint and deployed59 report verified."
   },
   "unresolved_gaps": [
     "Missing sheetData and cell/attribute/address/type/value semantics remain unchecked.",
@@ -287,9 +287,10 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh_owned_health_runtime_inspection"
+      "fresh_owned_health_runtime_inspection",
+      "deployed59_fresh_report_verified"
     ],
-    "next": "deployed_refresh_then_coordinate_policy_audit"
+    "next": "coordinate_policy_audit"
   },
   "attempts": {
     "checks": "Read-only workbook health, no code/new local suite."
