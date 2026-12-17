@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T15:18:00Z",
+  "checked_at": "2026-12-17T16:13:00Z",
   "status": "checked_no_change",
-  "inspected_revision": "9afa9faa62b38897d89739de38e6268b13b88792",
+  "inspected_revision": "4e9b4e4fcfc210da8fbfa8811d8906fa8feeccd4",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -313,14 +313,13 @@
   },
   "current_run": {
     "checks": [
-      "64 workbook tests passed in existing isolated environment",
-      "Latest3 Actions runs inspected, all success",
-      "Runtime14:17:47UTC inspected: isolated dependency/product checks passed, checked_no_change"
+      "64 workbook tests passed in existing isolated pinned environment",
+      "Latest Actions runs passed;15:11 runtime isolated install/product checks inspected"
     ],
-    "source_freshness": "offline synthetic tests; no upstream fetch or measurement",
-    "publication": "heartbeat only; no source changes",
+    "source_freshness": "Offline synthetic tests only; no upstream refresh",
+    "publication": "Heartbeat only, source unchanged",
     "blockers": [
-      "Connector write403; authorized signed-in browser works"
+      "Connector403; authorized signed-in browser works"
     ],
     "next_task": "On the next run, recover fresh workbook head/instructions/issues/CI/runtime and inspect the bounded coordinate/XML policy before selecting another demonstrated improvement. Preserve default behavior, captured source immutability and no-clobber output."
   }
