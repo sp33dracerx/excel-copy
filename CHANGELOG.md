@@ -1,5 +1,9 @@
 # Changelog
 
+## Optional cell child ambiguity checks
+
+Extend strict-sheet-references with singleton/direct namespace checks for f/v/is, inline conflicts, formula-before-cache order and scalar leaf markup. Five synthetic/actual CLI methods;69 product tests. Default export, immutability/no-clobber, dependency/license/workflow contracts unchanged. No type/formula/full schema/authenticity claim.
+
 ## Explicit worksheet coordinate consistency
 
 Extend optional strict-sheet-references with explicit canonical row indices/A1 cell references, grid bounds, matching containing rows and increasing unique row/column order. Five synthetic/actual CLI methods;64 workbook tests. Default/source/no-clobber behavior and dependencies/licenses unchanged. Narrow supported subset can reject valid omitted/inferred-coordinate packages; no full schema guarantee.
