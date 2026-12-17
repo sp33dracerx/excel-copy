@@ -178,7 +178,7 @@
   },
   "publication": {
     "scope": "Engineering operational checkpoint only",
-    "verification": "Assigned engineering checkpoint published; exact-head verification pending. Existing verified runtime receipts retained at actual execution times, no workbook product edit."
+    "verification": "Assigned engineering checkpoint published and exact-head inspected; earlier verified runtime receipts retained at actual execution times. No workbook product edit or new source freshness."
   },
   "unresolved_gaps": [
     "Worksheet-only conventional path/namespace policy; may reject valid OPC.",
