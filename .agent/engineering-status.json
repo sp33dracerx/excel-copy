@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T09:12:49.134Z",
+  "checked_at": "2026-12-17T10:14:14.816Z",
   "status": "checked_no_change",
-  "inspected_revision": "64ae0e32296c65c6e000e91af6e36d5ba6933d9a",
+  "inspected_revision": "f45c2945cc558bd542e9686266b48dc7dd59560b",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh owned head/AGENTS/domain/runtime/issues/latest CI inspected; no issue/CI failure or product change."
+      "scope": "Fresh head/AGENTS/domain/runtime/issues/latest CI and current HANDOFF inspected; no issue/CI failure or product change."
     },
     {
-      "name": "fresh_deployed_behavior",
+      "name": "runtime_inspection",
       "result": "passed",
-      "scope": "Manual50017741712 passed53 workbook/17 harness; isolated venv/install/product exit0. VERIFIED_PUBLICATION and exact-commit report inspected. Engineering fresh age63.487687seconds; overall checked_no_change. No local suite, product/source-data change or scheduled-continuity claim."
+      "scope": "Existing09:11:37UTC runtime50017741712 passed53 product/17 harness, isolated install/product exit0. Earlier execution time retained; no new local suite or source-data freshness claimed."
     }
   ],
   "source_freshness": {
@@ -255,23 +255,22 @@
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Fresh health and deployed53/17 isolated runtime receipt verified. No product/dependency/license changes."
+    "scope": "Existing workbook capability/runtime inspected; engineering health and child-namespace investigation handoff only. No product/dependency/license change."
   },
   "unresolved_gaps": [
     "Root check does not validate child namespaces/sheetData/attributes/numeric sheetId/names or full schema.",
     "No content authenticity, target alias rejection, complete OPC conformance or hostile-resource sandbox.",
     "Conventional paths/Transitional subset can reject otherwise valid packages."
   ],
-  "next_task": "On the next run, inspect fresh workbook head/instructions/issues/CI/runtime and the existing HANDOFF before selecting a bounded workbook improvement. Preserve source capture/no-clobber behavior and documented strict-subset limits.",
+  "next_task": "Rotate to excel-copy: investigate --strict-sheet-references acceptance of a valid worksheet root containing foreign-namespace sheetData/row/c elements. Add a minimal synthetic regression, define a bounded supported child-structure policy before implementation, preserve default behavior/source immutability/no-clobber output, and verify actual CLI. No full schema or hostile-resource guarantee.",
   "lessons": [
     "A fresh engineering checkpoint cannot refresh an older product execution."
   ],
   "task_graph": {
     "completed": [
-      "fresh_head_instructions_health_prior_runtime",
-      "fresh53_17_isolated_runtime_receipt"
+      "fresh_head_instructions_health_runtime_handoff"
     ],
-    "next": "recover_fresh_workbook_health_and_existing_handoff"
+    "next": "investigate_supported_worksheet_child_namespaces"
   },
   "attempts": {
     "checks": "Read-only health/runtime inspection; no product edit or new local execution."
