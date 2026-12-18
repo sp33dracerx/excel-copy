@@ -1,5 +1,6 @@
 """Offline literal-value XLSX export. Never calculates formulas or edits inputs."""
 import argparse
+import math
 import binascii
 import io
 import stat
@@ -253,6 +254,8 @@ class _WorksheetRootSink(_XMLSink):
         self.cell_children = set()
         self.boolean_cell = False
         self.boolean_value = None
+        self.numeric_cell = False
+        self.numeric_value = None
 
     def start(self, tag, attrs):
         ns = _SheetReferenceSink.NS
@@ -274,6 +277,8 @@ class _WorksheetRootSink(_XMLSink):
                 raise ValueError('unsupported Boolean literal inline content')
             if self.boolean_cell and local == 'v' and 'f' not in seen:
                 self.boolean_value = ''
+            if self.numeric_cell and local == 'v' and 'f' not in seen:
+                self.numeric_value = ''
         parents = {'sheetData': [ns + 'worksheet'],
                    'row': [ns + 'worksheet', ns + 'sheetData'],
                    'c': [ns + 'worksheet', ns + 'sheetData', ns + 'row']}
@@ -297,6 +302,8 @@ class _WorksheetRootSink(_XMLSink):
             self.cell_children = set()
             self.boolean_cell = attrs.get('t') == 'b'
             self.boolean_value = None
+            self.numeric_cell = attrs.get('t', 'n') == 'n'
+            self.numeric_value = None
             match = re.fullmatch(r'([A-Z]{1,3})([1-9][0-9]{0,6})', attrs.get('r', ''))
             if match is None or int(match[2]) != self.row:
                 raise ValueError('unsupported worksheet child cell coordinate')
@@ -309,12 +316,22 @@ class _WorksheetRootSink(_XMLSink):
         self.stack.append(tag)
 
     def data(self, text):
+        if self.numeric_value is not None and self.stack[-1] == _SheetReferenceSink.NS + 'v':
+            if len(self.numeric_value) + len(text) > 128:
+                raise ValueError('numeric literal exceeds 128 characters')
+            self.numeric_value += text
         if self.boolean_value is not None and self.stack[-1] == _SheetReferenceSink.NS + 'v':
             if len(self.boolean_value) + len(text) > 1:
                 raise ValueError('Boolean literal must be exactly 0 or 1')
             self.boolean_value += text
 
     def end(self, tag):
+        if tag == _SheetReferenceSink.NS + 'v' and self.numeric_value is not None:
+            value = self.numeric_value
+            if value and (not re.fullmatch(r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?', value)
+                    or not math.isfinite(float(value))):
+                raise ValueError('numeric literal must be a finite decimal')
+            self.numeric_value = None
         if tag == _SheetReferenceSink.NS + 'v' and self.boolean_value is not None:
             if self.boolean_value not in ('0', '1'):
                 raise ValueError('Boolean literal must be exactly 0 or 1')
