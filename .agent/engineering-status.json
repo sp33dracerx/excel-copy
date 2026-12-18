@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T21:07:09.717Z",
+  "checked_at": "2026-12-18T21:09:07.285Z",
   "status": "changed_verified",
-  "inspected_revision": "cecd483679b63a674c77b7ae400736cd6eb9e5f3",
+  "inspected_revision": "7aa16115a457f09527d33d11686d17bb5fb47880",
   "execution": "Engineering recovery run; fresh local checks distinct from timestamped GitHub Actions runtime",
   "checks": [
     {
@@ -26,6 +26,11 @@
       "name": "previous hosted83 actual discovery",
       "result": "83 passed",
       "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50377810588"
+    },
+    {
+      "name": "fresh deployed checks and exact-commit published bytes",
+      "result": "passed",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50388683029"
     }
   ],
   "source_freshness": {
@@ -343,20 +348,20 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "run": 50368202435,
-      "publication_commit": "00ddb96cf59f3ecd9194bb73973372827e5344ca",
-      "runtime_blob": "b25b5cf4239f63dfe3c62ef78d022a25a3081478",
-      "checked_at": "2026-12-18T19:09:46.146372+00:00",
+      "run": 50388683029,
+      "publication_commit": "7aa16115a457f09527d33d11686d17bb5fb47880",
+      "runtime_blob": "a23a63548ed185143fee40ae058230861a66c0fd",
+      "checked_at": "2026-12-18T21:08:16.298278+00:00",
       "status": "checked_no_change",
-      "product_tests": 79,
+      "product_tests": 83,
       "harness_tests": 17,
       "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50368202435",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50388683029",
       "engineering_fresh": true,
-      "engineering_age_seconds": 119.889372,
+      "engineering_age_seconds": 66.581278,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "pending fresh deployed receipt; old receipt retains original execution timestamp",
+    "runtime_followup": "completed verified",
     "source_commit": "cecd483679b63a674c77b7ae400736cd6eb9e5f3",
     "test_commit": "cecd483679b63a674c77b7ae400736cd6eb9e5f3",
     "source_blob": "abf047b3d92b5a6b34eb47639c6d0b8cb44415c4",
@@ -379,11 +384,11 @@
       "fresh heads/instructions/durable checkpoint",
       "fresh local checks",
       "public code/test bytes unchanged",
-      "documentation/changelog/handoff recovered"
+      "documentation/changelog/handoff recovered",
+      "three owner heartbeats published",
+      "fresh deployed product/harness and exact-commit runtime receipt"
     ],
-    "pending": [
-      "fresh deployed checks and exact-commit receipt"
-    ],
+    "pending": [],
     "next": "Extend infrastructure-toolkit/cgminer_devs.py with opt-in per-device cumulative Accepted, Rejected and Hardware Errors counters after checking the official upstream API reference. Preserve default schema; use explicit unknown for missing fields, strict nonnegative integer validation and synthetic/API/CLI tests. No live discovery, rate inference, device writes or unverified vendor compatibility claim."
   },
   "attempts": {
@@ -402,6 +407,19 @@
     "assigned_issues": 0,
     "latest_ci": "success",
     "other_owners": "untouched",
-    "runtime": "stale execution requires refresh; original evidence retained"
+    "runtime": {
+      "run": 50388683029,
+      "publication_commit": "7aa16115a457f09527d33d11686d17bb5fb47880",
+      "runtime_blob": "a23a63548ed185143fee40ae058230861a66c0fd",
+      "checked_at": "2026-12-18T21:08:16.298278+00:00",
+      "status": "checked_no_change",
+      "product_tests": 83,
+      "harness_tests": 17,
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50388683029",
+      "engineering_fresh": true,
+      "engineering_age_seconds": 66.581278,
+      "exact_commit_bytes_verified": true
+    }
   }
 }
