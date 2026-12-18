@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T02:19:47.084Z",
+  "checked_at": "2026-12-18T03:10:37.768Z",
   "status": "checked_no_change",
-  "inspected_revision": "888155f6b99d85595989f7cc67a6826d81ca3e89",
+  "inspected_revision": "2da4a2f6fff9f65c423901b3eab10519bb9191e7",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "actual local product suite with CLI checks",
+      "name": "local product suite including actual CLI",
       "tests": 74,
       "result": "passed"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic fixtures; no live data refresh",
-    "primary_source": "unchanged prior technical ledger",
+    "kind": "offline synthetic fixtures; no live-data refresh",
+    "primary_source": "prior technical ledger unchanged",
     "measurement_time": null
   },
   "evidence": {
@@ -284,7 +284,7 @@
   "publication": {
     "status": "heartbeat_only",
     "code_change": false,
-    "capability_commit": null
+    "access": "authorized browser verified; known connector403 not assumed repaired; CLI unauthenticated"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -317,24 +317,25 @@
   "current_run": {
     "checks": [
       {
-        "name": "actual local product suite with CLI checks",
+        "name": "local product suite including actual CLI",
         "tests": 74,
         "result": "passed"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic fixtures; no live data refresh",
-      "primary_source": "unchanged prior technical ledger",
+      "kind": "offline synthetic fixtures; no live-data refresh",
+      "primary_source": "prior technical ledger unchanged",
       "measurement_time": null
     },
     "publication": {
       "status": "heartbeat_only",
       "code_change": false,
-      "capability_commit": null
+      "access": "authorized browser verified; known connector403 not assumed repaired; CLI unauthenticated"
     },
     "attempts": {
       "implementation": 0,
-      "repairs": 0
+      "failed_repairs": 0,
+      "review_addition": "none"
     },
     "unresolved_gaps": [
       "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -354,30 +355,16 @@
       "product_exit_code": 0,
       "harness_tests": 17,
       "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
-      "domain_data_refreshed": false
+      "domain_data_refreshed": false,
+      "kind": "prior successful runtime inspected this run, not newly executed"
     }
   },
   "current_run_health": {
-    "product_tests": 74,
-    "local_checks": "passed",
-    "latest_inspected_ci": "success",
     "owned_non_archived": true,
-    "open_issues_returned": 0,
+    "initial_latest_ci": "success",
+    "assigned_open_issues": 0,
+    "local_product_tests": 74,
     "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "other_owner_paths": "untouched",
-    "deployed": {
-      "run": 50208274605,
-      "commit": "1e7e13e0a23fe18c67a7b7905df2a49889e7eac7",
-      "blob": "ca1754c616f1b826f837e8efd26dcb95e5df8490",
-      "checked_at": "2026-12-18T02:18:32.388683+00:00",
-      "tests": 74,
-      "status": "checked_no_change",
-      "run_url": "https://github.com/sp33dracerx/excel-copy/actions/runs/50208274605",
-      "publication_url": "https://github.com/sp33dracerx/excel-copy/commit/1e7e13e0a23fe18c67a7b7905df2a49889e7eac7",
-      "product_exit_code": 0,
-      "harness_tests": 17,
-      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
-      "domain_data_refreshed": false
-    }
+    "other_owner_paths": "untouched"
   }
 }
