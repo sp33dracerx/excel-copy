@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T19:07:46.257Z",
+  "checked_at": "2026-12-18T19:11:06.918Z",
   "status": "changed_verified",
-  "inspected_revision": "fef9346e816bb0c0404e4875d0daae7f5d377ede",
+  "inspected_revision": "00ddb96cf59f3ecd9194bb73973372827e5344ca",
   "execution": "Engineering recovery run; fresh local checks separate from timestamped deployed runtime",
   "checks": [
     {
@@ -26,6 +26,11 @@
     {
       "name": "actual CLI success/error and source/no-clobber",
       "result": "passed exits0/2"
+    },
+    {
+      "name": "deployed79/17 isolated install and exact-commit published bytes",
+      "result": "passed",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50368202435"
     }
   ],
   "source_freshness": {
@@ -343,20 +348,20 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "run": 50347100814,
-      "publication_commit": "48785effeb9573f877c7e6c2bbc229c9ae01d692",
-      "runtime_blob": "fae37bef94ec271b953bd94ac05eec2c3a966e5e",
-      "checked_at": "2026-12-18T17:14:53.450520+00:00",
+      "run": 50368202435,
+      "publication_commit": "00ddb96cf59f3ecd9194bb73973372827e5344ca",
+      "runtime_blob": "b25b5cf4239f63dfe3c62ef78d022a25a3081478",
+      "checked_at": "2026-12-18T19:09:46.146372+00:00",
       "status": "checked_no_change",
-      "product_tests": 74,
+      "product_tests": 79,
       "harness_tests": 17,
       "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50347100814",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50368202435",
       "engineering_fresh": true,
-      "engineering_age_seconds": 98.06752,
+      "engineering_age_seconds": 119.889372,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "pending new deployed79 receipt; prior receipt retains original execution time",
+    "runtime_followup": "completed verified",
     "source_commit": "fef9346e816bb0c0404e4875d0daae7f5d377ede",
     "test_commit": "fef9346e816bb0c0404e4875d0daae7f5d377ede",
     "source_blob": "6733d3cc78dea6dac87f8074ceb824db8aa38981",
@@ -380,11 +385,11 @@
       "recovered archive hash/manifest",
       "fresh local checks",
       "saved source reconciliation",
-      "public bytes/hosted79"
+      "public bytes/hosted79",
+      "three assigned heartbeats byte-verified",
+      "fresh deployed79/17 and exact-commit runtime receipt"
     ],
-    "pending": [
-      "fresh deployed79 receipt"
-    ],
+    "pending": [],
     "next": "Audit numeric underflow-to-zero in excel-copy strict-sheet-references with synthetic XLSX values such as1e-9999. Distinguish exact decimal zero from nonzero values rounded to zero; define a bounded rejection policy with zero/negative-zero/exponent/chunk/CLI and no-clobber tests if loss is demonstrated. No arbitrary precision or OOXML conformance claim."
   },
   "attempts": {
@@ -420,6 +425,20 @@
       "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50347100814",
       "engineering_fresh": true,
       "engineering_age_seconds": 98.06752,
+      "exact_commit_bytes_verified": true
+    },
+    "runtime": {
+      "run": 50368202435,
+      "publication_commit": "00ddb96cf59f3ecd9194bb73973372827e5344ca",
+      "runtime_blob": "b25b5cf4239f63dfe3c62ef78d022a25a3081478",
+      "checked_at": "2026-12-18T19:09:46.146372+00:00",
+      "status": "checked_no_change",
+      "product_tests": 79,
+      "harness_tests": 17,
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50368202435",
+      "engineering_fresh": true,
+      "engineering_age_seconds": 119.889372,
       "exact_commit_bytes_verified": true
     }
   }
