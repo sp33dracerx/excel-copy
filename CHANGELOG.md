@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased underflow guard
+
+- Strict numeric validation rejects nonzero mantissas that convert to zero; exact zeros, representable subnormals and previous/default scope remain.
+- Four new synthetic and actual CLI methods bring the workbook suite to83 passing tests. No dependency, license or workflow changes.
+
+
 ## Unreleased
 
 - Under strict-sheet-references, reject unsupported or nonfinite numeric literal text before loading; cap capture at128 characters. Preserve default behavior, blank cells and formula-cache scope.
