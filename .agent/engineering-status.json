@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T23:15:31.775Z",
-  "status": "checked_no_change",
-  "inspected_revision": "ba3b073ef5a0afeeddcc50acceba5ca6036b8797",
+  "checked_at": "2026-12-18T00:07:46.603Z",
+  "status": "changed_verified",
+  "inspected_revision": "dcfb00e5bfc4cd5b504d1c6cb0929504a4d2f221",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -296,7 +296,7 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Rotate to excel-copy: audit Boolean literal cells under the opt-in worksheet policy using minimal synthetic fixtures. Demonstrate any ambiguous or coerced t=b values before implementing a bounded explicit 0/1 literal check from the captured snapshot. Preserve default behavior/source immutability/no-clobber, test unselected sheets and actual CLI; no formula evaluation or full OOXML claim.",
+  "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing."
@@ -304,16 +304,15 @@
   "task_graph": {
     "completed": [
       "fresh_owned_health",
-      "primary_semantics",
-      "baseline_regressions",
-      "bounded_streaming_policy",
-      "69_312_17_22_CLI",
+      "primary_sources_and_loader_coercion",
+      "baseline17_failures",
+      "bounded_boolean_policy",
+      "74_324_17_27_CLI",
       "privacy_license_review",
-      "public_hashes_hosted69",
-      "docs_handoff",
-      "deployed69_logs_and_exact_publication_verified"
+      "public_hashes_hosted74",
+      "docs_handoff"
     ],
-    "next": "two_stream_sensible_heat_balance"
+    "next": "deployed74_receipt_then_common_bus_power_aggregation"
   },
   "attempts": {
     "health_inspection": 1,
@@ -321,65 +320,54 @@
   },
   "current_run": {
     "checks": [
-      "Fresh five owned heads/instructions/state/issues/latestCI/runtime inspected; no open issues returned",
-      "69 workbook tests including5 new synthetic/actualCLI methods passed; source immutability/no-clobber preserved",
-      "312 toolkit/17 harness/22 inventory passed; existing pinned-environment pip check passed",
-      "Public source/test blobs match checked bytes; hosted69 CI50146778393 passed",
-      "Whitespace/privacy/credential-pattern/original-MIT and unchanged dependency-license review passed",
-      "Fresh deployed69 product/17 harness, isolated dependency install and actual publication receipt verified; report bytes match exact commit"
+      "Fresh five owned heads/instructions/state/latestCI/runtime inspected; no open issues returned",
+      "74 workbook tests including5 new synthetic/actualCLI methods passed;17 baseline failures",
+      "Actual default Boolean2 coerces toTrue; opt-in refuses before loader, preserving source/no-clobber",
+      "324 toolkit/17 harness/27 inventory passed; existing pinned-environment pip check passed",
+      "Published source/test blobs match checked bytes; hosted74 CI50189074966 passed",
+      "Original MIT/dependency licenses/pins unchanged; narrow privacy/credential-pattern/whitespace review passed"
     ],
     "source_freshness": {
       "sources": [
-        "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.cell?view=openxml-3.0.1",
-        "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-formulas"
+        "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.cellvalues?view=openxml-3.0.1",
+        "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/how-to-retrieve-the-values-of-cells-in-a-spreadsheet"
       ],
-      "read_date_utc": "2026-12-17",
+      "read_date_utc": "2026-12-18",
+      "installed_source": "openpyxl3.1.5 parse_cell inspected; synthetic coercion reproduced",
       "upstream_measurements": null,
-      "scope": "Primary cell semantics; original bounded opt-in policy, no data refresh"
+      "scope": "Primary semantics and original canonical subset policy; no live data refresh"
     },
     "publication": {
       "status": "verified_public",
-      "commit": "b7d8b9e822c27cc3a048e70eeef02fedd4fd7a4d",
-      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50146778393",
-      "source_blob": "543b46b5a25bb30b8e4d77038a81f66f4841033b",
-      "test_blob": "53eb6a39833b4a2efc412c75b0ccce17601d09dd"
+      "commit": "8a36b3bd064bd5521633ee56d19f4b5a0979bcb6",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50189074966",
+      "source_blob": "b172ac6760e80849a89cbcc1a2a8b82702fb8bad",
+      "test_blob": "1ea4b371bdd62b6a83f199bd5d5cdc8bb26b88d3"
     },
     "attempts": {
-      "baseline": "5 methods1 failure16 errors; absent rejection reached patched loader; fixture discovery corrected",
+      "baseline": "5 methods17 failures",
       "implementation": 1,
       "repair": 0,
       "connector": "403 once/no retry",
       "browser": "published"
     },
     "unresolved_gaps": [
-      "No full schema, type/value agreement, formula/cache/rich-text/authenticity verification"
+      "No full schema/other-type/formula-cache/authenticity validation",
+      "Fresh74 deployed verification pending; prior report ran69"
     ],
-    "next_task": "Recover toolkit cooling/exchanger contracts and implement an offline two-stream sensible heat-balance comparison with explicit mass flow, heat capacity, terminal temperatures and absolute mismatch tolerance. Report both duties and residual without inferring UA or certifying field performance; analytical/synthetic/actual CLI tests and primary sources required.",
-    "deployed": {
-      "run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50147329744",
-      "publication_commit": "bba15d9fcc1b078a2b9bd54e94078a8c2b13822f",
-      "runtime_blob": "157d1109c7fbd1983b5f5d2558b7f32e311410dd",
-      "checked_at": "2026-12-17T20:13:22.504799+00:00",
-      "inspected_revision": "c95cf2d66cf67d63f623a4b1c50ddd129913d5d2",
-      "product_tests": 69,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "status": "checked_no_change",
-      "receipt": "Observed actual repository VERIFIED_PUBLICATION and matching report blob at exact publication commit"
-    }
+    "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim."
   },
   "current_run_health": {
     "checks": [
-      "Fresh head/instructions/state/latestCI/runtime inspected; no open issue returned",
-      "69 workbook tests passed in existing isolated pinned environment",
-      "22:14 deployed isolated-install/product report inspected, checked_no_change"
+      "Fresh five owned heads/instructions/state/latestCI/runtime inspected; no open issues returned",
+      "74 workbook tests including5 new synthetic/actualCLI methods passed;17 baseline failures",
+      "Actual default Boolean2 coerces toTrue; opt-in refuses before loader, preserving source/no-clobber",
+      "324 toolkit/17 harness/27 inventory passed; existing pinned-environment pip check passed",
+      "Published source/test blobs match checked bytes; hosted74 CI50189074966 passed",
+      "Original MIT/dependency licenses/pins unchanged; narrow privacy/credential-pattern/whitespace review passed"
     ],
-    "source_freshness": "Offline synthetic tests only; no upstream refresh",
-    "publication": "Engineering heartbeat only; workbook source unchanged",
-    "unresolved_gaps": [
-      "Opt-in cell policy is not full OOXML/authenticity validation"
-    ],
-    "next_task": "Rotate to excel-copy: audit Boolean literal cells under the opt-in worksheet policy using minimal synthetic fixtures. Demonstrate any ambiguous or coerced t=b values before implementing a bounded explicit 0/1 literal check from the captured snapshot. Preserve default behavior/source immutability/no-clobber, test unselected sheets and actual CLI; no formula evaluation or full OOXML claim.",
+    "source_freshness": "Offline synthetic checks only; no domain data refresh",
+    "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim.",
     "blockers": [
       "Connector403; authorized browser publishing works"
     ]
