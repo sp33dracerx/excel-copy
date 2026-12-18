@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T12:18:37.737Z",
+  "checked_at": "2026-12-18T13:16:22.114Z",
   "status": "checked_no_change",
-  "inspected_revision": "fa6080817993ce11d6fa0ed84ca1fbcb67418bfc",
+  "inspected_revision": "87215d4e0dee013cb112336ea92ec8aa0a01aa1d",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -11,19 +11,14 @@
       "result": "passed"
     },
     {
-      "name": "owned head instructions issues latest CI",
-      "result": "inspected; assigned open issues0, latestCI success"
-    },
-    {
-      "name": "deployed product/harness and exact-commit runtime receipt",
-      "result": "passed",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50293501609"
+      "name": "owned head instructions open issues latestCI",
+      "result": "owned/nonarchived; assigned issues0; inspected latestCI success"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic inputs; no field measurements or live adapters",
+    "kind": "offline synthetic; no live measurements/adapters",
     "measurement_time": null,
-    "source_review": "no new upstream claims"
+    "review": "no new upstream technical claims"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -320,18 +315,11 @@
   },
   "publication": {
     "status": "published_verified",
-    "runtime": {
-      "run": 50293501609,
-      "publication_commit": "a8194594467b5fde0448e0c24ec732d7950a95fc",
-      "runtime_blob": "febaa8a8b9c38d11537a11e15a963b19f562bafc",
-      "checked_at": "2026-12-18T12:17:26.629129+00:00",
-      "status": "checked_no_change",
-      "product_tests": 74,
-      "harness_tests": 17,
-      "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50293501609",
-      "engineering_fresh": true,
-      "exact_commit_bytes_verified": true
+    "runtime": "prior fresh deployed report inspected, not newly executed",
+    "prior_runtime": {
+      "run": 50300160676,
+      "checked_at": "2026-12-18T12:59:04.024877+00:00",
+      "status": "checked_no_change"
     }
   },
   "unresolved_gaps": [
@@ -339,25 +327,25 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access.",
+  "next_task": "Extend cooling_uncertainty.py standard propagation with an optional explicit flow/delta-T correlation coefficient while retaining independent density/heat-capacity assumptions and existing independent-mode behavior. Verify primary metrology guidance first; enforce finite correlation in [-1,1], explicit semantics and nonnegative variance with documented rounding tolerance. Add analytical positive/negative/perfect-correlation, invalid-input and actual CLI regressions. No coverage probability or field measurement validity claim.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing."
   ],
   "task_graph": {
     "completed": [
-      "fresh state/instructions/owned heads/issues/CI",
-      "local product verification",
-      "public code/tests/CI where changed",
-      "deployed passing checks and exact-commit runtime receipt"
+      "fresh owned heads/instructions/state/issues/CI",
+      "primary conservation/K basis where applicable",
+      "local product checks",
+      "public bytes and hosted discovery where changed"
     ],
     "pending": [],
-    "next": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access."
+    "next": "Extend cooling_uncertainty.py standard propagation with an optional explicit flow/delta-T correlation coefficient while retaining independent density/heat-capacity assumptions and existing independent-mode behavior. Verify primary metrology guidance first; enforce finite correlation in [-1,1], explicit semantics and nonnegative variance with documented rounding tolerance. Add analytical positive/negative/perfect-correlation, invalid-input and actual CLI regressions. No coverage probability or field measurement validity claim."
   },
   "attempts": {
     "implementation": 0,
     "product_repairs": 0,
-    "verification_fixture_corrections": 0
+    "publication_path_correction": 0
   },
   "current_run": {
     "checks": [
@@ -367,42 +355,30 @@
         "result": "passed"
       },
       {
-        "name": "owned head instructions issues latest CI",
-        "result": "inspected; assigned open issues0, latestCI success"
-      },
-      {
-        "name": "deployed product/harness and exact-commit runtime receipt",
-        "result": "passed",
-        "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50293501609"
+        "name": "owned head instructions open issues latestCI",
+        "result": "owned/nonarchived; assigned issues0; inspected latestCI success"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic inputs; no field measurements or live adapters",
+      "kind": "offline synthetic; no live measurements/adapters",
       "measurement_time": null,
-      "source_review": "no new upstream claims"
+      "review": "no new upstream technical claims"
     },
     "publication": {
       "status": "published_verified",
-      "runtime": {
-        "run": 50293501609,
-        "publication_commit": "a8194594467b5fde0448e0c24ec732d7950a95fc",
-        "runtime_blob": "febaa8a8b9c38d11537a11e15a963b19f562bafc",
-        "checked_at": "2026-12-18T12:17:26.629129+00:00",
-        "status": "checked_no_change",
-        "product_tests": 74,
-        "harness_tests": 17,
-        "result": "success",
-        "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50293501609",
-        "engineering_fresh": true,
-        "exact_commit_bytes_verified": true
+      "runtime": "prior fresh deployed report inspected, not newly executed",
+      "prior_runtime": {
+        "run": 50300160676,
+        "checked_at": "2026-12-18T12:59:04.024877+00:00",
+        "status": "checked_no_change"
       }
     },
     "attempts": {
       "implementation": 0,
       "product_repairs": 0,
-      "verification_fixture_corrections": 0
+      "publication_path_correction": 0
     },
-    "next_task": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access.",
+    "next_task": "Extend cooling_uncertainty.py standard propagation with an optional explicit flow/delta-T correlation coefficient while retaining independent density/heat-capacity assumptions and existing independent-mode behavior. Verify primary metrology guidance first; enforce finite correlation in [-1,1], explicit semantics and nonnegative variance with documented rounding tolerance. Add analytical positive/negative/perfect-correlation, invalid-input and actual CLI regressions. No coverage probability or field measurement validity claim.",
     "unresolved_gaps": [
       "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
       "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
