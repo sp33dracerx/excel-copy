@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T06:21:07.167Z",
+  "checked_at": "2026-12-18T07:14:19.462Z",
   "status": "checked_no_change",
-  "inspected_revision": "fc3ca2fc75f416665c1197bdb0946f077b252132",
+  "inspected_revision": "fbcdc77ff3d96aa1cbc4f34cb0953f9ba6a3dea1",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "local synthetic product suite including actual CLI",
+      "name": "local synthetic product suite with actual CLI",
       "tests": 74,
       "result": "passed"
     },
     {
-      "name": "fresh owned head, instructions, open issues and latest Actions",
-      "result": "inspected; assigned open issues0; latest CI success"
+      "name": "fresh owned head/instructions/issues/latest CI",
+      "result": "inspected; open issues0; latest CI success"
     },
     {
       "name": "existing deployed runtime report",
-      "result": "inspected at 2026-12-18T05:36:02.986343+00:00; prior execution, not a new run"
+      "result": "inspected prior execution at 2026-12-18T05:36:02.986343+00:00; not newly executed"
     }
   ],
   "source_freshness": {
@@ -289,15 +289,14 @@
     }
   },
   "publication": {
-    "status": "engineering checkpoint only; no source changes",
-    "runtime": "existing fresh report inspected; no new dispatch"
+    "status": "engineering checkpoint only; no source changes"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Harden water_balance.py CLI rejection privacy: preserve valid output and simulation semantics; replace raw exception/path details with a fixed diagnostic, add real-subprocess UTF-8/duplicate/schema/missing-path/byte-boundary regressions, and verify CLI0/2 plus full product/harness suites. Keep local water accounting separate from pump or valve actuation.",
+  "next_task": "Extend existing water_balance simulator with optional per-interval pump_available boolean defaulting true. Unavailable intervals serve zero while inflow/spill/storage accounting continues. Preserve omitted-field results, enforce exact optional schema, add analytical conservation and actual CLI tests, document sampled availability assumptions and no equipment actuation.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing."
@@ -323,32 +322,31 @@
   "current_run": {
     "checks": [
       {
-        "name": "local synthetic product suite including actual CLI",
+        "name": "local synthetic product suite with actual CLI",
         "tests": 74,
         "result": "passed"
       },
       {
-        "name": "fresh owned head, instructions, open issues and latest Actions",
-        "result": "inspected; assigned open issues0; latest CI success"
+        "name": "fresh owned head/instructions/issues/latest CI",
+        "result": "inspected; open issues0; latest CI success"
       },
       {
         "name": "existing deployed runtime report",
-        "result": "inspected at 2026-12-18T05:36:02.986343+00:00; prior execution, not a new run"
+        "result": "inspected prior execution at 2026-12-18T05:36:02.986343+00:00; not newly executed"
       }
     ],
+    "publication": {
+      "status": "engineering checkpoint only; no source changes"
+    },
     "source_freshness": {
       "kind": "offline synthetic checks; prior source ledger unchanged",
       "measurement_time": null
-    },
-    "publication": {
-      "status": "engineering checkpoint only; no source changes",
-      "runtime": "existing fresh report inspected; no new dispatch"
     },
     "attempts": {
       "checks": 1,
       "repairs": 0
     },
-    "next_task": "Harden water_balance.py CLI rejection privacy: preserve valid output and simulation semantics; replace raw exception/path details with a fixed diagnostic, add real-subprocess UTF-8/duplicate/schema/missing-path/byte-boundary regressions, and verify CLI0/2 plus full product/harness suites. Keep local water accounting separate from pump or valve actuation.",
+    "next_task": "Extend existing water_balance simulator with optional per-interval pump_available boolean defaulting true. Unavailable intervals serve zero while inflow/spill/storage accounting continues. Preserve omitted-field results, enforce exact optional schema, add analytical conservation and actual CLI tests, document sampled availability assumptions and no equipment actuation.",
     "unresolved_gaps": [
       "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
       "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
