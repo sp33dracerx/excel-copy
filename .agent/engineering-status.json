@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T17:13:15.383Z",
+  "checked_at": "2026-12-18T17:15:46.809Z",
   "status": "checked_no_change",
-  "inspected_revision": "fa5c1765fd0d9fa4ad6b6335c9ef3540f68768eb",
+  "inspected_revision": "48785effeb9573f877c7e6c2bbc229c9ae01d692",
   "execution": "Engineering run; local tests executed separately from timestamped Actions runtime reports",
   "checks": [
     {
@@ -13,6 +13,11 @@
     {
       "name": "five owned heads/instructions/issues/latest CI",
       "result": "assigned issues0/latest CI success; other-owner paths untouched"
+    },
+    {
+      "name": "deployed runtime and exact-commit published bytes",
+      "result": "passed",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50347100814"
     }
   ],
   "source_freshness": {
@@ -330,19 +335,20 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "run": 50322994458,
-      "publication_commit": "bb2f9e53e8771ad6bbb603a9bbef52390eb54592",
-      "runtime_blob": "c03f430de5048e5c0c7cf791e3cd16b40f689b0d",
-      "checked_at": "2026-12-18T15:08:42.427180+00:00",
+      "run": 50347100814,
+      "publication_commit": "48785effeb9573f877c7e6c2bbc229c9ae01d692",
+      "runtime_blob": "fae37bef94ec271b953bd94ac05eec2c3a966e5e",
+      "checked_at": "2026-12-18T17:14:53.450520+00:00",
       "status": "checked_no_change",
       "product_tests": 74,
       "harness_tests": 17,
       "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50322994458",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50347100814",
       "engineering_fresh": true,
+      "engineering_age_seconds": 98.06752,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "pending fresh deployed runtime; prior receipt retained with original execution time"
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -358,11 +364,10 @@
   "task_graph": {
     "completed": [
       "fresh heads/state/instructions/CI",
-      "local product checks"
+      "local product checks",
+      "fresh deployed product/harness checks and exact-commit runtime receipt"
     ],
-    "pending": [
-      "fresh deployed runtime receipt"
-    ],
+    "pending": [],
     "next": "Audit excel-copy numeric-cell handling with synthetic XLSX fixtures for NaN, infinities and overflowing exponents. Establish whether parsing/export silently changes nonfinite values; add a bounded explicit rejection policy and regression tests if demonstrated, preserving valid finite numbers, source immutability and no-clobber output."
   },
   "attempts": {
@@ -384,16 +389,17 @@
     "latest_ci": "success",
     "other_owners": "untouched",
     "runtime": {
-      "run": 50322994458,
-      "publication_commit": "bb2f9e53e8771ad6bbb603a9bbef52390eb54592",
-      "runtime_blob": "c03f430de5048e5c0c7cf791e3cd16b40f689b0d",
-      "checked_at": "2026-12-18T15:08:42.427180+00:00",
+      "run": 50347100814,
+      "publication_commit": "48785effeb9573f877c7e6c2bbc229c9ae01d692",
+      "runtime_blob": "fae37bef94ec271b953bd94ac05eec2c3a966e5e",
+      "checked_at": "2026-12-18T17:14:53.450520+00:00",
       "status": "checked_no_change",
       "product_tests": 74,
       "harness_tests": 17,
       "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50322994458",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50347100814",
       "engineering_fresh": true,
+      "engineering_age_seconds": 98.06752,
       "exact_commit_bytes_verified": true
     }
   }
