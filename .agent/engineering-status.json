@@ -1,43 +1,38 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T19:11:06.918Z",
+  "checked_at": "2026-12-18T21:07:09.717Z",
   "status": "changed_verified",
-  "inspected_revision": "00ddb96cf59f3ecd9194bb73973372827e5344ca",
-  "execution": "Engineering recovery run; fresh local checks separate from timestamped deployed runtime",
+  "inspected_revision": "cecd483679b63a674c77b7ae400736cd6eb9e5f3",
+  "execution": "Engineering recovery run; fresh local checks distinct from timestamped GitHub Actions runtime",
   "checks": [
     {
       "name": "local product suite",
-      "tests": 79,
+      "tests": 83,
       "result": "passed"
     },
     {
-      "name": "five owned heads/instructions/issues/latestCI",
-      "result": "owned/nonarchived; assigned issues0; latestCI success; other-owner paths untouched"
+      "name": "owned heads/instructions/checkpoints/issues/latestCI",
+      "result": "assigned issues0; latestCI success; ERCOT/threat-intel paths untouched"
     },
     {
-      "name": "public source/test bytes and hosted79",
-      "result": "matched locally checked saved patch;79 discovered tests passed",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50367545179"
+      "name": "public source/test bytes",
+      "result": "matched abf047b3d92b5a6b34eb47639c6d0b8cb44415c4/bd2adf423507cde375590a261d55598508a6025c"
     },
     {
-      "name": "pinned environment install and pip check",
-      "result": "passed"
+      "name": "saved documentation reconciliation and source immutability",
+      "result": "recovered without product code changes"
     },
     {
-      "name": "actual CLI success/error and source/no-clobber",
-      "result": "passed exits0/2"
-    },
-    {
-      "name": "deployed79/17 isolated install and exact-commit published bytes",
-      "result": "passed",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50368202435"
+      "name": "previous hosted83 actual discovery",
+      "result": "83 passed",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50377810588"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "No live measurements or upstream data refresh. Previously verified primary implementation references retained; this run recovered the patch and fresh repository state."
+    "description": "No upstream measurements/data refresh. Prior primary implementation references retained; this run recovered documentation and verified repository state."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -361,19 +356,19 @@
       "engineering_age_seconds": 119.889372,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "completed verified",
-    "source_commit": "fef9346e816bb0c0404e4875d0daae7f5d377ede",
-    "test_commit": "fef9346e816bb0c0404e4875d0daae7f5d377ede",
-    "source_blob": "6733d3cc78dea6dac87f8074ceb824db8aa38981",
-    "test_blob": "54913ffab8f06c4ac9c766864a61142ae81e21ec",
-    "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50367545179"
+    "runtime_followup": "pending fresh deployed receipt; old receipt retains original execution timestamp",
+    "source_commit": "cecd483679b63a674c77b7ae400736cd6eb9e5f3",
+    "test_commit": "cecd483679b63a674c77b7ae400736cd6eb9e5f3",
+    "source_blob": "abf047b3d92b5a6b34eb47639c6d0b8cb44415c4",
+    "test_blob": "bd2adf423507cde375590a261d55598508a6025c",
+    "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50377810588"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Audit numeric underflow-to-zero in excel-copy strict-sheet-references with synthetic XLSX values such as1e-9999. Distinguish exact decimal zero from nonzero values rounded to zero; define a bounded rejection policy with zero/negative-zero/exponent/chunk/CLI and no-clobber tests if loss is demonstrated. No arbitrary precision or OOXML conformance claim.",
+  "next_task": "Extend infrastructure-toolkit/cgminer_devs.py with opt-in per-device cumulative Accepted, Rejected and Hardware Errors counters after checking the official upstream API reference. Preserve default schema; use explicit unknown for missing fields, strict nonnegative integer validation and synthetic/API/CLI tests. No live discovery, rate inference, device writes or unverified vendor compatibility claim.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing.",
@@ -381,16 +376,15 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh heads/instructions/checkpoints/issues/CI",
-      "recovered archive hash/manifest",
+      "fresh heads/instructions/durable checkpoint",
       "fresh local checks",
-      "saved source reconciliation",
-      "public bytes/hosted79",
-      "three assigned heartbeats byte-verified",
-      "fresh deployed79/17 and exact-commit runtime receipt"
+      "public code/test bytes unchanged",
+      "documentation/changelog/handoff recovered"
     ],
-    "pending": [],
-    "next": "Audit numeric underflow-to-zero in excel-copy strict-sheet-references with synthetic XLSX values such as1e-9999. Distinguish exact decimal zero from nonzero values rounded to zero; define a bounded rejection policy with zero/negative-zero/exponent/chunk/CLI and no-clobber tests if loss is demonstrated. No arbitrary precision or OOXML conformance claim."
+    "pending": [
+      "fresh deployed checks and exact-commit receipt"
+    ],
+    "next": "Extend infrastructure-toolkit/cgminer_devs.py with opt-in per-device cumulative Accepted, Rejected and Hardware Errors counters after checking the official upstream API reference. Preserve default schema; use explicit unknown for missing fields, strict nonnegative integer validation and synthetic/API/CLI tests. No live discovery, rate inference, device writes or unverified vendor compatibility claim."
   },
   "attempts": {
     "implementation": 0,
@@ -398,48 +392,16 @@
     "denied_connector_retries": 0
   },
   "current_run": {
-    "product_tests": 79,
+    "product_tests": 83,
     "result": "passed",
-    "feature": "saved numeric-literal patch publication",
-    "source_blob": "6733d3cc78dea6dac87f8074ceb824db8aa38981",
-    "test_blob": "54913ffab8f06c4ac9c766864a61142ae81e21ec",
-    "prior_failures": [
-      "baseline17 failing assertions; one compatibility repair",
-      "previous run browser HTTP2 errors blocked all publication; recovered this run"
-    ],
+    "scope": "underflow documentation and operational recovery",
+    "product_code_changes": 0,
     "equipment_authorization": "none"
   },
   "current_run_health": {
     "assigned_issues": 0,
     "latest_ci": "success",
     "other_owners": "untouched",
-    "prior_runtime": {
-      "run": 50347100814,
-      "publication_commit": "48785effeb9573f877c7e6c2bbc229c9ae01d692",
-      "runtime_blob": "fae37bef94ec271b953bd94ac05eec2c3a966e5e",
-      "checked_at": "2026-12-18T17:14:53.450520+00:00",
-      "status": "checked_no_change",
-      "product_tests": 74,
-      "harness_tests": 17,
-      "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50347100814",
-      "engineering_fresh": true,
-      "engineering_age_seconds": 98.06752,
-      "exact_commit_bytes_verified": true
-    },
-    "runtime": {
-      "run": 50368202435,
-      "publication_commit": "00ddb96cf59f3ecd9194bb73973372827e5344ca",
-      "runtime_blob": "b25b5cf4239f63dfe3c62ef78d022a25a3081478",
-      "checked_at": "2026-12-18T19:09:46.146372+00:00",
-      "status": "checked_no_change",
-      "product_tests": 79,
-      "harness_tests": 17,
-      "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50368202435",
-      "engineering_fresh": true,
-      "engineering_age_seconds": 119.889372,
-      "exact_commit_bytes_verified": true
-    }
+    "runtime": "stale execution requires refresh; original evidence retained"
   }
 }
