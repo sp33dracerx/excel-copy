@@ -1,5 +1,20 @@
 # excel-copy
 
+## Opt-in canonical Boolean literals
+
+With `--strict-sheet-references`, a cell explicitly typed t="b" with no formula must use exact decoded value text `0` or `1` when a v element is present. The existing pinned loader otherwise converts integer2 to True; this option refuses such noncanonical literals before loading. Default behavior remains unchanged.
+
+```sh
+python3 excel_copy.py source.xlsx new-output.xlsx --strict-sheet-references
+python3 -m unittest discover -s tests
+```
+
+Supported synthetic cell XML: `<c r="A1" t="b"><v>0</v></c>` exports False; value1 exports True, including decoded character reference &#49;. A Boolean cell without v remains a blank; an explicitly empty v rejects. Other integers, signs, decimal/whitespace forms, true/false spellings and non-ASCII digits reject. Inline-string content on t=b rejects. The strict streaming check retains at most one decoded value character; overlong text rejects without accumulating the complete value. All referenced worksheets, including unselected targets, are checked from the captured source; one-byte parser chunks are covered.
+
+This literal-only policy skips cached formula values when an f element exists. Formula preflight acceptance does not authorize export or establish correct calculation/cache content: values-only export still rejects formulas. Numeric and other cell types remain outside this Boolean rule. Existing child/namespace/coordinate/ZIP/XML limits, source immutability and no-clobber output remain. Valid alternate lexical forms may be rejected by this deliberately narrow original policy. It is not full XML Schema/OOXML/type/value/authenticity or hostile-resource validation. No evaluation, COM, template fidelity, live workbook data or equipment access.
+
+Primary references read2026-12-18UTC: [Microsoft CellValues, Open XML3.0.1](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.cellvalues?view=openxml-3.0.1) identifies Boolean type b; [Retrieve cell values](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/how-to-retrieve-the-values-of-cells-in-a-spreadsheet) discusses0/1 Boolean values. Its illustrative fallback is not a validator. Existing installed openpyxl3.1.5 parse_cell implementation was inspected and the integer2-to-True behavior reproduced with a synthetic package. No upstream code/prose/paid standards/private workbooks copied. Original check/fixtures under existing MIT; openpyxl3.1.5/et-xmlfile2.0.0 MIT and defusedxml0.7.1 PSF2 pins/notices unchanged. No credentials/rates/live-data freshness claim.
+
 ## Opt-in cell child policy
 
 With `--strict-sheet-references`, preflight now checks recognized cell children `f`, `v`, and `is` in every referenced worksheet, including unselected targets. Each must use the supported SpreadsheetML namespace and appear directly inside a cell. Each occurs at most once per cell; inline content cannot coexist with formula/value content; a formula must precede its cached value. Formula/value elements cannot contain nested markup. Empty cells/elements and inline rich-text descendants remain accepted at this stage.
