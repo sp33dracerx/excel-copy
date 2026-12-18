@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T10:18:06.539Z",
+  "checked_at": "2026-12-18T11:15:08.871Z",
   "status": "checked_no_change",
-  "inspected_revision": "3706bcc90d2224dc7ea4aa37ba0fddfb202a6630",
+  "inspected_revision": "9c2674a953060b43685ed76aabdf0eae1e7a5b1b",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -12,12 +12,11 @@
     },
     {
       "name": "fresh owned head/instructions/issues/latestCI",
-      "result": "inspected; assigned open issues0; latestCI success"
+      "result": "inspected; assigned issues0; latestCI success"
     },
     {
-      "name": "fresh deployed product/harness and runtime publication",
-      "result": "passed; exact receipt verified",
-      "run": 50274286114
+      "name": "prior deployed runtime report",
+      "result": "fresh execution at 2026-12-18T10:16:42.105653+00:00 inspected; not a new dispatch"
     }
   ],
   "source_freshness": {
@@ -306,14 +305,14 @@
   },
   "publication": {
     "status": "engineering checkpoint only; no source changes",
-    "runtime": "fresh deployed execution passed; receipt exact bytes verified"
+    "runtime": "prior fresh report inspected; no new execution"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Implement an offline NPSH-available calculator for a single static supply reservoir with caller-declared absolute surface pressure, absolute vapor pressure, liquid density, gravity, liquid-surface elevation relative to pump datum and suction head loss. Verify the pressure/head convention against official primary pump guidance before implementation; add signed-elevation, absolute-versus-gauge unit and analytical/CLI tests. Do not infer fluid properties, NPSH required, a safety margin or pump suitability, and do not operate equipment.",
+  "next_task": "Implement an offline Darcy-Weisbach pipe head-loss calculator with explicit internal diameter, pipe length, volumetric flow, gravity, caller-declared Darcy friction factor and summed minor-loss coefficient. Verify primary hydraulic guidance before implementation; enforce SI units and distinguish Darcy from Fanning factors. Add analytical/zero/scaling/validation/actual CLI tests. Do not infer friction factor, viscosity, Reynolds regime, pressure rating, NPSH margin or pump suitability; no equipment access.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing."
@@ -345,12 +344,11 @@
       },
       {
         "name": "fresh owned head/instructions/issues/latestCI",
-        "result": "inspected; assigned open issues0; latestCI success"
+        "result": "inspected; assigned issues0; latestCI success"
       },
       {
-        "name": "fresh deployed product/harness and runtime publication",
-        "result": "passed; exact receipt verified",
-        "run": 50274286114
+        "name": "prior deployed runtime report",
+        "result": "fresh execution at 2026-12-18T10:16:42.105653+00:00 inspected; not a new dispatch"
       }
     ],
     "source_freshness": {
@@ -359,33 +357,18 @@
     },
     "publication": {
       "status": "engineering checkpoint only; no source changes",
-      "runtime": "fresh deployed execution passed; receipt exact bytes verified"
+      "runtime": "prior fresh report inspected; no new execution"
     },
     "attempts": {
       "checks": 1,
       "repairs": 0
     },
-    "next_task": "Implement an offline NPSH-available calculator for a single static supply reservoir with caller-declared absolute surface pressure, absolute vapor pressure, liquid density, gravity, liquid-surface elevation relative to pump datum and suction head loss. Verify the pressure/head convention against official primary pump guidance before implementation; add signed-elevation, absolute-versus-gauge unit and analytical/CLI tests. Do not infer fluid properties, NPSH required, a safety margin or pump suitability, and do not operate equipment.",
+    "next_task": "Implement an offline Darcy-Weisbach pipe head-loss calculator with explicit internal diameter, pipe length, volumetric flow, gravity, caller-declared Darcy friction factor and summed minor-loss coefficient. Verify primary hydraulic guidance before implementation; enforce SI units and distinguish Darcy from Fanning factors. Add analytical/zero/scaling/validation/actual CLI tests. Do not infer friction factor, viscosity, Reynolds regime, pressure rating, NPSH margin or pump suitability; no equipment access.",
     "unresolved_gaps": [
       "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
       "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
       "No complete OPC/resource-sandbox or operational validation."
-    ],
-    "deployed": {
-      "execution": "github_actions",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50274286114",
-      "result": "success",
-      "harness_tests": 17,
-      "product_tests": 74,
-      "product_exit_code": 0,
-      "checked_at": "2026-12-18T10:16:42.105653+00:00",
-      "publication_receipt": "https://github.com/sp33dracerx/excel-copy/commit/22170558d6637e5657a6e2e1f753b70f159886ef",
-      "runtime_blob": "138b025102aa2d9ff461c08c835e5391c5f61f83",
-      "receipt_bytes_verified": true,
-      "engineering_fresh": true,
-      "overall_status": "checked_no_change",
-      "remaining_gap": null
-    }
+    ]
   },
   "current_run_health": {
     "ownership": "owned and nonarchived",
