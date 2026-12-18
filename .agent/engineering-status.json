@@ -1,26 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T00:10:11.760Z",
-  "status": "changed_verified",
-  "inspected_revision": "dcfb00e5bfc4cd5b504d1c6cb0929504a4d2f221",
+  "checked_at": "2026-12-18T01:20:07.396Z",
+  "status": "checked_no_change",
+  "inspected_revision": "ae8d39f2579b27458846eab94d80ea75ffafc468",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "owned_health",
-      "result": "passed",
-      "scope": "Fresh owned head/AGENTS/domain/runtime/issues/latest2CI inspected; latest CI50073972867 success, no open issues or product change."
+      "name": "isolated pinned-environment workbook suite including actual CLI",
+      "tests": 74,
+      "result": "passed"
     },
     {
-      "name": "runtime_inspection",
-      "result": "passed",
-      "scope": "Existing14:17:47.021458UTC50073685518 passed64 product/17 harness and isolated installation0. Prior exact-commit published receipt/deployed hashes retained; runtime under2h. No new workbook local suite, input data or source freshness claim."
+      "name": "latest inspected CI and runtime",
+      "result": "success; deployed runtime50189626287 is a prior execution"
     }
   ],
   "source_freshness": {
-    "measurement": null,
-    "publication": null,
-    "upstream_fetch": "2026-12-17",
-    "scope": "Microsoft coordinate concepts/grid limits read, no workbook or upstream measured dataset refresh."
+    "kind": "synthetic offline workbook fixtures",
+    "new_upstream_data": false,
+    "dependencies": "unchanged pinned requirements; existing license review retained"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -288,8 +286,9 @@
     }
   },
   "publication": {
-    "status": "verified_public",
-    "scope": "Workbook product unchanged; existing deployed64 evidence retained, engineering health checkpoint only."
+    "status": "heartbeat_only",
+    "code_change": false,
+    "prior_runtime_url": "https://github.com/sp33dracerx/excel-copy/actions/runs/50189626287"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -321,70 +320,43 @@
   },
   "current_run": {
     "checks": [
-      "Fresh five owned heads/instructions/state/latestCI/runtime inspected; no open issues returned",
-      "74 workbook tests including5 new synthetic/actualCLI methods passed;17 baseline failures",
-      "Actual default Boolean2 coerces toTrue; opt-in refuses before loader, preserving source/no-clobber",
-      "324 toolkit/17 harness/27 inventory passed; existing pinned-environment pip check passed",
-      "Published source/test blobs match checked bytes; hosted74 CI50189074966 passed",
-      "Original MIT/dependency licenses/pins unchanged; narrow privacy/credential-pattern/whitespace review passed",
-      "Fresh deployed74 product/17 harness and isolated dependency install passed; actual publication receipt and public report bytes at exact commit verified"
+      {
+        "name": "isolated pinned-environment workbook suite including actual CLI",
+        "tests": 74,
+        "result": "passed"
+      },
+      {
+        "name": "latest inspected CI and runtime",
+        "result": "success; deployed runtime50189626287 is a prior execution"
+      }
     ],
     "source_freshness": {
-      "sources": [
-        "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.cellvalues?view=openxml-3.0.1",
-        "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/how-to-retrieve-the-values-of-cells-in-a-spreadsheet"
-      ],
-      "read_date_utc": "2026-12-18",
-      "installed_source": "openpyxl3.1.5 parse_cell inspected; synthetic coercion reproduced",
-      "upstream_measurements": null,
-      "scope": "Primary semantics and original canonical subset policy; no live data refresh"
+      "kind": "synthetic offline workbook fixtures",
+      "new_upstream_data": false,
+      "dependencies": "unchanged pinned requirements; existing license review retained"
     },
     "publication": {
-      "status": "verified_public",
-      "commit": "8a36b3bd064bd5521633ee56d19f4b5a0979bcb6",
-      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50189074966",
-      "source_blob": "b172ac6760e80849a89cbcc1a2a8b82702fb8bad",
-      "test_blob": "1ea4b371bdd62b6a83f199bd5d5cdc8bb26b88d3"
+      "status": "heartbeat_only",
+      "code_change": false,
+      "prior_runtime_url": "https://github.com/sp33dracerx/excel-copy/actions/runs/50189626287"
     },
     "attempts": {
-      "baseline": "5 methods17 failures",
-      "implementation": 1,
-      "repair": 0,
-      "connector": "403 once/no retry",
-      "browser": "published",
-      "remote_verification": "One exact-ref response lacked source SHA; bounded second read matched checked source hash"
+      "behavior": 1,
+      "repairs": 0
     },
     "unresolved_gaps": [
-      "No full schema/other-type/formula-cache/authenticity validation"
+      "No hostile-resource isolation, COM/template fidelity or cross-platform guarantee."
     ],
     "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim.",
     "deployed": {
-      "run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50189626287",
-      "publication_commit": "afa9b1ee449d0e387d64a163cd0cd677b510c7d8",
-      "runtime_blob": "d19d3c24736ff9f39b4acf7aef0bf7d78895c887",
-      "checked_at": "2026-12-18T00:09:13.697895+00:00",
-      "inspected_revision": "236dd007b8ce082bd643507aa5355f65d0734f85",
-      "product_tests": 74,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "status": "checked_no_change",
-      "receipt": "Observed actual repository VERIFIED_PUBLICATION and matching public report blob at exact publication commit"
+      "run_url": "https://github.com/sp33dracerx/excel-copy/actions/runs/50189626287",
+      "kind": "prior successful hourly execution, not newly executed in this engineering run"
     }
   },
   "current_run_health": {
-    "checks": [
-      "Fresh five owned heads/instructions/state/latestCI/runtime inspected; no open issues returned",
-      "74 workbook tests including5 new synthetic/actualCLI methods passed;17 baseline failures",
-      "Actual default Boolean2 coerces toTrue; opt-in refuses before loader, preserving source/no-clobber",
-      "324 toolkit/17 harness/27 inventory passed; existing pinned-environment pip check passed",
-      "Published source/test blobs match checked bytes; hosted74 CI50189074966 passed",
-      "Original MIT/dependency licenses/pins unchanged; narrow privacy/credential-pattern/whitespace review passed",
-      "Fresh deployed74 product/17 harness and isolated dependency install passed; actual publication receipt and public report bytes at exact commit verified"
-    ],
-    "source_freshness": "Offline synthetic checks only; no domain data refresh",
-    "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim.",
-    "blockers": [
-      "Connector403; authorized browser publishing works"
-    ]
+    "product_tests": 74,
+    "result": "passed",
+    "workflow": "unchanged shared pin267e7a486c53603aa1c9cbd7271f7582d213281e",
+    "domain_data_refresh": false
   }
 }
