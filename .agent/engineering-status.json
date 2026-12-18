@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T16:15:33.439Z",
+  "checked_at": "2026-12-18T17:13:15.383Z",
   "status": "checked_no_change",
-  "inspected_revision": "799239b2e3e24d700dec7d066773422770659d60",
-  "execution": "Engineering run; local checks executed. GitHub Actions runtime evidence is reported with its own original timestamp.",
+  "inspected_revision": "fa5c1765fd0d9fa4ad6b6335c9ef3540f68768eb",
+  "execution": "Engineering run; local tests executed separately from timestamped Actions runtime reports",
   "checks": [
     {
       "name": "local product suite",
@@ -11,15 +11,15 @@
       "result": "passed"
     },
     {
-      "name": "owned heads instructions issues latestCI",
-      "result": "owned/nonarchived; assigned issues0; latestCI success"
+      "name": "five owned heads/instructions/issues/latest CI",
+      "result": "assigned issues0/latest CI success; other-owner paths untouched"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
-    "fetch_time": "2026-12-18T16:15:33.439Z",
-    "description": "Repository state inspected and local synthetic product suite executed; no upstream measurements or new domain feature."
+    "fetch_time": null,
+    "description": "Repository state and local synthetic checks; no upstream domain-data refresh"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -341,14 +341,15 @@
       "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50322994458",
       "engineering_fresh": true,
       "exact_commit_bytes_verified": true
-    }
+    },
+    "runtime_followup": "pending fresh deployed runtime; prior receipt retained with original execution time"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Audit XLSX XML/ZIP parser resource bounds with synthetic fixtures; retain source immutability and no-clobber output. Coordinate after the active inventory fingerprint node.",
+  "next_task": "Audit excel-copy numeric-cell handling with synthetic XLSX fixtures for NaN, infinities and overflowing exponents. Establish whether parsing/export silently changes nonfinite values; add a bounded explicit rejection policy and regression tests if demonstrated, preserving valid finite numbers, source immutability and no-clobber output.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing.",
@@ -356,22 +357,27 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh heads/instructions/checkpoints/issues/CI/runtime inspected",
+      "fresh heads/state/instructions/CI",
       "local product checks"
     ],
-    "pending": [],
-    "next": "Audit XLSX XML/ZIP parser resource bounds with synthetic fixtures; retain source immutability and no-clobber output. Coordinate after the active inventory fingerprint node."
+    "pending": [
+      "fresh deployed runtime receipt"
+    ],
+    "next": "Audit excel-copy numeric-cell handling with synthetic XLSX fixtures for NaN, infinities and overflowing exponents. Establish whether parsing/export silently changes nonfinite values; add a bounded explicit rejection policy and regression tests if demonstrated, preserving valid finite numbers, source immutability and no-clobber output."
   },
   "attempts": {
     "implementation": 0,
-    "repair": 0,
+    "publication_repair": 0,
     "denied_connector_retries": 0
   },
   "current_run": {
-    "local_product_tests": 74,
+    "product_tests": 74,
     "result": "passed",
-    "publication": "engineering checkpoint only",
-    "runtime": "prior receipt retained with original execution timestamp"
+    "feature": "engineering health checkpoint",
+    "failures": [
+      "missing local venv/global dependency; fresh pinned venv resolved"
+    ],
+    "equipment_authorization": "none"
   },
   "current_run_health": {
     "assigned_issues": 0,
