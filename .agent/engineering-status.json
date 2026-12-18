@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T04:16:35.441Z",
+  "checked_at": "2026-12-18T04:19:12.362Z",
   "status": "checked_no_change",
   "inspected_revision": "7e98380b6848dbd3d4df5a119c58313de5dbbd62",
   "execution": "scheduled_engineering",
@@ -343,7 +343,18 @@
     ],
     "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim.",
     "deployed": {
-      "status": "pending fresh assigned runtime; prior runs are not claimed as new"
+      "run": 50223556286,
+      "commit": "22a39df4f02f569dcf9ecd1ebb88f55d3379b4f8",
+      "blob": "92e83b05da67d2974116ddcc2619ebff4777a63a",
+      "checked_at": "2026-12-18T04:17:48.697525+00:00",
+      "tests": 74,
+      "status": "checked_no_change",
+      "run_url": "https://github.com/sp33dracerx/excel-copy/actions/runs/50223556286",
+      "publication_url": "https://github.com/sp33dracerx/excel-copy/commit/22a39df4f02f569dcf9ecd1ebb88f55d3379b4f8",
+      "product_exit_code": 0,
+      "harness_tests": 17,
+      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
+      "domain_data_refreshed": false
     }
   },
   "current_run_health": {
@@ -352,6 +363,20 @@
     "assigned_open_issues": 0,
     "local_product_tests": 74,
     "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "other_owner_paths": "untouched"
+    "other_owner_paths": "untouched",
+    "deployed": {
+      "run": 50223556286,
+      "commit": "22a39df4f02f569dcf9ecd1ebb88f55d3379b4f8",
+      "blob": "92e83b05da67d2974116ddcc2619ebff4777a63a",
+      "checked_at": "2026-12-18T04:17:48.697525+00:00",
+      "tests": 74,
+      "status": "checked_no_change",
+      "run_url": "https://github.com/sp33dracerx/excel-copy/actions/runs/50223556286",
+      "publication_url": "https://github.com/sp33dracerx/excel-copy/commit/22a39df4f02f569dcf9ecd1ebb88f55d3379b4f8",
+      "product_exit_code": 0,
+      "harness_tests": 17,
+      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
+      "domain_data_refreshed": false
+    }
   }
 }
