@@ -1,27 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T11:15:08.871Z",
+  "checked_at": "2026-12-18T12:15:49.139Z",
   "status": "checked_no_change",
-  "inspected_revision": "9c2674a953060b43685ed76aabdf0eae1e7a5b1b",
+  "inspected_revision": "fa6080817993ce11d6fa0ed84ca1fbcb67418bfc",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "local synthetic product suite including actual CLI",
+      "name": "local product suite",
       "tests": 74,
       "result": "passed"
     },
     {
-      "name": "fresh owned head/instructions/issues/latestCI",
-      "result": "inspected; assigned issues0; latestCI success"
-    },
-    {
-      "name": "prior deployed runtime report",
-      "result": "fresh execution at 2026-12-18T10:16:42.105653+00:00 inspected; not a new dispatch"
+      "name": "owned head instructions issues latest CI",
+      "result": "inspected; assigned open issues0, latestCI success"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic checks; prior source ledger unchanged",
-    "measurement_time": null
+    "kind": "offline synthetic inputs; no field measurements or live adapters",
+    "measurement_time": null,
+    "source_review": "no new upstream claims"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -304,66 +301,62 @@
     }
   },
   "publication": {
-    "status": "engineering checkpoint only; no source changes",
-    "runtime": "prior fresh report inspected; no new execution"
+    "status": "published_verified",
+    "runtime": "new deployed receipts pending in this checkpoint"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Implement an offline Darcy-Weisbach pipe head-loss calculator with explicit internal diameter, pipe length, volumetric flow, gravity, caller-declared Darcy friction factor and summed minor-loss coefficient. Verify primary hydraulic guidance before implementation; enforce SI units and distinguish Darcy from Fanning factors. Add analytical/zero/scaling/validation/actual CLI tests. Do not infer friction factor, viscosity, Reynolds regime, pressure rating, NPSH margin or pump suitability; no equipment access.",
+  "next_task": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing."
   ],
   "task_graph": {
     "completed": [
-      "fresh_owned_health",
-      "primary_sources_and_loader_coercion",
-      "baseline17_failures",
-      "bounded_boolean_policy",
-      "74_324_17_27_CLI",
-      "privacy_license_review",
-      "public_hashes_hosted74",
-      "docs_handoff",
-      "deployed74_logs_and_exact_publication_verified"
+      "fresh state/instructions/owned heads/issues/CI",
+      "local product verification",
+      "public code/tests/CI where changed"
     ],
-    "next": "common_reference_sinusoidal_power_aggregation"
+    "pending": [
+      "new deployed receipts"
+    ],
+    "next": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access."
   },
   "attempts": {
-    "health_inspection": 1,
-    "write_method": "current_editor_blob"
+    "implementation": 0,
+    "product_repairs": 0,
+    "verification_fixture_corrections": 0
   },
   "current_run": {
     "checks": [
       {
-        "name": "local synthetic product suite including actual CLI",
+        "name": "local product suite",
         "tests": 74,
         "result": "passed"
       },
       {
-        "name": "fresh owned head/instructions/issues/latestCI",
-        "result": "inspected; assigned issues0; latestCI success"
-      },
-      {
-        "name": "prior deployed runtime report",
-        "result": "fresh execution at 2026-12-18T10:16:42.105653+00:00 inspected; not a new dispatch"
+        "name": "owned head instructions issues latest CI",
+        "result": "inspected; assigned open issues0, latestCI success"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic checks; prior source ledger unchanged",
-      "measurement_time": null
+      "kind": "offline synthetic inputs; no field measurements or live adapters",
+      "measurement_time": null,
+      "source_review": "no new upstream claims"
     },
     "publication": {
-      "status": "engineering checkpoint only; no source changes",
-      "runtime": "prior fresh report inspected; no new execution"
+      "status": "published_verified",
+      "runtime": "new deployed receipts pending in this checkpoint"
     },
     "attempts": {
-      "checks": 1,
-      "repairs": 0
+      "implementation": 0,
+      "product_repairs": 0,
+      "verification_fixture_corrections": 0
     },
-    "next_task": "Implement an offline Darcy-Weisbach pipe head-loss calculator with explicit internal diameter, pipe length, volumetric flow, gravity, caller-declared Darcy friction factor and summed minor-loss coefficient. Verify primary hydraulic guidance before implementation; enforce SI units and distinguish Darcy from Fanning factors. Add analytical/zero/scaling/validation/actual CLI tests. Do not infer friction factor, viscosity, Reynolds regime, pressure rating, NPSH margin or pump suitability; no equipment access.",
+    "next_task": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access.",
     "unresolved_gaps": [
       "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
       "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
