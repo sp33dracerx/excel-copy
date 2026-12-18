@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T04:19:12.362Z",
+  "checked_at": "2026-12-18T05:08:59.328Z",
   "status": "checked_no_change",
-  "inspected_revision": "7e98380b6848dbd3d4df5a119c58313de5dbbd62",
+  "inspected_revision": "c76cb29c3c889d0fd19c5777710a4545bd5217a7",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "local product suite including actual CLI",
+      "name": "local product suite with actual CLI",
       "tests": 74,
       "result": "passed"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic fixtures; no live-data refresh",
+    "kind": "offline synthetic input checks; no live financial or engineering data refresh",
     "primary_source": "prior ledger unchanged",
     "measurement_time": null
   },
@@ -317,13 +317,13 @@
   "current_run": {
     "checks": [
       {
-        "name": "local product suite including actual CLI",
+        "name": "local product suite with actual CLI",
         "tests": 74,
         "result": "passed"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic fixtures; no live-data refresh",
+      "kind": "offline synthetic input checks; no live financial or engineering data refresh",
       "primary_source": "prior ledger unchanged",
       "measurement_time": null
     },
@@ -354,7 +354,8 @@
       "product_exit_code": 0,
       "harness_tests": 17,
       "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
-      "domain_data_refreshed": false
+      "domain_data_refreshed": false,
+      "kind": "prior successful deployed report inspected this run, not newly executed"
     }
   },
   "current_run_health": {
@@ -363,20 +364,6 @@
     "assigned_open_issues": 0,
     "local_product_tests": 74,
     "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "other_owner_paths": "untouched",
-    "deployed": {
-      "run": 50223556286,
-      "commit": "22a39df4f02f569dcf9ecd1ebb88f55d3379b4f8",
-      "blob": "92e83b05da67d2974116ddcc2619ebff4777a63a",
-      "checked_at": "2026-12-18T04:17:48.697525+00:00",
-      "tests": 74,
-      "status": "checked_no_change",
-      "run_url": "https://github.com/sp33dracerx/excel-copy/actions/runs/50223556286",
-      "publication_url": "https://github.com/sp33dracerx/excel-copy/commit/22a39df4f02f569dcf9ecd1ebb88f55d3379b4f8",
-      "product_exit_code": 0,
-      "harness_tests": 17,
-      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
-      "domain_data_refreshed": false
-    }
+    "other_owner_paths": "untouched"
   }
 }
