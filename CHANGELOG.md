@@ -1,5 +1,9 @@
 # Changelog
 
+## Canonical Boolean literal policy
+
+Extend optional strict-sheet-references to require decoded0/1 Boolean literal values before loading. Preserve missing-value blanks, default behavior and formula-cache preflight scope; refuse empty/alternate/noncanonical literals and Boolean inline content. Five synthetic/actual CLI methods;74 workbook tests pass. No full schema/evaluation/authenticity claim; source/no-clobber/dependencies/licenses/workflows unchanged.
+
 ## Optional cell child ambiguity checks
 
 Extend strict-sheet-references with singleton/direct namespace checks for f/v/is, inline conflicts, formula-before-cache order and scalar leaf markup. Five synthetic/actual CLI methods;69 product tests. Default export, immutability/no-clobber, dependency/license/workflow contracts unchanged. No type/formula/full schema/authenticity claim.
