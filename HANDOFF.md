@@ -1,5 +1,24 @@
 # Engineering handoff
 
+## Current continuation: underflow publication recovered
+
+Underflow source/test remain PUBLIC atcecd483679b63a674c77b7ae400736cd6eb9e5f3; hashesabf047b3d92b5a6b34eb47639c6d0b8cb44415c4/bd2adf423507cde375590a261d55598508a6025c match freshly tested bytes. Hosted CI50377810588 ran83 tests successfully; documentation recovery CI50388120103 passed. No working code republished. Saved archive/manifest verified and pending docs reconciled; prior HTTP2 transport errors recovered without credential/permission changes. Known connector403 remains unresolved, no repeated denied writes. Fresh local83 workbook/419 toolkit/39 inventory/17 harness checks pass.
+
+Contract: opt-in strict-sheet-references only. Following existing numeric syntax/128-character validation, reject a nonzero ASCII mantissa if Python float conversion yields either sign of zero. Exponent digits are excluded without exponent integer parsing. Exact decimal zeros including signs/exponents and representable subnormals accept. Empty/missing numeric values, formula caches, inline/other types and default mode retain prior scope; every referenced worksheet including unselected targets checked before loader. No arbitrary decimal fidelity, signed-zero preservation, complete subnormal-rounding prevention, OOXML/physical validity or hostile-document guarantee.
+
+Evidence: strict export1e-9999 previously became0. Four synthetic methods produced7 failing baseline assertions and passed after the first implementation with no code repair. They use independent Decimal string/is_zero references for five selected nonzero cases; cover exact zeros/exponent digits, subnormal boundary, cell reset, one-byte chunks/unselected targets, loader refusal, immutable source/no-clobber and actual CLI0/2. README now documents current policy and limits; CHANGELOG records additive guard. Original MIT, no new imports/dependencies/workflows; existing openpyxl/et-xmlfile MIT and defusedxml PSF2 pins/notices retained. Narrow diff/privacy/credential checks passed.
+
+Source ledger read during implementation2026-12-18UTC: https://docs.python.org/3.12/library/decimal.html#decimal.Decimal.is_zero . Exact string construction and positive/negative zero classification supply selected independent references; implementation uses original bounded lexical digits. Existing float/CellValues sources apply. No copied upstream prose/code, paid standards or private workbooks. No new measurements, live data, credentials/rate limits or equipment operations.
+
+Graph: heads/instructions/checkpoint -> original loss/baseline -> code/test ->83/419/39/17 -> public bytes/hosted83 COMPLETE. Documentation/changelog/handoff recovered; three engineering checkpoints and fresh deployed reports are tracked separately in engineering-status.json. Prior runtime reports were stale and cannot establish current execution. Keep runtime files and other-owner paths untouched; shared harness pin267e7a486c53603aa1c9cbd7271f7582d213281e unchanged. Assigned issues0/latestCI successful; separate missing threat-intel checkpoint remains other-owner scope. Historical commit identity metadata unchanged.
+
+Lesson: classify the mantissa rather than exponent digits; preserve separate code, documentation, heartbeat and deployed verification gates after partial publication.
+
+Exact next task: Extend infrastructure-toolkit/cgminer_devs.py with opt-in per-device cumulative Accepted, Rejected and Hardware Errors counters after checking the official upstream API reference. Preserve default schema; use explicit unknown for missing fields, strict nonnegative integer validation and synthetic/API/CLI tests. No live discovery, rate inference, device writes or unverified vendor compatibility claim.
+
+Backlog: underflow node complete after runtime gate -> mining telemetry counters -> commissioning candidates. Decimal precision remains a separate candidate. Earlier continuations are historical.
+
+
 ## Current continuation: strict numeric literals PUBLIC
 
 Saved numeric-literal patch reconciled against unchanged domain source atb787fafbdf66878732bc678ffeb988745b349149 and published. Source6733d3cc78dea6dac87f8074ceb824db8aa38981/test54913ffab8f06c4ac9c766864a61142ae81e21ec match checked local bytes. Hosted CI50367545179 ran79 tests successfully atfef9346e816bb0c0404e4875d0daae7f5d377ede. Fresh local79 workbook/419 toolkit/39 inventory/17 harness tests pass; pinned environment pip check passes. Actual CLI0/2, early loader refusal, source immutability/no-clobber checked. Prior transport errors prevented publication; authorized signed-in editor recovered. No connector403 or CLI login recovery is claimed; no access/history/identity changes.
