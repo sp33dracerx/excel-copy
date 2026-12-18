@@ -251,6 +251,8 @@ class _WorksheetRootSink(_XMLSink):
         self.tables = 0
         self.row = self.column = 0
         self.cell_children = set()
+        self.boolean_cell = False
+        self.boolean_value = None
 
     def start(self, tag, attrs):
         ns = _SheetReferenceSink.NS
@@ -268,6 +270,10 @@ class _WorksheetRootSink(_XMLSink):
             if local in seen or (local == 'is' and seen) or ('is' in seen) or (local == 'f' and 'v' in seen):
                 raise ValueError('duplicate, conflicting or out-of-order cell child')
             seen.add(local)
+            if self.boolean_cell and local == 'is':
+                raise ValueError('unsupported Boolean literal inline content')
+            if self.boolean_cell and local == 'v' and 'f' not in seen:
+                self.boolean_value = ''
         parents = {'sheetData': [ns + 'worksheet'],
                    'row': [ns + 'worksheet', ns + 'sheetData'],
                    'c': [ns + 'worksheet', ns + 'sheetData', ns + 'row']}
@@ -289,6 +295,8 @@ class _WorksheetRootSink(_XMLSink):
             self.row, self.column = int(index), 0
         elif tag == ns + 'c':
             self.cell_children = set()
+            self.boolean_cell = attrs.get('t') == 'b'
+            self.boolean_value = None
             match = re.fullmatch(r'([A-Z]{1,3})([1-9][0-9]{0,6})', attrs.get('r', ''))
             if match is None or int(match[2]) != self.row:
                 raise ValueError('unsupported worksheet child cell coordinate')
@@ -300,7 +308,17 @@ class _WorksheetRootSink(_XMLSink):
             self.column = column
         self.stack.append(tag)
 
+    def data(self, text):
+        if self.boolean_value is not None and self.stack[-1] == _SheetReferenceSink.NS + 'v':
+            if len(self.boolean_value) + len(text) > 1:
+                raise ValueError('Boolean literal must be exactly 0 or 1')
+            self.boolean_value += text
+
     def end(self, tag):
+        if tag == _SheetReferenceSink.NS + 'v' and self.boolean_value is not None:
+            if self.boolean_value not in ('0', '1'):
+                raise ValueError('Boolean literal must be exactly 0 or 1')
+            self.boolean_value = None
         self.stack.pop()
 
 
