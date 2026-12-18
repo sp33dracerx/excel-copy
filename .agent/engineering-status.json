@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T03:10:37.768Z",
+  "checked_at": "2026-12-18T04:16:35.441Z",
   "status": "checked_no_change",
-  "inspected_revision": "2da4a2f6fff9f65c423901b3eab10519bb9191e7",
+  "inspected_revision": "7e98380b6848dbd3d4df5a119c58313de5dbbd62",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -13,7 +13,7 @@
   ],
   "source_freshness": {
     "kind": "offline synthetic fixtures; no live-data refresh",
-    "primary_source": "prior technical ledger unchanged",
+    "primary_source": "prior ledger unchanged",
     "measurement_time": null
   },
   "evidence": {
@@ -324,7 +324,7 @@
     ],
     "source_freshness": {
       "kind": "offline synthetic fixtures; no live-data refresh",
-      "primary_source": "prior technical ledger unchanged",
+      "primary_source": "prior ledger unchanged",
       "measurement_time": null
     },
     "publication": {
@@ -334,8 +334,7 @@
     },
     "attempts": {
       "implementation": 0,
-      "failed_repairs": 0,
-      "review_addition": "none"
+      "failed_repairs": 0
     },
     "unresolved_gaps": [
       "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -344,19 +343,7 @@
     ],
     "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim.",
     "deployed": {
-      "run": 50208274605,
-      "commit": "1e7e13e0a23fe18c67a7b7905df2a49889e7eac7",
-      "blob": "ca1754c616f1b826f837e8efd26dcb95e5df8490",
-      "checked_at": "2026-12-18T02:18:32.388683+00:00",
-      "tests": 74,
-      "status": "checked_no_change",
-      "run_url": "https://github.com/sp33dracerx/excel-copy/actions/runs/50208274605",
-      "publication_url": "https://github.com/sp33dracerx/excel-copy/commit/1e7e13e0a23fe18c67a7b7905df2a49889e7eac7",
-      "product_exit_code": 0,
-      "harness_tests": 17,
-      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
-      "domain_data_refreshed": false,
-      "kind": "prior successful runtime inspected this run, not newly executed"
+      "status": "pending fresh assigned runtime; prior runs are not claimed as new"
     }
   },
   "current_run_health": {
