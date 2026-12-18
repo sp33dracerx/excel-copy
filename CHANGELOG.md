@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Under strict-sheet-references, reject unsupported or nonfinite numeric literal text before loading; cap capture at128 characters. Preserve default behavior, blank cells and formula-cache scope.
+- Add five synthetic regression methods, including actual CLI0/2, unselected-sheet validation and source/no-clobber checks;79 workbook tests pass locally.
+
+
 ## Canonical Boolean literal policy
 
 Extend optional strict-sheet-references to require decoded0/1 Boolean literal values before loading. Preserve missing-value blanks, default behavior and formula-cache preflight scope; refuse empty/alternate/noncanonical literals and Boolean inline content. Five synthetic/actual CLI methods;74 workbook tests pass. No full schema/evaluation/authenticity claim; source/no-clobber/dependencies/licenses/workflows unchanged.
