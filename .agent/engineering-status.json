@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T08:09:33.704Z",
+  "checked_at": "2026-12-18T08:13:02.252Z",
   "status": "checked_no_change",
   "inspected_revision": "1d0914d7ee0ec9d4fcc2e1db80251a96910b7e48",
   "execution": "scheduled_engineering",
@@ -15,8 +15,9 @@
       "result": "inspected; assigned issues0; latestCI success"
     },
     {
-      "name": "prior runtime report",
-      "result": "stale over two hours; new deployed verification pending"
+      "name": "fresh deployed product/harness and runtime publication",
+      "result": "passed; receipt verified",
+      "run": 50254379884
     }
   ],
   "source_freshness": {
@@ -286,11 +287,26 @@
       "review_date": "2026-12-17",
       "live_validation": false,
       "runtime_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50073685518"
+    },
+    "current_runtime_verification": {
+      "execution": "github_actions",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50254379884",
+      "result": "success",
+      "harness_tests": 17,
+      "product_tests": 74,
+      "product_exit_code": 0,
+      "checked_at": "2026-12-18T08:10:58.248805+00:00",
+      "publication_receipt": "https://github.com/sp33dracerx/excel-copy/commit/9af16cddaa6ffe24b745b8aa500ebc59acaa4f4f",
+      "runtime_blob": "a22d493a7e37f7ce58c829ea9dde6ba85c77b9fe",
+      "receipt_bytes_verified": true,
+      "engineering_fresh": true,
+      "overall_status": "checked_no_change",
+      "remaining_gap": null
     }
   },
   "publication": {
     "status": "engineering checkpoint only; no source changes",
-    "runtime": "fresh deployed verification pending"
+    "runtime": "fresh deployed run passed and receipt verified"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -332,8 +348,9 @@
         "result": "inspected; assigned issues0; latestCI success"
       },
       {
-        "name": "prior runtime report",
-        "result": "stale over two hours; new deployed verification pending"
+        "name": "fresh deployed product/harness and runtime publication",
+        "result": "passed; receipt verified",
+        "run": 50254379884
       }
     ],
     "source_freshness": {
@@ -342,7 +359,7 @@
     },
     "publication": {
       "status": "engineering checkpoint only; no source changes",
-      "runtime": "fresh deployed verification pending"
+      "runtime": "fresh deployed run passed and receipt verified"
     },
     "attempts": {
       "checks": 1,
@@ -353,7 +370,22 @@
       "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
       "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
       "No complete OPC/resource-sandbox or operational validation."
-    ]
+    ],
+    "deployed": {
+      "execution": "github_actions",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50254379884",
+      "result": "success",
+      "harness_tests": 17,
+      "product_tests": 74,
+      "product_exit_code": 0,
+      "checked_at": "2026-12-18T08:10:58.248805+00:00",
+      "publication_receipt": "https://github.com/sp33dracerx/excel-copy/commit/9af16cddaa6ffe24b745b8aa500ebc59acaa4f4f",
+      "runtime_blob": "a22d493a7e37f7ce58c829ea9dde6ba85c77b9fe",
+      "receipt_bytes_verified": true,
+      "engineering_fresh": true,
+      "overall_status": "checked_no_change",
+      "remaining_gap": null
+    }
   },
   "current_run_health": {
     "ownership": "owned and nonarchived",
