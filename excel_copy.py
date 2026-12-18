@@ -331,6 +331,8 @@ class _WorksheetRootSink(_XMLSink):
             if value and (not re.fullmatch(r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?', value)
                     or not math.isfinite(float(value))):
                 raise ValueError('numeric literal must be a finite decimal')
+            if value and float(value) == 0 and any(d in '123456789' for d in value.lower().partition('e')[0]):
+                raise ValueError('numeric literal underflows to zero')
             self.numeric_value = None
         if tag == _SheetReferenceSink.NS + 'v' and self.boolean_value is not None:
             if self.boolean_value not in ('0', '1'):
