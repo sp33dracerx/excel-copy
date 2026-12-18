@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T12:15:49.139Z",
+  "checked_at": "2026-12-18T12:18:37.737Z",
   "status": "checked_no_change",
   "inspected_revision": "fa6080817993ce11d6fa0ed84ca1fbcb67418bfc",
   "execution": "scheduled_engineering",
@@ -13,6 +13,11 @@
     {
       "name": "owned head instructions issues latest CI",
       "result": "inspected; assigned open issues0, latestCI success"
+    },
+    {
+      "name": "deployed product/harness and exact-commit runtime receipt",
+      "result": "passed",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50293501609"
     }
   ],
   "source_freshness": {
@@ -298,11 +303,36 @@
       "engineering_fresh": true,
       "overall_status": "checked_no_change",
       "remaining_gap": null
+    },
+    "pipe_loss_runtime": {
+      "run": 50293501609,
+      "publication_commit": "a8194594467b5fde0448e0c24ec732d7950a95fc",
+      "runtime_blob": "febaa8a8b9c38d11537a11e15a963b19f562bafc",
+      "checked_at": "2026-12-18T12:17:26.629129+00:00",
+      "status": "checked_no_change",
+      "product_tests": 74,
+      "harness_tests": 17,
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50293501609",
+      "engineering_fresh": true,
+      "exact_commit_bytes_verified": true
     }
   },
   "publication": {
     "status": "published_verified",
-    "runtime": "new deployed receipts pending in this checkpoint"
+    "runtime": {
+      "run": 50293501609,
+      "publication_commit": "a8194594467b5fde0448e0c24ec732d7950a95fc",
+      "runtime_blob": "febaa8a8b9c38d11537a11e15a963b19f562bafc",
+      "checked_at": "2026-12-18T12:17:26.629129+00:00",
+      "status": "checked_no_change",
+      "product_tests": 74,
+      "harness_tests": 17,
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50293501609",
+      "engineering_fresh": true,
+      "exact_commit_bytes_verified": true
+    }
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -318,11 +348,10 @@
     "completed": [
       "fresh state/instructions/owned heads/issues/CI",
       "local product verification",
-      "public code/tests/CI where changed"
+      "public code/tests/CI where changed",
+      "deployed passing checks and exact-commit runtime receipt"
     ],
-    "pending": [
-      "new deployed receipts"
-    ],
+    "pending": [],
     "next": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access."
   },
   "attempts": {
@@ -340,6 +369,11 @@
       {
         "name": "owned head instructions issues latest CI",
         "result": "inspected; assigned open issues0, latestCI success"
+      },
+      {
+        "name": "deployed product/harness and exact-commit runtime receipt",
+        "result": "passed",
+        "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50293501609"
       }
     ],
     "source_freshness": {
@@ -349,7 +383,19 @@
     },
     "publication": {
       "status": "published_verified",
-      "runtime": "new deployed receipts pending in this checkpoint"
+      "runtime": {
+        "run": 50293501609,
+        "publication_commit": "a8194594467b5fde0448e0c24ec732d7950a95fc",
+        "runtime_blob": "febaa8a8b9c38d11537a11e15a963b19f562bafc",
+        "checked_at": "2026-12-18T12:17:26.629129+00:00",
+        "status": "checked_no_change",
+        "product_tests": 74,
+        "harness_tests": 17,
+        "result": "success",
+        "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50293501609",
+        "engineering_fresh": true,
+        "exact_commit_bytes_verified": true
+      }
     },
     "attempts": {
       "implementation": 0,
