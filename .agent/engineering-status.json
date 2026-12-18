@@ -1,19 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T05:08:59.328Z",
+  "checked_at": "2026-12-18T06:21:07.167Z",
   "status": "checked_no_change",
-  "inspected_revision": "c76cb29c3c889d0fd19c5777710a4545bd5217a7",
+  "inspected_revision": "fc3ca2fc75f416665c1197bdb0946f077b252132",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "local product suite with actual CLI",
+      "name": "local synthetic product suite including actual CLI",
       "tests": 74,
       "result": "passed"
+    },
+    {
+      "name": "fresh owned head, instructions, open issues and latest Actions",
+      "result": "inspected; assigned open issues0; latest CI success"
+    },
+    {
+      "name": "existing deployed runtime report",
+      "result": "inspected at 2026-12-18T05:36:02.986343+00:00; prior execution, not a new run"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic input checks; no live financial or engineering data refresh",
-    "primary_source": "prior ledger unchanged",
+    "kind": "offline synthetic checks; prior source ledger unchanged",
     "measurement_time": null
   },
   "evidence": {
@@ -282,16 +289,15 @@
     }
   },
   "publication": {
-    "status": "heartbeat_only",
-    "code_change": false,
-    "access": "authorized browser verified; known connector403 not assumed repaired; CLI unauthenticated"
+    "status": "engineering checkpoint only; no source changes",
+    "runtime": "existing fresh report inspected; no new dispatch"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim.",
+  "next_task": "Harden water_balance.py CLI rejection privacy: preserve valid output and simulation semantics; replace raw exception/path details with a fixed diagnostic, add real-subprocess UTF-8/duplicate/schema/missing-path/byte-boundary regressions, and verify CLI0/2 plus full product/harness suites. Keep local water accounting separate from pump or valve actuation.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing."
@@ -317,53 +323,44 @@
   "current_run": {
     "checks": [
       {
-        "name": "local product suite with actual CLI",
+        "name": "local synthetic product suite including actual CLI",
         "tests": 74,
         "result": "passed"
+      },
+      {
+        "name": "fresh owned head, instructions, open issues and latest Actions",
+        "result": "inspected; assigned open issues0; latest CI success"
+      },
+      {
+        "name": "existing deployed runtime report",
+        "result": "inspected at 2026-12-18T05:36:02.986343+00:00; prior execution, not a new run"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic input checks; no live financial or engineering data refresh",
-      "primary_source": "prior ledger unchanged",
+      "kind": "offline synthetic checks; prior source ledger unchanged",
       "measurement_time": null
     },
     "publication": {
-      "status": "heartbeat_only",
-      "code_change": false,
-      "access": "authorized browser verified; known connector403 not assumed repaired; CLI unauthenticated"
+      "status": "engineering checkpoint only; no source changes",
+      "runtime": "existing fresh report inspected; no new dispatch"
     },
     "attempts": {
-      "implementation": 0,
-      "failed_repairs": 0
+      "checks": 1,
+      "repairs": 0
     },
+    "next_task": "Harden water_balance.py CLI rejection privacy: preserve valid output and simulation semantics; replace raw exception/path details with a fixed diagnostic, add real-subprocess UTF-8/duplicate/schema/missing-path/byte-boundary regressions, and verify CLI0/2 plus full product/harness suites. Keep local water accounting separate from pump or valve actuation.",
     "unresolved_gaps": [
       "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
       "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
       "No complete OPC/resource-sandbox or operational validation."
-    ],
-    "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim.",
-    "deployed": {
-      "run": 50223556286,
-      "commit": "22a39df4f02f569dcf9ecd1ebb88f55d3379b4f8",
-      "blob": "92e83b05da67d2974116ddcc2619ebff4777a63a",
-      "checked_at": "2026-12-18T04:17:48.697525+00:00",
-      "tests": 74,
-      "status": "checked_no_change",
-      "run_url": "https://github.com/sp33dracerx/excel-copy/actions/runs/50223556286",
-      "publication_url": "https://github.com/sp33dracerx/excel-copy/commit/22a39df4f02f569dcf9ecd1ebb88f55d3379b4f8",
-      "product_exit_code": 0,
-      "harness_tests": 17,
-      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
-      "domain_data_refreshed": false,
-      "kind": "prior successful deployed report inspected this run, not newly executed"
-    }
+    ]
   },
   "current_run_health": {
-    "owned_non_archived": true,
-    "initial_latest_ci": "success",
+    "ownership": "owned and nonarchived",
     "assigned_open_issues": 0,
-    "local_product_tests": 74,
-    "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
+    "latest_ci": "success",
+    "local_tests": 74,
+    "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "other_owner_paths": "untouched"
   }
 }
