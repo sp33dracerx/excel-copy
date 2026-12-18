@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T09:15:28.476Z",
+  "checked_at": "2026-12-18T10:14:56.855Z",
   "status": "checked_no_change",
-  "inspected_revision": "271a0a4756a313f150d82bee1d10cbc45688a998",
+  "inspected_revision": "3706bcc90d2224dc7ea4aa37ba0fddfb202a6630",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -15,8 +15,8 @@
       "result": "inspected; assigned open issues0; latestCI success"
     },
     {
-      "name": "existing deployed runtime report",
-      "result": "fresh prior execution at 2026-12-18T08:10:58.248805+00:00 inspected; no new dispatch"
+      "name": "prior deployed runtime report",
+      "result": "over two hours old; fresh verification pending"
     }
   ],
   "source_freshness": {
@@ -305,14 +305,14 @@
   },
   "publication": {
     "status": "engineering checkpoint only; no source changes",
-    "runtime": "prior fresh report inspected; no new execution"
+    "runtime": "fresh deployed report pending"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Implement an offline motor shaft-torque calculator from declared shaft_kW and positive rpm using T=P/omega with explicit SI conversion. Verify against an official primary motor reference before implementation, add analytical/scaling/strict-input/actual-CLI tests, and distinguish shaft output from electrical input, starting torque and equipment suitability. No motor or drive controls.",
+  "next_task": "Implement an offline NPSH-available calculator for a single static supply reservoir with caller-declared absolute surface pressure, absolute vapor pressure, liquid density, gravity, liquid-surface elevation relative to pump datum and suction head loss. Verify the pressure/head convention against official primary pump guidance before implementation; add signed-elevation, absolute-versus-gauge unit and analytical/CLI tests. Do not infer fluid properties, NPSH required, a safety margin or pump suitability, and do not operate equipment.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing."
@@ -347,8 +347,8 @@
         "result": "inspected; assigned open issues0; latestCI success"
       },
       {
-        "name": "existing deployed runtime report",
-        "result": "fresh prior execution at 2026-12-18T08:10:58.248805+00:00 inspected; no new dispatch"
+        "name": "prior deployed runtime report",
+        "result": "over two hours old; fresh verification pending"
       }
     ],
     "source_freshness": {
@@ -357,13 +357,13 @@
     },
     "publication": {
       "status": "engineering checkpoint only; no source changes",
-      "runtime": "prior fresh report inspected; no new execution"
+      "runtime": "fresh deployed report pending"
     },
     "attempts": {
       "checks": 1,
       "repairs": 0
     },
-    "next_task": "Implement an offline motor shaft-torque calculator from declared shaft_kW and positive rpm using T=P/omega with explicit SI conversion. Verify against an official primary motor reference before implementation, add analytical/scaling/strict-input/actual-CLI tests, and distinguish shaft output from electrical input, starting torque and equipment suitability. No motor or drive controls.",
+    "next_task": "Implement an offline NPSH-available calculator for a single static supply reservoir with caller-declared absolute surface pressure, absolute vapor pressure, liquid density, gravity, liquid-surface elevation relative to pump datum and suction head loss. Verify the pressure/head convention against official primary pump guidance before implementation; add signed-elevation, absolute-versus-gauge unit and analytical/CLI tests. Do not infer fluid properties, NPSH required, a safety margin or pump suitability, and do not operate equipment.",
     "unresolved_gaps": [
       "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
       "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
