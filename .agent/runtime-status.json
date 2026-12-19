@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T22:17:21.265783+00:00",
+  "checked_at": "2026-12-19T22:20:42.911099+00:00",
   "checks": [
     {
       "name": "readme",
@@ -10,14 +10,14 @@
         "/usr/bin/python3",
         "-m",
         "venv",
-        "/tmp/workbook-check-_r5htr57"
+        "/tmp/workbook-check-e_kjdl6h"
       ],
       "exit_code": 0,
       "status": "passed"
     },
     {
       "command": [
-        "/tmp/workbook-check-_r5htr57/bin/python",
+        "/tmp/workbook-check-e_kjdl6h/bin/python",
         "-m",
         "pip",
         "install",
@@ -30,7 +30,7 @@
     },
     {
       "command": [
-        "/tmp/workbook-check-_r5htr57/bin/python",
+        "/tmp/workbook-check-e_kjdl6h/bin/python",
         "-B",
         "-c",
         "import sys, unittest; suite=unittest.defaultTestLoader.discover('tests'); sys.exit(2) if suite.countTestCases()==0 else None; sys.exit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())"
@@ -42,9 +42,9 @@
   "consecutive_failed_checks": 0,
   "domain_checkpoints": [
     {
-      "age_seconds": 86504.887783,
+      "age_seconds": 103.108099,
       "domain": "engineering",
-      "fresh": false,
+      "fresh": true,
       "status": "checked_no_change"
     }
   ],
@@ -52,10 +52,10 @@
   "graph": {
     "inspect": "passed",
     "publish": "verify_in_workflow_log",
-    "verify": "partial"
+    "verify": "checked_no_change"
   },
-  "inspected_revision": "fa959f134f348b5f0f7cfb09532da2de9382c820",
-  "last_passing_checks_revision": "fa959f134f348b5f0f7cfb09532da2de9382c820",
+  "inspected_revision": "57d855d38691e7e7eeddf6a801ff2c3faaa767dc",
+  "last_passing_checks_revision": "57d855d38691e7e7eeddf6a801ff2c3faaa767dc",
   "lessons": [
     "A recent heartbeat does not establish source freshness or product correctness.",
     "Missing, stale or blocked domain checkpoints cannot produce a healthy status."
@@ -65,11 +65,11 @@
     "live_source_checks": "domain_agent",
     "publication_receipt": "workflow log contains verified commit; this candidate has no self-referential receipt"
   },
-  "next_task": "Repair failed checks, then recover missing/stale domain checkpoints.",
+  "next_task": "Resume the domain backlog and verify upstream freshness.",
   "owner": "infrastructure",
-  "previous_checked_at": "2026-12-19T19:09:38.405512+00:00",
+  "previous_checked_at": "2026-12-19T22:17:21.265783+00:00",
   "repository": "sp33dracerx/excel-copy",
   "schema_version": 1,
-  "status": "partial",
-  "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50546791490"
+  "status": "checked_no_change",
+  "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50547141714"
 }
