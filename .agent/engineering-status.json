@@ -1,30 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T22:15:36.378Z",
+  "checked_at": "2026-12-19T22:18:59.803Z",
   "status": "checked_no_change",
-  "inspected_revision": "6be60abde40300ffad4818938f15e3a3deb184e9",
-  "execution": "Engineering run; offline local checks distinct from deployed GitHub Actions runtime",
+  "inspected_revision": "fa959f134f348b5f0f7cfb09532da2de9382c820",
+  "execution": "Engineering inspection and local toolkit checks; deployed runtime execution tracked separately",
   "checks": [
     {
-      "name": "local product suite",
-      "tests": 83,
-      "result": "passed"
+      "name": "owned nonarchived head, instructions, checkpoint, open issues and latest CI",
+      "result": "inspected; assigned issues0 and latest CI success; ERCOT read-only"
     },
     {
-      "name": "owned heads/instructions/checkpoints/issues/latest CI",
-      "result": "owner/nonarchived scope verified; assigned open issues0/latest CI success; ERCOT inspected read-only"
-    },
-    {
-      "name": "shared harness rejection suite",
-      "tests": 17,
-      "result": "passed; intentional nested failing fixture rejected"
+      "name": "source freshness",
+      "result": "no upstream measurements fetched; prior runtime age retained, fresh follow-up pending"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "No upstream measurements/source-data refresh; fresh local behavior suite and repository health inspected."
+    "description": "Local original bookkeeping extension and repository inspection; no new external technical or upstream-data freshness claim."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -360,7 +354,7 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Extend existing fleet_compare.py with opt-in hardware-error deltas and explicit missing-counter unknowns. Preserve default API/output and existing generation, counter-epoch and increasing-timestamp gates; test resets/decreases/missing fields and actual CLI. No implicit DEVS identity binding, rates or live polling.",
+  "next_task": "Add an optional positive-integer maximum elapsed microseconds bound to fleet_compare.py API/CLI. Preserve default behavior; test exact equality, excess interval, UTC parsing and invalid bounds. A permitted interval must not imply verified measurement freshness.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing.",
@@ -369,26 +363,24 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh owned head/instructions/checkpoints/issues/latest CI",
-      "fresh local product checks",
-      "prior deployed receipt retained with original time"
+      "fresh owned head/instructions/checkpoints/issues/latest CI"
     ],
-    "pending": [],
-    "next": "Extend existing fleet_compare.py with opt-in hardware-error deltas and explicit missing-counter unknowns. Preserve default API/output and existing generation, counter-epoch and increasing-timestamp gates; test resets/decreases/missing fields and actual CLI. No implicit DEVS identity binding, rates or live polling."
+    "pending": [
+      "fresh deployed behavior and runtime publication verification"
+    ],
+    "next": "Add an optional positive-integer maximum elapsed microseconds bound to fleet_compare.py API/CLI. Preserve default behavior; test exact equality, excess interval, UTC parsing and invalid bounds. A permitted interval must not imply verified measurement freshness."
   },
   "attempts": {
     "implementation": 0,
-    "connector_write_probe": 0,
-    "connector_result": "403 Resource not accessible by integration; no retry loop",
+    "connector_probe": "not repeated",
     "browser_publication": 1
   },
   "current_run": {
-    "product_tests": 83,
-    "harness_tests": 17,
-    "result": "passed",
-    "scope": "owner health and continuation",
-    "product_code_changes": 0,
-    "equipment_authorization": "none"
+    "scope": "owner health inspection",
+    "local_product_tests": 0,
+    "local_harness_tests": 0,
+    "result": "checks passed",
+    "live_equipment_access": false
   },
   "current_run_health": {
     "inspected_revision": "6be60abde40300ffad4818938f15e3a3deb184e9",
