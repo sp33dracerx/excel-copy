@@ -1,29 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T22:21:57.590Z",
+  "checked_at": "2026-12-19T23:09:28.095Z",
   "status": "checked_no_change",
-  "inspected_revision": "04536d5e916116860b70ce6c8f120b118173585f",
-  "execution": "Engineering inspection and local toolkit checks; deployed runtime execution tracked separately",
+  "inspected_revision": "98fb3d29cbe1386ea8f860f68f33c413116a0213",
+  "execution": "Engineering inspection and local toolkit checks; GitHub Actions execution recorded separately with original times",
   "checks": [
     {
-      "name": "owned nonarchived head, instructions, checkpoint, open issues and latest CI",
-      "result": "inspected; assigned issues0 and latest CI success; ERCOT read-only"
+      "name": "owned nonarchived head/instructions/checkpoints/issues/latest CI",
+      "result": "assigned issues0; latest completed CI success; other-owner paths unchanged"
     },
     {
       "name": "source freshness",
-      "result": "no upstream measurements fetched; prior runtime age retained, fresh follow-up pending"
+      "result": "no upstream measurements or source-data refresh"
     },
     {
-      "name": "fresh deployed behavior and exact-commit runtime bytes",
-      "result": "passed 83 product and17 harness; engineering checkpoint fresh",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50547141714"
+      "name": "prior deployed runtime inspection",
+      "result": "existing successful behavior receipt retained with original checked_at; not rerun locally or relabeled"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Local original bookkeeping extension and repository inspection; no new external technical or upstream-data freshness claim."
+    "description": "Original local interval policy and repository-state inspection; no new external claim or upstream-data freshness."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -357,7 +356,7 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Add an optional positive-integer maximum elapsed microseconds bound to fleet_compare.py API/CLI. Preserve default behavior; test exact equality, excess interval, UTC parsing and invalid bounds. A permitted interval must not imply verified measurement freshness.",
+  "next_task": "Verify current official MISO day-ahead LMP CSV schema and access/redistribution terms, then implement a bounded offline validator with explicit timestamp, units, node/hour and duplicate checks plus synthetic CLI fixtures. No live-data compatibility claim until a permitted bounded upstream read is verified.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing.",
@@ -367,11 +366,10 @@
   "task_graph": {
     "completed": [
       "fresh owned head/instructions/checkpoints/issues/latest CI",
-      "three owner checkpoints published",
-      "fresh deployed product/harness and exact-commit publication verified"
+      "prior deployed report inspected with original timestamp"
     ],
     "pending": [],
-    "next": "Add an optional positive-integer maximum elapsed microseconds bound to fleet_compare.py API/CLI. Preserve default behavior; test exact equality, excess interval, UTC parsing and invalid bounds. A permitted interval must not imply verified measurement freshness."
+    "next": "Verify current official MISO day-ahead LMP CSV schema and access/redistribution terms, then implement a bounded offline validator with explicit timestamp, units, node/hour and duplicate checks plus synthetic CLI fixtures. No live-data compatibility claim until a permitted bounded upstream read is verified."
   },
   "attempts": {
     "implementation": 0,
@@ -382,24 +380,13 @@
     "scope": "owner health inspection",
     "local_product_tests": 0,
     "local_harness_tests": 0,
-    "result": "checks passed",
-    "live_equipment_access": false
+    "equipment_access": false,
+    "result": "checks passed"
   },
   "current_run_health": {
-    "inspected_revision": "04536d5e916116860b70ce6c8f120b118173585f",
-    "recent_ci": "success",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50547141714",
-      "publication_commit": "04536d5e916116860b70ce6c8f120b118173585f",
-      "runtime_blob": "7a2d42eec81ca284aff54068a8c8daa2107d0e94",
-      "checked_at": "2026-12-19T22:20:42.911099+00:00",
-      "product_tests": 83,
-      "harness_tests": 17,
-      "result": "success",
-      "status": "checked_no_change",
-      "engineering_fresh": true,
-      "exact_commit_bytes_verified": true
-    },
-    "other_owner_paths": "untouched"
+    "inspected_revision": "98fb3d29cbe1386ea8f860f68f33c413116a0213",
+    "latest_completed_ci": "success",
+    "other_owner_paths": "untouched",
+    "runtime": "prior receipt retained with original execution time"
   }
 }
