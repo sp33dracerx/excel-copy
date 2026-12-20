@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T10:16:04.090Z",
+  "checked_at": "2026-12-20T10:18:54.706Z",
   "status": "changed_verified",
   "inspected_revision": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
-  "execution": "Engineering correction verified locally and merged after hosted checks; deployed followup pending",
+  "execution": "Engineering correction verified locally hosted merged and deployed",
   "checks": [
     {
       "name": "fresh ownership instructions heads issues completed CI",
@@ -16,6 +16,10 @@
     {
       "name": "publication",
       "result": "PR1 merged after two passing checks; source and new fixture bytes verified at merge commit"
+    },
+    {
+      "name": "deployed checks",
+      "result": "90 product and17 harness passed; exact report bytes verified at da4b56581f3f5f3033ad7a231e3748e9d628a24f"
     }
   ],
   "source_freshness": {
@@ -366,25 +370,26 @@
       "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50611892011",
       "pr": "https://github.com/sp33dracerx/excel-copy/pull/1",
       "merged_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
-      "limits": "Fixed runtime CLI failure only; API exceptions success JSON and argparse usage retain detail; no general redaction or parser sandbox"
+      "limits": "Fixed runtime CLI failure only; API exceptions success JSON and argparse usage retain detail; no general redaction or parser sandbox",
+      "published_test_files_verified": 10
     }
   },
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50600927304",
-      "publication_commit": "c33e929202ef9984d8034c840f088c6f54c8f7ab",
-      "runtime_blob": "54ac88130a2ece1804cd8a00b6ac37e834bfd196",
-      "checked_at": "2026-12-20T08:17:48.127923+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50612356152",
+      "publication_commit": "da4b56581f3f5f3033ad7a231e3748e9d628a24f",
+      "runtime_blob": "3f52abbc7613831e319a6cc0feea38594c266426",
+      "checked_at": "2026-12-20T10:17:31.152889+00:00",
       "status": "checked_no_change",
-      "product_tests": 86,
+      "product_tests": 90,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 84.134923,
+      "engineering_age_seconds": 87.062889,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "pending current deployment verification",
+    "runtime_followup": "completed verified",
     "source_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "test_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "source_blob": "09706282c76f9056eac2ec7070a0f3b8f6d8acfd",
@@ -412,12 +417,11 @@
       "three failing CLI diagnostic regressions",
       "local90/17",
       "exact public-copy rerun90",
-      "two successful branch/PR checks and merged source/test verification"
+      "two successful branch/PR checks and merged source/test verification",
+      "deployed product and17 harness passed; exact publication-commit report bytes verified"
     ],
     "blocked": [],
-    "pending": [
-      "deployed runtime refresh verification"
-    ],
+    "pending": [],
     "next": "Rotate to offline service operations: inspect existing work_orders.py and maintenance_due.py, identify and reproduce a concrete history/status consistency gap using synthetic records, then implement one bounded correction with actual CLI checks; preserve explicit unknowns and no dispatch/equipment writes."
   },
   "attempts": {
@@ -430,14 +434,27 @@
     "scope": "fixed CLI runtime diagnostic",
     "local_product_tests": 90,
     "local_harness_tests": 17,
-    "result": "local and hosted checks passed; merged bytes verified; deployment pending",
+    "result": "local90 harness17 exact published-copy90 hosted90 merged bytes and deployed90/17 verified",
     "equipment_access": false
   },
   "current_run_health": {
     "inspected_revision": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "latest_completed_ci": "success",
-    "runtime_followup": "pending refresh and verification",
+    "runtime_followup": "completed verified",
     "coordination_issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
-    "coordination_status": "existing open issue; no duplicate or other-owner file edits"
+    "coordination_status": "existing open issue; no duplicate or other-owner file edits",
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50612356152",
+      "publication_commit": "da4b56581f3f5f3033ad7a231e3748e9d628a24f",
+      "runtime_blob": "3f52abbc7613831e319a6cc0feea38594c266426",
+      "checked_at": "2026-12-20T10:17:31.152889+00:00",
+      "status": "checked_no_change",
+      "product_tests": 90,
+      "harness_tests": 17,
+      "result": "success",
+      "engineering_fresh": true,
+      "engineering_age_seconds": 87.062889,
+      "exact_commit_bytes_verified": true
+    }
   }
 }
