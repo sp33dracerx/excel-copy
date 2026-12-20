@@ -1,32 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T12:13:08.930Z",
+  "checked_at": "2026-12-20T13:17:43.414Z",
   "status": "checked_no_change",
-  "inspected_revision": "8b03a76861f7a9b815728ae2c1980ea272cf4dcf",
-  "execution": "Engineering health inspection and separately verified deployed execution",
+  "inspected_revision": "e736e243d338c242d4ae69ce50e191a3e69a049e",
+  "execution": "Engineering repository health inspection; deployed runtime evidence retains actual execution timestamps",
   "checks": [
     {
       "name": "current repository health",
-      "result": "owned nonarchived; assigned issues0; latest completed CI success; instructions and handoff recovered"
+      "result": "Owned nonarchived repository; instructions and durable state recovered; assigned open issues 0; latest completed CI successful"
     },
     {
-      "name": "local verification",
-      "result": "domain product suite not rerun; no domain code changes"
+      "name": "verification this run",
+      "result": "No local product tests rerun; latest completed CI and prior runtime report inspected at their original timestamps"
     },
     {
-      "name": "source and applicability",
-      "result": "no upstream source-data refresh claimed"
-    },
-    {
-      "name": "deployed verification",
-      "result": "90 product and17 harness passed; exact runtime bytes verified at 66abf5e6b90f262bef59de49b3f0be25c4444c5b"
+      "name": "publication",
+      "result": "Fresh engineering checkpoint; deployed follow-up pending"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Repository health only; no new source measurement/publication freshness"
+    "description": "Offline repository health only; no live upstream measurements or domain-source refresh"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -389,7 +385,7 @@
       "engineering_age_seconds": 77.43101,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "completed verified",
+    "runtime_followup": "pending actual execution",
     "source_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "test_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "source_blob": "09706282c76f9056eac2ec7070a0f3b8f6d8acfd",
@@ -402,62 +398,38 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Audit the forward cooling_uncertainty.py correlated temperature-difference path for cancellation and underflow using independent high-precision sensitivity references. Reproduce any concrete defect before a bounded correction; preserve interval versus standard semantics, explicit correlation assumptions and no physical equipment/coverage guarantees.",
+  "next_task": "Audit thermal_buffer.py energy-balance and runtime arithmetic using independent synthetic balances and extreme finite inputs. Reproduce a concrete defect before one bounded correction; retain explicit fluid/model assumptions and no equipment guarantees.",
   "lessons": [
-    "Valid XML does not establish consistent row/cell coordinates.",
-    "UI hydration may clear a new filename; inspect live filename/editor state before committing.",
-    "Local product verification and timestamped deployed evidence remain separate.",
-    "A fresh engineering checkpoint does not refresh the original deployed runtime timestamp or upstream data.",
-    "Declared expansion ratio is an early rejection heuristic, not a substitute for streamed bytes and CRC checks. Retest exact published bytes when a copy differs by EOF newline.",
-    "Detailed API errors and fixed CLI runtime diagnostics are separate contracts; retain validation and no-clobber assertions when changing expected diagnostics."
+    "Keep existing product limitations and actual deployed timestamps distinct from current health inspection"
   ],
   "task_graph": {
     "completed": [
-      "fresh heads instructions CI and runtime-age inspection",
-      "deployed product/17 harness pass and exact publication-commit runtime report bytes verified"
+      "fresh heads instructions CI and runtime-age inspection"
     ],
     "blocked": [],
-    "pending": [],
-    "next": "Audit the forward cooling_uncertainty.py correlated temperature-difference path for cancellation and underflow using independent high-precision sensitivity references. Reproduce any concrete defect before a bounded correction; preserve interval versus standard semantics, explicit correlation assumptions and no physical equipment/coverage guarantees."
+    "pending": [
+      "deployed runtime follow-up"
+    ],
+    "next": "Audit thermal_buffer.py energy-balance and runtime arithmetic using independent synthetic balances and extreme finite inputs. Reproduce a concrete defect before one bounded correction; retain explicit fluid/model assumptions and no equipment guarantees."
   },
   "attempts": {
     "implementation": 0,
-    "connector_probe": "403 once; no retry",
-    "browser_publication": 1
+    "full_suite_followup": "not applicable",
+    "connector_write": "One capability probe returned 403; no repeated denied writes",
+    "publication": "Authorized browser publication; routine editor modal race recovered without duplicate commits"
   },
   "current_run": {
     "scope": "repository health and continuation",
     "local_product_tests": 0,
     "local_harness_tests": 0,
     "independent_fetched_tests": 0,
-    "result": "health inspected and deployed product/17 harness passed with exact publication-commit runtime report verified",
+    "result": "Heads, instructions, CI and original runtime timestamps inspected; fresh deployed report pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "8b03a76861f7a9b815728ae2c1980ea272cf4dcf",
-    "latest_completed_ci": "success",
-    "runtime_followup": "completed verified",
-    "coordination_issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
-    "coordination_status": "existing owner issue; no duplicate or other-owner file edits",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50623385489",
-      "publication_commit": "66abf5e6b90f262bef59de49b3f0be25c4444c5b",
-      "runtime_blob": "c912d046d2505406c3226cda85c27dc3e02ab45d",
-      "checked_at": "2026-12-20T12:11:29.430010+00:00",
-      "status": "checked_no_change",
-      "product_tests": 90,
-      "harness_tests": 17,
-      "result": "success",
-      "engineering_fresh": true,
-      "engineering_age_seconds": 77.43101,
-      "exact_commit_bytes_verified": true
-    },
-    "coordination": {
-      "issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
-      "state": "open",
-      "mcp_domain_checked_at": "2026-12-20T11:30:54.690291+00:00",
-      "queue_domain_checked_at": "2026-12-16T07:31:43.925527+00:00",
-      "gap": "Separate-owner stale queue domain checkpoint; no duplicate issue or other-owner file edits"
-    }
+    "assigned_repository_health": "All three owned, nonarchived, no assigned open issues; latest completed CI passed",
+    "ercot_mcp_checkpoint": "2026-12-20T12:27:58.529222+00:00 partial; other owner; no edits",
+    "ercot_queue_checkpoint": "2026-12-16T07:31:43.925527+00:00 partial and stale; existing coordination issue1 remains open; no duplicate",
+    "other_owner_files_modified": false
   }
 }
