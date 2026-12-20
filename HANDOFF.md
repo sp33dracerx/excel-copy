@@ -1,3 +1,15 @@
+## Current continuation: CLI runtime diagnostic privacy
+
+Reproduced CLI disclosure of a synthetic missing path and formula cell coordinate. Three new methods failed before correction; success/usage method passed. Replaced raw exception interpolation with fixed runtime stderr error: workbook export failed, retaining exit2/no JSON, the existing broad runtime catch, detailed API exceptions, successful JSON, source immutability and no-clobber output. Nine existing CLI detail assertions now check the fixed contract; underlying validation and API assertions remain. All90 workbook tests and17 harness tests passed locally, including four new actual CLI methods. Initial full-suite run after source correction exposed nine old-diagnostic expectations; aligning those passed without changing validation.
+
+Source09706282c76f9056eac2ec7070a0f3b8f6d8acfd/newtestca2b4812cd4238803850ad84cb8edbf1c6326aa6 identify checked bytes. This changes diagnostic text, so use branch/PR before merge and require matching bytes plus hosted checks. Public/deployed receipts are maintained in engineering-status.json after actual verification. Success still reports caller-selected output path/sheet; usage errors and API exceptions are not a general redaction layer. No parser/format/security-sandbox guarantee added.
+
+Graph: current heads/instructions/health -> synthetic diagnostic reproduction -> two-line original MIT correction -> local90/17 -> isolated branch public bytes and CI -> merge -> deployed verification. Pure local behavior change needs no new external technical source; existing primary parser/API ledger, pinned dependencies/licenses and shared harness267e7a486c53603aa1c9cbd7271f7582d213281e remain unchanged. Integration403 once; authorized signed-in browser fallback. Other-owner paths untouched.
+
+Lesson: API detail and fixed CLI runtime diagnostics are separate contracts; keep existing data-integrity and no-clobber assertions when updating diagnostic expectations. Wait for the actual branch URL before editing after asynchronous navigation.
+
+Exact next substantive task: Rotate to offline service operations: inspect existing work_orders.py and maintenance_due.py, identify and reproduce a concrete history/status consistency gap using synthetic records, then implement one bounded correction with actual CLI checks; preserve explicit unknowns and no dispatch/equipment writes.
+
 ## Current continuation: declared ZIP expansion preflight
 
 The prior queued archive/member expansion audit is complete. Existing snapshot20MB/member10MB/total20MB/count1000 and returned-byte/CRC/XML checks were already implemented. Added one default per-member policy: reject file_size > compress_size *1000 before _check_streams opens any member. Exactly1000:1 admits, positive/zero rejects, empty0/0 proceeds to integrity checks. No options/dependencies/license/shared-pin/workflow changes. Original MIT three-line code delta. This can reject legitimate high-compression workbooks; it is not a standard requirement or a CPU/memory/hostile-document sandbox.

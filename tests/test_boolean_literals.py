@@ -59,5 +59,5 @@ class BooleanLiteralTests(unittest.TestCase):
         self.cell('<v>1</v>');ok=subprocess.run(command,capture_output=True,text=True,timeout=10)
         self.assertEqual(ok.returncode,0,ok.stderr);self.output.unlink()
         self.cell('<v>2</v>');before=self.source.read_bytes();bad=subprocess.run(command,capture_output=True,text=True,timeout=10)
-        self.assertEqual(bad.returncode,2);self.assertEqual(bad.stdout,'');self.assertIn('Boolean literal',bad.stderr)
+        self.assertEqual(bad.returncode,2);self.assertEqual(bad.stdout,'');self.assertEqual(bad.stderr, 'error: workbook export failed\n')
         self.assertNotIn('Traceback',bad.stderr);self.assertEqual(before,self.source.read_bytes());self.assertFalse(self.output.exists())

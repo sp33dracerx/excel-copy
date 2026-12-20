@@ -112,7 +112,7 @@ class WorksheetChildTests(unittest.TestCase):
         bad = subprocess.run(command, capture_output=True, text=True, timeout=10)
         self.assertEqual(bad.returncode, 2)
         self.assertEqual(bad.stdout, '')
-        self.assertIn('worksheet child', bad.stderr)
+        self.assertEqual(bad.stderr, 'error: workbook export failed\n')
         self.assertNotIn('Traceback', bad.stderr)
         self.assertEqual(before, self.source.read_bytes())
         self.assertFalse(self.output.exists())

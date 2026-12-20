@@ -45,7 +45,7 @@ class NumericUnderflowTests(unittest.TestCase):
             ec.preflight(self.source,strict_sheet_references=True)
         cmd=[sys.executable,str(Path(ec.__file__).resolve()),str(self.source),str(self.output),'--strict-sheet-references']
         before=self.source.read_bytes();bad=subprocess.run(cmd,capture_output=True,text=True)
-        self.assertEqual(bad.returncode,2);self.assertEqual(bad.stdout,'');self.assertIn('underflows',bad.stderr)
+        self.assertEqual(bad.returncode,2);self.assertEqual(bad.stdout,'');self.assertEqual(bad.stderr, 'error: workbook export failed\n')
         self.assertNotIn('Traceback',bad.stderr);self.assertFalse(self.output.exists());self.assertEqual(before,self.source.read_bytes())
         self.cell('0e-9999');ok=subprocess.run(cmd,capture_output=True,text=True)
         self.assertEqual(ok.returncode,0,ok.stderr)

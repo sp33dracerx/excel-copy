@@ -65,5 +65,5 @@ class CellChildTests(unittest.TestCase):
         self.write('<row r="1"><c r="A1"><v>1</v><v>2</v></c></row>')
         before=self.source.read_bytes()
         bad=subprocess.run(command,capture_output=True,text=True,timeout=10)
-        self.assertEqual(bad.returncode,2); self.assertEqual(bad.stdout,''); self.assertIn('cell child',bad.stderr)
+        self.assertEqual(bad.returncode,2); self.assertEqual(bad.stdout,''); self.assertEqual(bad.stderr, 'error: workbook export failed\n')
         self.assertNotIn('Traceback',bad.stderr); self.assertEqual(before,self.source.read_bytes()); self.assertFalse(self.output.exists())
