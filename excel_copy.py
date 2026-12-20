@@ -519,8 +519,8 @@ def main():
     args = parser.parse_args()
     try:
         result = copy_values(args.source, args.output, sheet=args.sheet, cell_range=args.cell_range, strict_relationships=args.strict_relationships, strict_content_types=args.strict_content_types, strict_sheet_references=args.strict_sheet_references)
-    except Exception as exc:
-        parser.exit(2, f'error: {exc}\n')
+    except Exception:
+        parser.exit(2, 'error: workbook export failed\n')
     print(json.dumps(result, sort_keys=True))
 
 
