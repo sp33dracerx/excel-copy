@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T00:12:29.229Z",
+  "checked_at": "2026-12-20T00:15:13.572Z",
   "status": "checked_no_change",
-  "inspected_revision": "e85c9a8abb25519fbd3c5d672ac53bc1c4dcde7d",
+  "inspected_revision": "637d0d569a086010262eb8778809e1aeed57339d",
   "execution": "Engineering research/implementation and repository inspection; deployed Actions evidence separate",
   "checks": [
     {
@@ -12,6 +12,11 @@
     {
       "name": "source freshness",
       "result": "no market measurements fetched or republished; original synthetic data only"
+    },
+    {
+      "name": "fresh deployed behavior and exact-commit runtime bytes",
+      "result": "passed 83 product/17 harness; fresh engineering checkpoint consumed",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50558097526"
     }
   ],
   "source_freshness": {
@@ -329,10 +334,10 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50547141714",
-      "publication_commit": "04536d5e916116860b70ce6c8f120b118173585f",
-      "runtime_blob": "7a2d42eec81ca284aff54068a8c8daa2107d0e94",
-      "checked_at": "2026-12-19T22:20:42.911099+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50558097526",
+      "publication_commit": "637d0d569a086010262eb8778809e1aeed57339d",
+      "runtime_blob": "57af84b6096c6bd9a3b2c5371593a286b131df0b",
+      "checked_at": "2026-12-20T00:14:07.277021+00:00",
       "product_tests": 83,
       "harness_tests": 17,
       "result": "success",
@@ -361,12 +366,12 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh owned state/instructions/issues/CI"
+      "fresh owned state/instructions/issues/CI",
+      "three assigned checkpoints published and inspected",
+      "fresh deployed product/harness and exact-commit runtime receipts verified"
     ],
     "blocked": [],
-    "pending": [
-      "fresh deployed behavior/publication receipt"
-    ],
+    "pending": [],
     "next": "Add optional declared UTC start/end window validation and per-node missing-hour counts to hourly_prices.py. Require exact hourly boundaries, bounded windows and synthetic gap/outside-window/CLI tests; do not infer full market coverage or timestamp authenticity. Resume MISO integration only after authorized schema/sample access and reuse terms are established."
   },
   "attempts": {
@@ -386,6 +391,17 @@
     "inspected_revision": "e85c9a8abb25519fbd3c5d672ac53bc1c4dcde7d",
     "latest_completed_ci": "success",
     "other_owner_paths": "untouched",
-    "runtime": "prior dated receipt retained; fresh deployed verification pending"
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50558097526",
+      "publication_commit": "637d0d569a086010262eb8778809e1aeed57339d",
+      "runtime_blob": "57af84b6096c6bd9a3b2c5371593a286b131df0b",
+      "checked_at": "2026-12-20T00:14:07.277021+00:00",
+      "product_tests": 83,
+      "harness_tests": 17,
+      "result": "success",
+      "status": "checked_no_change",
+      "engineering_fresh": true,
+      "exact_commit_bytes_verified": true
+    }
   }
 }
