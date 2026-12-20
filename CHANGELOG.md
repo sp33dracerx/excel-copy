@@ -1,3 +1,9 @@
+## Unreleased: ZIP expansion preflight
+
+- Reject declared member expansion above1000:1 before opening ZIP member streams in every mode. Positive size with zero compressed size rejects.
+- Add three tests covering exact metadata boundaries, real expansion, early refusal, CLI0/2 contract and immutable/no-clobber behavior. Existing full-suite success checks remain.
+- This original resource policy can reject legitimate highly repetitive files; it is not a ZIP standard requirement or a hostile-document sandbox.
+
 # Changelog
 
 ## Unreleased underflow guard
