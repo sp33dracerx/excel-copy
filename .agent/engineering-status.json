@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T17:13:10.117Z",
+  "checked_at": "2026-12-20T17:15:38.675Z",
   "status": "checked_no_change",
   "inspected_revision": "5407cc0a9f5548fa251f5bfababa94e86bcc44b4",
   "execution": "Engineering repository health inspection",
@@ -12,6 +12,10 @@
     {
       "name": "actual engineering checks",
       "result": "Fresh head, CI and original runtime timestamp inspected; no local product rerun this run. Fresh deployed verification pending."
+    },
+    {
+      "name": "deployed verification",
+      "result": "90 product and17 harness passed; report fetched at exact verified publication commit; own engineering checkpoint fresh"
     }
   ],
   "source_freshness": {
@@ -285,16 +289,16 @@
       "runtime_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50073685518"
     },
     "current_runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50642403503",
-      "publication_commit": "13454f987af0d0268a9fc898805cb3cf03a9f500",
-      "runtime_blob": "a3f5ae1ad4b01ca72eac44d4a687bcac87e54356",
-      "checked_at": "2026-12-20T15:14:37.760008+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50655262736",
+      "publication_commit": "89da6ef224f8def14eced29ceea9f42f1eb5a94c",
+      "runtime_blob": "86f94ad6b5e31796d1ba98f1381d1fc1f9133a70",
+      "checked_at": "2026-12-20T17:14:27.199717+00:00",
       "status": "checked_no_change",
       "product_tests": 90,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 72.713008,
+      "engineering_age_seconds": 77.082717,
       "exact_commit_bytes_verified": true
     },
     "pipe_loss_runtime": {
@@ -367,19 +371,19 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50642403503",
-      "publication_commit": "13454f987af0d0268a9fc898805cb3cf03a9f500",
-      "runtime_blob": "a3f5ae1ad4b01ca72eac44d4a687bcac87e54356",
-      "checked_at": "2026-12-20T15:14:37.760008+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50655262736",
+      "publication_commit": "89da6ef224f8def14eced29ceea9f42f1eb5a94c",
+      "runtime_blob": "86f94ad6b5e31796d1ba98f1381d1fc1f9133a70",
+      "checked_at": "2026-12-20T17:14:27.199717+00:00",
       "status": "checked_no_change",
       "product_tests": 90,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 72.713008,
+      "engineering_age_seconds": 77.082717,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "pending actual execution",
+    "runtime_followup": "completed verified",
     "source_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "test_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "source_blob": "09706282c76f9056eac2ec7070a0f3b8f6d8acfd",
@@ -398,11 +402,10 @@
   ],
   "task_graph": {
     "completed": [
-      "recover owned heads instructions CI and actual runtime ages"
+      "recover owned heads instructions CI and actual runtime ages",
+      "deployed product/17 harness pass and exact publication-commit runtime report verified"
     ],
-    "pending": [
-      "deployed runtime verification"
-    ],
+    "pending": [],
     "blocked": [],
     "next": "Audit readiness_history.py current/superseded evidence and prerequisite-pin handling against independent synthetic histories, including CLI input-failure privacy. Reproduce a concrete defect before changing behavior; no evidence authentication or energization approval."
   },
@@ -416,11 +419,11 @@
     "local_product_tests": 0,
     "local_harness_tests": 0,
     "fetched_tests": 0,
-    "result": "health inspected; original runtime timestamps preserved; fresh deployment pending",
+    "result": "Health inspected and deployed product/17 harness passed; original stale execution gap resolved by verified fresh runtime report",
     "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Owned nonarchived, assigned issues0, latest completed CI successful; workbook/inventory runtime refresh pending",
+    "assigned": "All three assigned deployed product and harness checks passed with fresh engineering checkpoints; runtime/source timestamps kept separate",
     "other_owners": "ERCOT queue checkpoint stale under existing issue1; no duplicate or owner-domain edit",
     "other_owner_paths_modified": false
   }
