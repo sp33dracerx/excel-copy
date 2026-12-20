@@ -72,5 +72,5 @@ class StreamTests(unittest.TestCase):
         r = subprocess.run([sys.executable, excel_copy.__file__, str(self.source), str(self.output)],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 2); self.assertEqual(r.stdout, '')
-        self.assertIn('CRC', r.stderr)
+        self.assertEqual(r.stderr, 'error: workbook export failed\n')
         self.assertEqual(self.source.read_bytes(), before); self.assertFalse(self.output.exists())
