@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T14:16:47.349Z",
+  "checked_at": "2026-12-20T15:13:25.047Z",
   "status": "checked_no_change",
-  "inspected_revision": "f1b6f29a1cd2755d0adce324ba1fd42b3ac37b8a",
+  "inspected_revision": "a99f4da6e15b2966a15d9e7b69c383c98c0fa367",
   "execution": "Engineering repository health inspection",
   "checks": [
     {
       "name": "current health",
-      "result": "Owned nonarchived; instructions and durable state read; assigned open issues0; latest completed CI success"
+      "result": "Owned nonarchived; instructions and durable state recovered; assigned issues0; latest completed CI success"
     },
     {
-      "name": "actual checks",
-      "result": "Fresh repository head, CI and actual prior runtime checked_at inspected; no local product rerun this run"
+      "name": "actual engineering checks",
+      "result": "Fresh heads, instructions, CI and original runtime timestamps inspected. No local product rerun this run."
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "No live domain measurements or new external source claims. Existing thermal-storage primary ledger retained with its original review date; not reread this run."
+    "description": "Pure local acceptance/health work; no source-data refresh or new external technical claim. Existing thermal source ledger retains original2026-12-18 review date."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50630316673",
@@ -379,7 +379,7 @@
       "engineering_age_seconds": 237.122513,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "completed verified",
+    "runtime_followup": "pending actual execution",
     "source_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "test_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "source_blob": "09706282c76f9056eac2ec7070a0f3b8f6d8acfd",
@@ -392,21 +392,23 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Audit thermal_profile.py sampled depletion boundaries and elapsed-time accounting using independent synthetic energy integrals, including exact exhaustion and zero-duty intervals. Require a demonstrated defect before correction; retain offline and explicit model limits.",
+  "next_task": "Audit mining_compare.py common-budget and financing cash-flow timing with independent synthetic ledgers, including zero mining output and financing payoff boundaries. Reproduce a defect before changing behavior; retain explicit scenario assumptions and no forecasts.",
   "lessons": [
-    "Retain true runtime/source timestamps separately from current engineering inspection"
+    "Fresh engineering checked_at does not refresh runtime execution or source data"
   ],
   "task_graph": {
     "completed": [
-      "fresh heads instructions CI and runtime timestamp inspection"
+      "recover owned heads instructions CI and actual runtime ages"
     ],
-    "pending": [],
+    "pending": [
+      "deployed verification"
+    ],
     "blocked": [],
-    "next": "Audit thermal_profile.py sampled depletion boundaries and elapsed-time accounting using independent synthetic energy integrals, including exact exhaustion and zero-duty intervals. Require a demonstrated defect before correction; retain offline and explicit model limits."
+    "next": "Audit mining_compare.py common-budget and financing cash-flow timing with independent synthetic ledgers, including zero mining output and financing payoff boundaries. Reproduce a defect before changing behavior; retain explicit scenario assumptions and no forecasts."
   },
   "attempts": {
     "implementation": 1,
-    "connector_write": "one capability probe403; no retries",
+    "connector_write": "one capability probe403, no repeated denied writes",
     "publication": "authorized browser fallback"
   },
   "current_run": {
@@ -414,11 +416,12 @@
     "local_product_tests": 0,
     "local_harness_tests": 0,
     "fetched_tests": 0,
-    "result": "current health inspected; existing runtime retains actual timestamp",
+    "result": "Health inspected; deployed refresh pending; prior execution timestamp retained",
     "equipment_access": false
   },
   "current_run_health": {
-    "ercot": "Other owners; queue coordination issue1 remains open; no duplicate or domain edits",
-    "assigned_repositories": "All owned nonarchived, assigned issues0 and latest completed CI success"
+    "ercot_mcp": "Other-owner partial checkpoint2026-12-20T14:29:46.512537+00:00; no edits",
+    "ercot_queue": "Other-owner partial checkpoint2026-12-16T07:31:43.925527+00:00 remains stale; existing issue1 open; no duplicate",
+    "other_owner_paths_modified": false
   }
 }
