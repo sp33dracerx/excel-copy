@@ -1,34 +1,33 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T03:15:05.725Z",
-  "status": "checked_no_change",
-  "inspected_revision": "6d4eacfac056d88476dec3d272757d21ef162dc1",
-  "execution": "Engineering repository health inspection; Actions evidence retains its original execution time",
+  "checked_at": "2026-12-20T04:12:23.399Z",
+  "status": "changed_verified",
+  "inspected_revision": "5517929eb6101d94a84fe056fb1af9c379055dc6",
+  "execution": "Engineering workbook implementation and independent hosted verification; Actions runtime retains separate execution evidence",
   "checks": [
     {
-      "name": "fresh ownership instructions head issues and CI",
-      "result": "owned nonarchived; instructions read; open issues0; latest completed CI success"
+      "name": "fresh owned heads instructions issues and CI",
+      "result": "five owned nonarchived repositories inspected; assigned issues0; latest completed CI pass; other-owner paths untouched"
     },
     {
-      "name": "runtime freshness",
-      "result": "prior runtime retains original checked_at; dispatch fresh runtime after checkpoint publication"
+      "name": "regressions and local product/harness",
+      "result": "two methods failed before; three new methods;86 workbook/17 harness passed; actual CLI2 rejection and existing suite CLI0 success"
     },
     {
-      "name": "local product execution",
-      "result": "not rerun in this engineering inspection; no domain-source refresh"
+      "name": "exact published bytes and hosted CI",
+      "result": "source/test match exact locally retested bytes; hosted86 pass",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50579331219"
     },
     {
-      "name": "fresh deployed behavior and exact-commit report bytes",
-      "result": "83 product/17 harness passed; domain checkpoint fresh; overall checked_no_change",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50574449396",
-      "executed_at": "2026-12-20T03:13:55.921937+00:00"
+      "name": "source license dependency and privacy review",
+      "result": "official Python metadata/resource documentation read; threshold original policy; MIT/dependencies unchanged; no private credit/credential material added"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Original local coverage counting and repository-state inspection; no new external technical claim or upstream measurement freshness."
+    "description": "Official Python technical documentation reviewed2026-12-20; no external workbook dataset or equipment data refreshed"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -334,6 +333,21 @@
       "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50322994458",
       "engineering_fresh": true,
       "exact_commit_bytes_verified": true
+    },
+    "zip_expansion": {
+      "source_blob": "9a362fcd44a2e45ff4f49fda40f39a690d7c7be5",
+      "test_blob": "cb24082bb3ba658e867af321af48582a399bc288",
+      "local_tests": 86,
+      "harness_tests": 17,
+      "new_methods": 3,
+      "failed_before_methods": 2,
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50579331219",
+      "source_url": "https://docs.python.org/3/library/zipfile.html",
+      "source_version": "public page served Python3.15.3; tested Python3.12",
+      "source_reviewed_on": "2026-12-20",
+      "policy": "file_size > compress_size *1000 rejects before streams; exact1000 admits; positive/zero rejects",
+      "limits": "Declared metadata only; legitimate high-compression inputs may reject; no CPU/memory/hostile-document sandbox",
+      "byte_reconciliation": "Initial local source copy had extra trailing newline; exact public bytes restored and86 tests passed again"
     }
   },
   "publication": {
@@ -350,60 +364,55 @@
       "result": "success",
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "completed verified",
-    "source_commit": "cecd483679b63a674c77b7ae400736cd6eb9e5f3",
-    "test_commit": "cecd483679b63a674c77b7ae400736cd6eb9e5f3",
-    "source_blob": "abf047b3d92b5a6b34eb47639c6d0b8cb44415c4",
-    "test_blob": "bd2adf423507cde375590a261d55598508a6025c",
-    "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50377810588"
+    "runtime_followup": "pending fresh86 deployment; prior receipt retains original timestamp",
+    "source_commit": "5517929eb6101d94a84fe056fb1af9c379055dc6",
+    "test_commit": "5517929eb6101d94a84fe056fb1af9c379055dc6",
+    "source_blob": "9a362fcd44a2e45ff4f49fda40f39a690d7c7be5",
+    "test_blob": "cb24082bb3ba658e867af321af48582a399bc288",
+    "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50579331219"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Audit workbook XML resource limits using synthetic fixtures before changing parser behavior; preserve source immutability and no-clobber output. Toolkit next capability is tracked in its own handoff.",
+  "next_task": "Audit Scepscrap candidate-output and input resource bounds against its current implementation, reproduce any demonstrated boundary failure with synthetic HTML and actual CLI, then implement one bounded correction while preserving deterministic resolution and no-fetch behavior. If no defect is demonstrated, retain checked_no_change and select the next documented backlog node.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing.",
     "Local product verification and timestamped deployed evidence remain separate.",
-    "A fresh engineering checkpoint does not refresh the original deployed runtime timestamp or upstream data."
+    "A fresh engineering checkpoint does not refresh the original deployed runtime timestamp or upstream data.",
+    "Declared expansion ratio is an early rejection heuristic, not a substitute for streamed bytes and CRC checks. Retest exact published bytes when a copy differs by EOF newline."
   ],
   "task_graph": {
     "completed": [
-      "fresh ownership head instructions issues CI inspection",
-      "dated deployed83/17 and exact-commit runtime bytes verified"
+      "fresh state and primary documentation",
+      "two failing regressions",
+      "local86/17 CLI0/2",
+      "public exact bytes and hosted86"
     ],
     "blocked": [],
-    "pending": [],
-    "next": "Audit workbook XML resource limits using synthetic fixtures before changing parser behavior; preserve source immutability and no-clobber output. Toolkit next capability is tracked in its own handoff."
+    "pending": [
+      "fresh deployed86 and exact-commit runtime report"
+    ],
+    "next": "Audit Scepscrap candidate-output and input resource bounds against its current implementation, reproduce any demonstrated boundary failure with synthetic HTML and actual CLI, then implement one bounded correction while preserving deterministic resolution and no-fetch behavior. If no defect is demonstrated, retain checked_no_change and select the next documented backlog node."
   },
   "attempts": {
-    "health_inspection": 1,
-    "browser_checkpoint": 1
+    "implementation": 1,
+    "connector_probe": "403 once; no retry",
+    "browser": "one key-event timeout recovered after fresh editor observation",
+    "source_receipt": "EOF newline reconciled and exact public bytes retested"
   },
   "current_run": {
-    "scope": "repository health",
-    "local_product_tests": 0,
-    "local_harness_tests": 0,
-    "result": "health inspected and separate deployed checks passed",
+    "scope": "ZIP member expansion preflight",
+    "local_product_tests": 86,
+    "local_harness_tests": 17,
+    "result": "local and hosted checks passed",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "6d4eacfac056d88476dec3d272757d21ef162dc1",
+    "inspected_revision": "5517929eb6101d94a84fe056fb1af9c379055dc6",
     "latest_completed_ci": "success",
-    "runtime_followup": "pending dispatch",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50574449396",
-      "publication_commit": "ed2bff77cb263fe34c781645920bc48af9054adf",
-      "runtime_blob": "2ec5a4b9fc97e5a8bfaf1d9b6b0762002d6ec80b",
-      "checked_at": "2026-12-20T03:13:55.921937+00:00",
-      "status": "checked_no_change",
-      "engineering_fresh": true,
-      "product_tests": 83,
-      "harness_tests": 17,
-      "result": "success",
-      "exact_commit_bytes_verified": true
-    }
+    "runtime_followup": "pending new86 deployment"
   }
 }
