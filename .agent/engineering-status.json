@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T05:15:13.598Z",
+  "checked_at": "2026-12-20T06:10:16.443Z",
   "status": "checked_no_change",
-  "inspected_revision": "0718257663fe4ea40939f1bfc565a0a76544a3d0",
-  "execution": "Engineering health inspection; prior Actions timestamps preserved",
+  "inspected_revision": "856d9bb70ac44ff68fc7e2b7acdac1b7ebc90c21",
+  "execution": "Engineering repository health inspection; Actions checks retain actual execution times",
   "checks": [
     {
-      "name": "owned head instructions issues completed CI",
-      "result": "owned nonarchived; applicable instructions read; assigned issues0; latest completed CI pass; other-owner paths untouched"
+      "name": "fresh ownership instructions heads issues completed CI",
+      "result": "owned nonarchived; applicable instructions read; assigned issues0; latest completed CI pass"
     },
     {
       "name": "runtime freshness",
-      "result": "prior workbook report checked_at04:13UTC inspected, remains under two hours old; no new workbook execution claimed"
+      "result": "workbook report approaching two-hour age; fresh dispatch planned after checkpoint"
     },
     {
-      "name": "local execution",
-      "result": "no local workbook suite rerun this engineering inspection"
+      "name": "local product execution",
+      "result": "not rerun in this engineering inspection; no domain-source refresh"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Repository health inspection only; no upstream technical source or data refresh"
+    "description": "Repository health only; no upstream technical source/data refresh"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -373,7 +373,7 @@
       "engineering_age_seconds": 37.092283,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "completed verified",
+    "runtime_followup": "pending fresh runtime",
     "source_commit": "5517929eb6101d94a84fe056fb1af9c379055dc6",
     "test_commit": "5517929eb6101d94a84fe056fb1af9c379055dc6",
     "source_blob": "9a362fcd44a2e45ff4f49fda40f39a690d7c7be5",
@@ -395,10 +395,12 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh health and runtime-age inspection"
+      "fresh health and runtime age inspection"
     ],
     "blocked": [],
-    "pending": [],
+    "pending": [
+      "fresh runtime verification"
+    ],
     "next": "Extend the toolkit with an offline BACnet point inventory validator using existing bacnet_oid numeric bounds, caller-declared device identifiers, duplicate (device, object identifier) detection and explicit nonblank unit labels. Use bounded synthetic JSON and actual CLI tests; do not infer assigned object types, unit correctness, device uniqueness across networks, protocol compatibility or authorization."
   },
   "attempts": {
@@ -408,14 +410,14 @@
     "source_receipt": "EOF newline reconciled and exact public bytes retested"
   },
   "current_run": {
-    "scope": "health and continuation coordination",
+    "scope": "health coordination",
     "local_product_tests": 0,
     "local_harness_tests": 0,
     "result": "health inspected",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "0718257663fe4ea40939f1bfc565a0a76544a3d0",
+    "inspected_revision": "856d9bb70ac44ff68fc7e2b7acdac1b7ebc90c21",
     "latest_completed_ci": "success",
     "runtime": {
       "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50579550566",
@@ -430,6 +432,6 @@
       "engineering_age_seconds": 37.092283,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "prior verified receipt remains dated"
+    "runtime_followup": "pending refresh"
   }
 }
