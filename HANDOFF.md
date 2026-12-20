@@ -1,3 +1,15 @@
+## Current continuation: declared ZIP expansion preflight
+
+The prior queued archive/member expansion audit is complete. Existing snapshot20MB/member10MB/total20MB/count1000 and returned-byte/CRC/XML checks were already implemented. Added one default per-member policy: reject file_size > compress_size *1000 before _check_streams opens any member. Exactly1000:1 admits, positive/zero rejects, empty0/0 proceeds to integrity checks. No options/dependencies/license/shared-pin/workflow changes. Original MIT three-line code delta. This can reject legitimate high-compression workbooks; it is not a standard requirement or a CPU/memory/hostile-document sandbox.
+
+Acceptance: two new methods failed before (one missing rejection assertion and loader reached); all86 workbook tests and17 harness pass after. Three new methods cover metadata boundary, positive/zero, empty and low-ratio success, real2MB DEFLATE expansion, refusal before streams/loader, actual CLI2 with empty stdout, immutable input and existing-output preservation. Existing full suite includes actual CLI0 export. Source0649531c797d330af942681d38f3c0a51d63073a/testcb24082bb3ba658e867af321af48582a399bc288 identify checked bytes. Public bytes/hosted CI/runtime receipts belong in engineering-status.json as separately verified gates.
+
+Source ledger: official Python zipfile documentation https://docs.python.org/3/library/zipfile.html , ZipInfo size attributes and Decompression pitfalls read2026-12-20UTC; page served3.15.3, tested3.12. Threshold is original policy, no source text/code copied. Dependencies remain openpyxl3.1.5/et-xmlfile2.0.0/defusedxml0.7.1 with existing licenses. No upstream measurements or device writes.
+
+Graph: fresh instructions/health -> primary metadata/resource reference -> failing boundary/early-refusal regressions -> local86/17 -> public bytes/CI -> deployed report. Lesson: ratio metadata is an early rejection heuristic, never a replacement for streamed counts and integrity checks.
+
+Exact next substantive task: Audit Scepscrap candidate-output and input resource bounds against its current implementation, reproduce any demonstrated boundary failure with synthetic HTML and actual CLI, then implement one bounded correction while preserving deterministic resolution and no-fetch behavior. If no defect is demonstrated, retain checked_no_change and select the next documented backlog node.
+
 # Engineering handoff
 
 ## Current continuation: underflow publication recovered
