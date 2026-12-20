@@ -1,3 +1,7 @@
+## CLI runtime diagnostics
+
+Runtime export failures exit2 with fixed stderr `error: workbook export failed` and no JSON. Raw filesystem paths, package member names, cell coordinates and parser exception text are not echoed by this runtime handler. This intentionally changes earlier diagnostic text; callers should use exit status, not parse old exception messages. The Python API preserves detailed exceptions for deliberate caller handling. Success JSON still explicitly contains the selected sheet and output path. Ordinary argparse usage errors/help remain unchanged. This is a narrow runtime error policy, not general output/argument redaction or a hostile-document sandbox. Four actual CLI regression methods verify source/output preservation, malformed/missing inputs, detailed API behavior, success0 and refusal2. Local behavioral analysis only; no new protocol/formula/upstream claim or external material is introduced. Existing source ledger, dependency pins and licensing remain applicable.
+
 # excel-copy
 
 ## Opt-in canonical Boolean literals
