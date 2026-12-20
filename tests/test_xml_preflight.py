@@ -61,7 +61,7 @@ class XMLTests(unittest.TestCase):
         self.output.unlink()
         env = {**os.environ, 'OPENPYXL_DEFUSEDXML':'False'}
         r=subprocess.run([sys.executable,str(script),str(self.source),str(self.output)],capture_output=True,text=True,env=env)
-        self.assertEqual(r.returncode,2);self.assertIn('defusedxml',r.stderr);self.assertFalse(self.output.exists())
+        self.assertEqual(r.returncode,2);self.assertEqual(r.stderr, 'error: workbook export failed\n');self.assertFalse(self.output.exists())
         self.archive('unused.xml',b'<!DOCTYPE r><r/>');before=self.source.read_bytes()
         r=subprocess.run([sys.executable,str(script),str(self.source),str(self.output)],capture_output=True,text=True)
         self.assertEqual(r.returncode,2);self.assertEqual(r.stdout,'');self.assertFalse(self.output.exists())
