@@ -1,3 +1,8 @@
+## Runtime diagnostic privacy
+
+- Replace raw CLI runtime exception text with one fixed failure diagnostic, preserving exit2, API details, successful output and no-clobber behavior.
+- Add four actual CLI methods and align nine existing CLI stderr assertions; validation/API assertions remain.
+
 ## Unreleased: ZIP expansion preflight
 
 - Reject declared member expansion above1000:1 before opening ZIP member streams in every mode. Positive size with zero compressed size rejects.
