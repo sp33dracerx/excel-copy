@@ -1,21 +1,23 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T01:15:42.424Z",
+  "checked_at": "2026-12-20T02:09:36.057Z",
   "status": "checked_no_change",
-  "inspected_revision": "c13d4c9702333e8225bd9433999b6767359ad0da",
+  "inspected_revision": "eb47618f893d6eaf8e0994ea187a28865cb26092",
   "execution": "Engineering inspection and local toolkit checks; Actions executions retain separate timestamps",
   "checks": [
     {
-      "name": "owned nonarchived heads/instructions/checkpoints/issues/latest CI",
-      "result": "assigned issues0; latest completed CI success; other-owner paths unchanged"
+      "name": "owned head instructions issues and CI",
+      "result": "owned nonarchived; applicable instructions read; open issues0; latest completed CI pass"
     },
     {
-      "name": "upstream freshness",
-      "result": "no market measurements or external source refresh; prior MISO integration blocker retained"
+      "name": "existing deployed behavior",
+      "result": "prior execution83 product/17 harness passed with isolated pinned dependency installation; exact-commit runtime bytes verified",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50563254481",
+      "executed_at": "2026-12-20T01:09:11.479971+00:00"
     },
     {
-      "name": "repository/runtime inspection",
-      "result": "prior successful behavior reports inspected with original execution time; no new local product execution"
+      "name": "source freshness",
+      "result": "no workbook source or upstream data refresh; no local product rerun this engineering run"
     }
   ],
   "source_freshness": {
@@ -333,10 +335,10 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50558097526",
-      "publication_commit": "637d0d569a086010262eb8778809e1aeed57339d",
-      "runtime_blob": "57af84b6096c6bd9a3b2c5371593a286b131df0b",
-      "checked_at": "2026-12-20T00:14:07.277021+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50563254481",
+      "publication_commit": "613b5c44be55cb484dd45fc62d294405e8c1dd49",
+      "runtime_blob": "38dd8fbc2fdd528a4b61690c42489183a724f67e",
+      "checked_at": "2026-12-20T01:09:11.479971+00:00",
       "product_tests": 83,
       "harness_tests": 17,
       "result": "success",
@@ -356,7 +358,7 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Add an optional caller-declared expected node universe to hourly_prices.py window mode, with bounded unique identifiers, entirely absent-node missing-hour counts and rejection of unexpected nodes. Preserve defaults and test empty/absent/duplicate/invalid sets and actual CLI. Do not infer a market node universe or reopen blocked MISO access without new authorization evidence.",
+  "next_task": "Audit workbook XML resource limits using synthetic fixtures before changing parser behavior; preserve source immutability and no-clobber output. Toolkit next capability is tracked in its own handoff.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing.",
@@ -365,29 +367,38 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh owned state/instructions/issues/CI",
-      "prior runtime evidence inspected"
+      "fresh ownership head instructions issues CI inspection",
+      "dated deployed83/17 and exact-commit runtime bytes verified"
     ],
     "blocked": [],
     "pending": [],
-    "next": "Add an optional caller-declared expected node universe to hourly_prices.py window mode, with bounded unique identifiers, entirely absent-node missing-hour counts and rejection of unexpected nodes. Preserve defaults and test empty/absent/duplicate/invalid sets and actual CLI. Do not infer a market node universe or reopen blocked MISO access without new authorization evidence."
+    "next": "Audit workbook XML resource limits using synthetic fixtures before changing parser behavior; preserve source immutability and no-clobber output. Toolkit next capability is tracked in its own handoff."
   },
   "attempts": {
-    "implementation": 0,
-    "connector_probe": "not repeated",
-    "browser_publication": 1
+    "health_inspection": 1,
+    "browser_checkpoint": 1
   },
   "current_run": {
-    "scope": "owner health inspection",
+    "scope": "repository health and checkpoint maintenance",
     "local_product_tests": 0,
     "local_harness_tests": 0,
-    "result": "executed checks passed",
+    "result": "repository health and dated runtime evidence verified",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "c13d4c9702333e8225bd9433999b6767359ad0da",
+    "inspected_revision": "eb47618f893d6eaf8e0994ea187a28865cb26092",
     "latest_completed_ci": "success",
-    "other_owner_paths": "untouched",
-    "runtime": "prior receipt retained with original execution timestamp"
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50563254481",
+      "publication_commit": "613b5c44be55cb484dd45fc62d294405e8c1dd49",
+      "runtime_blob": "38dd8fbc2fdd528a4b61690c42489183a724f67e",
+      "checked_at": "2026-12-20T01:09:11.479971+00:00",
+      "product_tests": 83,
+      "harness_tests": 17,
+      "result": "success",
+      "status": "checked_no_change",
+      "engineering_fresh": true,
+      "exact_commit_bytes_verified": true
+    }
   }
 }
