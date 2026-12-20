@@ -1,27 +1,21 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T06:12:11.737Z",
+  "checked_at": "2026-12-20T07:08:33.548Z",
   "status": "checked_no_change",
-  "inspected_revision": "856d9bb70ac44ff68fc7e2b7acdac1b7ebc90c21",
-  "execution": "Engineering repository health inspection; Actions checks retain actual execution times",
+  "inspected_revision": "43e2c7c36610d2543d2db85baa248de72f6b4e52",
+  "execution": "Engineering health inspection; prior Actions executions retain original timestamps",
   "checks": [
     {
       "name": "fresh ownership instructions heads issues completed CI",
-      "result": "owned nonarchived; applicable instructions read; assigned issues0; latest completed CI pass"
+      "result": "owned nonarchived; assigned issues0; latest completed CI pass; other-owner paths untouched"
     },
     {
-      "name": "runtime freshness",
-      "result": "workbook report approaching two-hour age; fresh dispatch planned after checkpoint"
+      "name": "runtime observation",
+      "result": "current report06:34UTC inspected, checked_no_change; no new workbook execution claimed"
     },
     {
-      "name": "local product execution",
-      "result": "not rerun in this engineering inspection; no domain-source refresh"
-    },
-    {
-      "name": "fresh deployed product/harness and exact-commit report",
-      "result": "86 product/17 harness passed; domain fresh; overall checked_no_change",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50589729357",
-      "executed_at": "2026-12-20T06:11:21.771364+00:00"
+      "name": "local execution",
+      "result": "workbook suite not rerun in this engineering inspection"
     }
   ],
   "source_freshness": {
@@ -400,8 +394,7 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh health and runtime age inspection",
-      "deployed report exact-commit bytes verified"
+      "fresh health instructions and current runtime-age inspection"
     ],
     "blocked": [],
     "pending": [],
@@ -414,15 +407,16 @@
     "source_receipt": "EOF newline reconciled and exact public bytes retested"
   },
   "current_run": {
-    "scope": "health coordination",
+    "scope": "repository health and continuation",
     "local_product_tests": 0,
     "local_harness_tests": 0,
-    "result": "executed checks and deployed report verified",
+    "result": "health inspected",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "856d9bb70ac44ff68fc7e2b7acdac1b7ebc90c21",
+    "inspected_revision": "43e2c7c36610d2543d2db85baa248de72f6b4e52",
     "latest_completed_ci": "success",
+    "runtime_note": "newly observed runtime remains separately dated; older exact-commit receipt preserved",
     "runtime": {
       "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50589729357",
       "publication_commit": "d6c71619c3514f612f28c13670dc4d4148dc2005",
@@ -434,7 +428,6 @@
       "result": "success",
       "engineering_fresh": true,
       "exact_commit_bytes_verified": true
-    },
-    "runtime_followup": "completed verified"
+    }
   }
 }
