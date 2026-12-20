@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T06:10:16.443Z",
+  "checked_at": "2026-12-20T06:12:11.737Z",
   "status": "checked_no_change",
   "inspected_revision": "856d9bb70ac44ff68fc7e2b7acdac1b7ebc90c21",
   "execution": "Engineering repository health inspection; Actions checks retain actual execution times",
@@ -16,6 +16,12 @@
     {
       "name": "local product execution",
       "result": "not rerun in this engineering inspection; no domain-source refresh"
+    },
+    {
+      "name": "fresh deployed product/harness and exact-commit report",
+      "result": "86 product/17 harness passed; domain fresh; overall checked_no_change",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50589729357",
+      "executed_at": "2026-12-20T06:11:21.771364+00:00"
     }
   ],
   "source_freshness": {
@@ -361,19 +367,18 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50579550566",
-      "publication_commit": "774e5b0062470a38cc39d607ef4e90ca0082590d",
-      "runtime_blob": "204f4997b193c1cac7a80e401236e729a2627c19",
-      "checked_at": "2026-12-20T04:13:00.491283+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50589729357",
+      "publication_commit": "d6c71619c3514f612f28c13670dc4d4148dc2005",
+      "runtime_blob": "faf0697fd79d98c645cad8f9fc3677a2cbff56fc",
+      "checked_at": "2026-12-20T06:11:21.771364+00:00",
+      "status": "checked_no_change",
       "product_tests": 86,
       "harness_tests": 17,
       "result": "success",
-      "status": "checked_no_change",
       "engineering_fresh": true,
-      "engineering_age_seconds": 37.092283,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "pending fresh runtime",
+    "runtime_followup": "completed verified",
     "source_commit": "5517929eb6101d94a84fe056fb1af9c379055dc6",
     "test_commit": "5517929eb6101d94a84fe056fb1af9c379055dc6",
     "source_blob": "9a362fcd44a2e45ff4f49fda40f39a690d7c7be5",
@@ -395,12 +400,11 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh health and runtime age inspection"
+      "fresh health and runtime age inspection",
+      "deployed report exact-commit bytes verified"
     ],
     "blocked": [],
-    "pending": [
-      "fresh runtime verification"
-    ],
+    "pending": [],
     "next": "Extend the toolkit with an offline BACnet point inventory validator using existing bacnet_oid numeric bounds, caller-declared device identifiers, duplicate (device, object identifier) detection and explicit nonblank unit labels. Use bounded synthetic JSON and actual CLI tests; do not infer assigned object types, unit correctness, device uniqueness across networks, protocol compatibility or authorization."
   },
   "attempts": {
@@ -413,25 +417,24 @@
     "scope": "health coordination",
     "local_product_tests": 0,
     "local_harness_tests": 0,
-    "result": "health inspected",
+    "result": "executed checks and deployed report verified",
     "equipment_access": false
   },
   "current_run_health": {
     "inspected_revision": "856d9bb70ac44ff68fc7e2b7acdac1b7ebc90c21",
     "latest_completed_ci": "success",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50579550566",
-      "publication_commit": "774e5b0062470a38cc39d607ef4e90ca0082590d",
-      "runtime_blob": "204f4997b193c1cac7a80e401236e729a2627c19",
-      "checked_at": "2026-12-20T04:13:00.491283+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50589729357",
+      "publication_commit": "d6c71619c3514f612f28c13670dc4d4148dc2005",
+      "runtime_blob": "faf0697fd79d98c645cad8f9fc3677a2cbff56fc",
+      "checked_at": "2026-12-20T06:11:21.771364+00:00",
+      "status": "checked_no_change",
       "product_tests": 86,
       "harness_tests": 17,
       "result": "success",
-      "status": "checked_no_change",
       "engineering_fresh": true,
-      "engineering_age_seconds": 37.092283,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "pending refresh"
+    "runtime_followup": "completed verified"
   }
 }
