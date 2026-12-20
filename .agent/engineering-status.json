@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T12:10:11.999Z",
+  "checked_at": "2026-12-20T12:13:08.930Z",
   "status": "checked_no_change",
   "inspected_revision": "8b03a76861f7a9b815728ae2c1980ea272cf4dcf",
-  "execution": "Engineering health inspection; prior runtime execution times retained",
+  "execution": "Engineering health inspection and separately verified deployed execution",
   "checks": [
     {
       "name": "current repository health",
@@ -16,6 +16,10 @@
     {
       "name": "source and applicability",
       "result": "no upstream source-data refresh claimed"
+    },
+    {
+      "name": "deployed verification",
+      "result": "90 product and17 harness passed; exact runtime bytes verified at 66abf5e6b90f262bef59de49b3f0be25c4444c5b"
     }
   ],
   "source_freshness": {
@@ -373,16 +377,16 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50612356152",
-      "publication_commit": "da4b56581f3f5f3033ad7a231e3748e9d628a24f",
-      "runtime_blob": "3f52abbc7613831e319a6cc0feea38594c266426",
-      "checked_at": "2026-12-20T10:17:31.152889+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50623385489",
+      "publication_commit": "66abf5e6b90f262bef59de49b3f0be25c4444c5b",
+      "runtime_blob": "c912d046d2505406c3226cda85c27dc3e02ab45d",
+      "checked_at": "2026-12-20T12:11:29.430010+00:00",
       "status": "checked_no_change",
       "product_tests": 90,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 87.062889,
+      "engineering_age_seconds": 77.43101,
       "exact_commit_bytes_verified": true
     },
     "runtime_followup": "completed verified",
@@ -409,12 +413,11 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh heads instructions CI and runtime-age inspection"
+      "fresh heads instructions CI and runtime-age inspection",
+      "deployed product/17 harness pass and exact publication-commit runtime report bytes verified"
     ],
     "blocked": [],
-    "pending": [
-      "deployed runtime verification"
-    ],
+    "pending": [],
     "next": "Audit the forward cooling_uncertainty.py correlated temperature-difference path for cancellation and underflow using independent high-precision sensitivity references. Reproduce any concrete defect before a bounded correction; preserve interval versus standard semantics, explicit correlation assumptions and no physical equipment/coverage guarantees."
   },
   "attempts": {
@@ -427,14 +430,34 @@
     "local_product_tests": 0,
     "local_harness_tests": 0,
     "independent_fetched_tests": 0,
-    "result": "health inspected",
+    "result": "health inspected and deployed product/17 harness passed with exact publication-commit runtime report verified",
     "equipment_access": false
   },
   "current_run_health": {
     "inspected_revision": "8b03a76861f7a9b815728ae2c1980ea272cf4dcf",
     "latest_completed_ci": "success",
-    "runtime_followup": "pending refresh and verification",
+    "runtime_followup": "completed verified",
     "coordination_issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
-    "coordination_status": "existing owner issue; no duplicate or other-owner file edits"
+    "coordination_status": "existing owner issue; no duplicate or other-owner file edits",
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50623385489",
+      "publication_commit": "66abf5e6b90f262bef59de49b3f0be25c4444c5b",
+      "runtime_blob": "c912d046d2505406c3226cda85c27dc3e02ab45d",
+      "checked_at": "2026-12-20T12:11:29.430010+00:00",
+      "status": "checked_no_change",
+      "product_tests": 90,
+      "harness_tests": 17,
+      "result": "success",
+      "engineering_fresh": true,
+      "engineering_age_seconds": 77.43101,
+      "exact_commit_bytes_verified": true
+    },
+    "coordination": {
+      "issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
+      "state": "open",
+      "mcp_domain_checked_at": "2026-12-20T11:30:54.690291+00:00",
+      "queue_domain_checked_at": "2026-12-16T07:31:43.925527+00:00",
+      "gap": "Separate-owner stale queue domain checkpoint; no duplicate issue or other-owner file edits"
+    }
   }
 }
