@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T07:08:33.548Z",
+  "checked_at": "2026-12-20T08:16:23.993Z",
   "status": "checked_no_change",
-  "inspected_revision": "43e2c7c36610d2543d2db85baa248de72f6b4e52",
-  "execution": "Engineering health inspection; prior Actions executions retain original timestamps",
+  "inspected_revision": "747f15de46eac9301945fc58984cd1068db5d12a",
+  "execution": "Engineering repository health inspection; prior Actions executions retain original timestamps",
   "checks": [
     {
-      "name": "fresh ownership instructions heads issues completed CI",
-      "result": "owned nonarchived; assigned issues0; latest completed CI pass; other-owner paths untouched"
+      "name": "fresh heads instructions ownership issues and CI",
+      "result": "owned nonarchived; assigned issues0; latest completed CI success; no other-owner file edits"
     },
     {
-      "name": "runtime observation",
-      "result": "current report06:34UTC inspected, checked_no_change; no new workbook execution claimed"
+      "name": "current local verification",
+      "result": "domain suite not rerun; no product code changed"
     },
     {
-      "name": "local execution",
-      "result": "workbook suite not rerun in this engineering inspection"
+      "name": "source and publication",
+      "result": "no upstream technical source or domain data refresh"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Repository health only; no upstream technical source/data refresh"
+    "description": "Repository health only; no upstream data/source freshness claim"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -384,7 +384,7 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Extend the toolkit with an offline BACnet point inventory validator using existing bacnet_oid numeric bounds, caller-declared device identifiers, duplicate (device, object identifier) detection and explicit nonblank unit labels. Use bounded synthetic JSON and actual CLI tests; do not infer assigned object types, unit correctness, device uniqueness across networks, protocol compatibility or authorization.",
+  "next_task": "Implement an offline SNMP point-map validator using snmp_oid.parse_oid, caller-declared device and unit labels, device-scoped duplicate detection and deterministic ordering. Add bounded synthetic fixtures and actual CLI checks; no MIB assignment/type/index, network, authentication or device compatibility claim.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing.",
@@ -394,40 +394,36 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh health instructions and current runtime-age inspection"
+      "fresh heads instructions health latest CI and runtime-age inspection"
     ],
     "blocked": [],
-    "pending": [],
-    "next": "Extend the toolkit with an offline BACnet point inventory validator using existing bacnet_oid numeric bounds, caller-declared device identifiers, duplicate (device, object identifier) detection and explicit nonblank unit labels. Use bounded synthetic JSON and actual CLI tests; do not infer assigned object types, unit correctness, device uniqueness across networks, protocol compatibility or authorization."
+    "pending": [
+      "deployed report verification"
+    ],
+    "next": "Implement an offline SNMP point-map validator using snmp_oid.parse_oid, caller-declared device and unit labels, device-scoped duplicate detection and deterministic ordering. Add bounded synthetic fixtures and actual CLI checks; no MIB assignment/type/index, network, authentication or device compatibility claim."
   },
   "attempts": {
-    "implementation": 1,
-    "connector_probe": "403 once; no retry",
-    "browser": "one key-event timeout recovered after fresh editor observation",
-    "source_receipt": "EOF newline reconciled and exact public bytes retested"
+    "implementation": 0,
+    "connector_probe": "403 once this engineering run; no retry",
+    "browser_publication": 1,
+    "independent_fetched_verification": null
   },
   "current_run": {
     "scope": "repository health and continuation",
     "local_product_tests": 0,
     "local_harness_tests": 0,
+    "independent_fetched_product_tests": 0,
     "result": "health inspected",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "43e2c7c36610d2543d2db85baa248de72f6b4e52",
+    "inspected_revision": "747f15de46eac9301945fc58984cd1068db5d12a",
     "latest_completed_ci": "success",
-    "runtime_note": "newly observed runtime remains separately dated; older exact-commit receipt preserved",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50589729357",
-      "publication_commit": "d6c71619c3514f612f28c13670dc4d4148dc2005",
-      "runtime_blob": "faf0697fd79d98c645cad8f9fc3677a2cbff56fc",
-      "checked_at": "2026-12-20T06:11:21.771364+00:00",
-      "status": "checked_no_change",
-      "product_tests": 86,
-      "harness_tests": 17,
-      "result": "success",
-      "engineering_fresh": true,
-      "exact_commit_bytes_verified": true
+    "runtime_followup": "pending current deployment verification",
+    "coordination": {
+      "ercot_mcp_domain_checked_at": "2026-12-20T07:24:42.594692+00:00",
+      "ercot_queue_domain_checked_at": "2026-12-16T07:31:43.925527+00:00",
+      "ercot_queue_gap": "separate owner domain checkpoint older than2hours; latest workflow success does not refresh domain evidence"
     }
   }
 }
