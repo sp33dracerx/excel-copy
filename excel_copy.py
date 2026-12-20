@@ -24,6 +24,7 @@ MAX_MEMBERS = 1000
 MAX_MEMBER_BYTES = 10_000_000
 MAX_TOTAL_BYTES = 20_000_000
 MAX_COMPRESSED_BYTES = 20_000_000
+MAX_EXPANSION_RATIO = 1000
 STREAM_CHUNK_BYTES = 65_536
 MAX_RELATIONSHIPS = 10000
 
@@ -80,6 +81,8 @@ def _preflight_snapshot(source, *, strict_relationships=False):
                 raise ValueError('encrypted ZIP members are unsupported')
             if info.file_size > MAX_MEMBER_BYTES:
                 raise ValueError('declared member size exceeds 10000000 bytes')
+            if info.file_size > info.compress_size * MAX_EXPANSION_RATIO:
+                raise ValueError('declared ZIP member expansion exceeds 1000:1')
             total += info.file_size
             compressed += info.compress_size
             if total > MAX_TOTAL_BYTES or compressed > MAX_COMPRESSED_BYTES:
