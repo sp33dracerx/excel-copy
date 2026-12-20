@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T09:15:13.796Z",
-  "status": "checked_no_change",
-  "inspected_revision": "0b025f2a2e172b54aa33472715531865fa03047e",
-  "execution": "Engineering health inspection; prior runtime executions retain original timestamps",
+  "checked_at": "2026-12-20T10:16:04.090Z",
+  "status": "changed_verified",
+  "inspected_revision": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
+  "execution": "Engineering correction verified locally and merged after hosted checks; deployed followup pending",
   "checks": [
     {
-      "name": "repository health",
-      "result": "owned nonarchived; assigned issues0; latest completed CI success; applicable instructions recovered"
+      "name": "fresh ownership instructions heads issues completed CI",
+      "result": "owned nonarchived; assigned issues0 at inspection; latest completed CI success; other-owner files untouched"
     },
     {
-      "name": "local checks",
-      "result": "domain suite not rerun; no domain code changes"
+      "name": "local verification",
+      "result": "90 workbook tests passed twice, second against exact public test copies;17 harness passed; actual CLI0/2 exercised"
     },
     {
-      "name": "public verification",
-      "result": "prior deployed report observed with original timestamp; no new execution or upstream freshness claimed"
+      "name": "publication",
+      "result": "PR1 merged after two passing checks; source and new fixture bytes verified at merge commit"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Repository health only; no upstream data/source refresh"
+    "description": "Local diagnostic behavior and repository health only; no new external technical claim or upstream data refresh"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -356,6 +356,17 @@
         "engineering_age_seconds": 37.092283,
         "exact_commit_bytes_verified": true
       }
+    },
+    "cli_diagnostics": {
+      "source_blob": "09706282c76f9056eac2ec7070a0f3b8f6d8acfd",
+      "test_blob": "ca2b4812cd4238803850ad84cb8edbf1c6326aa6",
+      "new_test_methods": 4,
+      "product_tests": 90,
+      "harness_tests": 17,
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50611892011",
+      "pr": "https://github.com/sp33dracerx/excel-copy/pull/1",
+      "merged_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
+      "limits": "Fixed runtime CLI failure only; API exceptions success JSON and argparse usage retain detail; no general redaction or parser sandbox"
     }
   },
   "publication": {
@@ -373,53 +384,60 @@
       "engineering_age_seconds": 84.134923,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "completed verified",
-    "source_commit": "5517929eb6101d94a84fe056fb1af9c379055dc6",
-    "test_commit": "5517929eb6101d94a84fe056fb1af9c379055dc6",
-    "source_blob": "9a362fcd44a2e45ff4f49fda40f39a690d7c7be5",
-    "test_blob": "cb24082bb3ba658e867af321af48582a399bc288",
-    "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50579331219"
+    "runtime_followup": "pending current deployment verification",
+    "source_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
+    "test_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
+    "source_blob": "09706282c76f9056eac2ec7070a0f3b8f6d8acfd",
+    "test_blob": "ca2b4812cd4238803850ad84cb8edbf1c6326aa6",
+    "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50611892011",
+    "pr": "https://github.com/sp33dracerx/excel-copy/pull/1"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Rotate to workbook maintenance: audit default output diagnostics and path handling against synthetic unreadable/invalid workbook inputs, reproduce any concrete disclosure or validation defect before a bounded correction, and preserve immutable source/no-clobber behavior. No COM/template/live equipment claims.",
+  "next_task": "Rotate to offline service operations: inspect existing work_orders.py and maintenance_due.py, identify and reproduce a concrete history/status consistency gap using synthetic records, then implement one bounded correction with actual CLI checks; preserve explicit unknowns and no dispatch/equipment writes.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing.",
     "Local product verification and timestamped deployed evidence remain separate.",
     "A fresh engineering checkpoint does not refresh the original deployed runtime timestamp or upstream data.",
-    "Declared expansion ratio is an early rejection heuristic, not a substitute for streamed bytes and CRC checks. Retest exact published bytes when a copy differs by EOF newline."
+    "Declared expansion ratio is an early rejection heuristic, not a substitute for streamed bytes and CRC checks. Retest exact published bytes when a copy differs by EOF newline.",
+    "Detailed API errors and fixed CLI runtime diagnostics are separate contracts; retain validation and no-clobber assertions when changing expected diagnostics."
   ],
   "task_graph": {
     "completed": [
-      "fresh heads instructions CI and runtime report age inspection"
+      "fresh health and instructions",
+      "three failing CLI diagnostic regressions",
+      "local90/17",
+      "exact public-copy rerun90",
+      "two successful branch/PR checks and merged source/test verification"
     ],
     "blocked": [],
-    "pending": [],
-    "next": "Rotate to workbook maintenance: audit default output diagnostics and path handling against synthetic unreadable/invalid workbook inputs, reproduce any concrete disclosure or validation defect before a bounded correction, and preserve immutable source/no-clobber behavior. No COM/template/live equipment claims."
+    "pending": [
+      "deployed runtime refresh verification"
+    ],
+    "next": "Rotate to offline service operations: inspect existing work_orders.py and maintenance_due.py, identify and reproduce a concrete history/status consistency gap using synthetic records, then implement one bounded correction with actual CLI checks; preserve explicit unknowns and no dispatch/equipment writes."
   },
   "attempts": {
-    "implementation": 0,
+    "implementation": 1,
     "connector_probe": "403 once; no retry",
-    "test_publication": null
+    "verification": "baseline3 fail; first full suite found9 old stderr expectations; aligned contract then90 passed; exact public-copy90 also passed",
+    "browser_navigation": "await actual branch URL before editing; no unintended main test edits"
   },
   "current_run": {
-    "scope": "repository health",
-    "local_product_tests": 0,
-    "local_harness_tests": 0,
-    "independent_fetched_tests": 0,
-    "result": "health inspected",
+    "scope": "fixed CLI runtime diagnostic",
+    "local_product_tests": 90,
+    "local_harness_tests": 17,
+    "result": "local and hosted checks passed; merged bytes verified; deployment pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "0b025f2a2e172b54aa33472715531865fa03047e",
+    "inspected_revision": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "latest_completed_ci": "success",
-    "runtime_observed_checked_at": "2026-12-20T08:17:48.127923+00:00",
-    "runtime_note": "Observed existing report; original execution time retained",
+    "runtime_followup": "pending refresh and verification",
     "coordination_issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
-    "coordination_status": "open; no duplicate issue or other-owner file edits"
+    "coordination_status": "existing open issue; no duplicate or other-owner file edits"
   }
 }
