@@ -1,28 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T17:15:38.675Z",
+  "checked_at": "2026-12-20T18:16:00.915Z",
   "status": "checked_no_change",
-  "inspected_revision": "5407cc0a9f5548fa251f5bfababa94e86bcc44b4",
+  "inspected_revision": "1a2d998e616888c7bda87010cd70f1280b6a1285",
   "execution": "Engineering repository health inspection",
   "checks": [
     {
       "name": "current health",
-      "result": "Owned nonarchived; instructions and durable state read; assigned issues0; latest completed CI success"
+      "result": "Owned nonarchived; applicable instructions and durable state read; assigned issues0; latest completed CI success"
     },
     {
       "name": "actual engineering checks",
-      "result": "Fresh head, CI and original runtime timestamp inspected; no local product rerun this run. Fresh deployed verification pending."
-    },
-    {
-      "name": "deployed verification",
-      "result": "90 product and17 harness passed; report fetched at exact verified publication commit; own engineering checkpoint fresh"
+      "result": "Fresh head, instructions, CI and original runtime timestamp inspected. No local product rerun or new deployed execution claimed this run."
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Local diagnostics/tests and repository health only. Existing solar model/source ledgers retained with historical dates; no new external claim or live source-data refresh."
+    "description": "Local diagnostics/state tests and public repository health only. Existing commissioning process/source ledger retains original references/dates; no new external rule or domain-data refresh."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50630316673",
@@ -383,7 +379,7 @@
       "engineering_age_seconds": 77.082717,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "completed verified",
+    "runtime_followup": "Prior report inspected at original timestamp; no new runtime requested",
     "source_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "test_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "source_blob": "09706282c76f9056eac2ec7070a0f3b8f6d8acfd",
@@ -396,35 +392,34 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Audit readiness_history.py current/superseded evidence and prerequisite-pin handling against independent synthetic histories, including CLI input-failure privacy. Reproduce a concrete defect before changing behavior; no evidence authentication or energization approval.",
+  "next_task": "Implement optional per-interval UTC start timestamps in solar_bess.py: all-or-none presence, bounded strict UTC syntax, and duration-based adjacency rejection for gaps or overlaps. Preserve legacy schema/output when omitted; add synthetic continuity/gap/overlap and actual CLI tests. Timestamps remain caller assertions, with no live-data freshness or dispatch claim.",
   "lessons": [
-    "Engineering inspection does not refresh runtime execution or upstream data"
+    "Engineering checked_at is distinct from actual runtime and upstream timestamps"
   ],
   "task_graph": {
     "completed": [
-      "recover owned heads instructions CI and actual runtime ages",
-      "deployed product/17 harness pass and exact publication-commit runtime report verified"
+      "recover owned heads instructions CI and actual runtime-age inspection"
     ],
     "pending": [],
     "blocked": [],
-    "next": "Audit readiness_history.py current/superseded evidence and prerequisite-pin handling against independent synthetic histories, including CLI input-failure privacy. Reproduce a concrete defect before changing behavior; no evidence authentication or energization approval."
+    "next": "Implement optional per-interval UTC start timestamps in solar_bess.py: all-or-none presence, bounded strict UTC syntax, and duration-based adjacency rejection for gaps or overlaps. Preserve legacy schema/output when omitted; add synthetic continuity/gap/overlap and actual CLI tests. Timestamps remain caller assertions, with no live-data freshness or dispatch claim."
   },
   "attempts": {
     "implementation": 0,
-    "connector_write": "one capability probe403; no repeated denial",
-    "publication": "authorized browser; new-file commit navigated to tests tree, verified visible result and remote hash without replay"
+    "connector_write": "one capability probe403; no repeated denied writes",
+    "publication": "authorized browser; completed commit destination waited and public bytes checked"
   },
   "current_run": {
     "scope": "repository health",
     "local_product_tests": 0,
     "local_harness_tests": 0,
     "fetched_tests": 0,
-    "result": "Health inspected and deployed product/17 harness passed; original stale execution gap resolved by verified fresh runtime report",
+    "result": "health inspected; prior actual runtime timestamp retained without freshness inference",
     "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "All three assigned deployed product and harness checks passed with fresh engineering checkpoints; runtime/source timestamps kept separate",
-    "other_owners": "ERCOT queue checkpoint stale under existing issue1; no duplicate or owner-domain edit",
+    "assigned": "Owned nonarchived, assigned issues0, latest completed CI success; prior runtime reports retain original execution times",
+    "other_owners": "ERCOT queue checkpoint remains stale under existing issue1; no duplicate issue or domain edit",
     "other_owner_paths_modified": false
   }
 }
