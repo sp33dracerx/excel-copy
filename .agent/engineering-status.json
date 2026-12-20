@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T16:10:01.570Z",
+  "checked_at": "2026-12-20T17:13:10.117Z",
   "status": "checked_no_change",
-  "inspected_revision": "cde38bb2b111f072c373260acfa9eb8ec4aa79e5",
+  "inspected_revision": "5407cc0a9f5548fa251f5bfababa94e86bcc44b4",
   "execution": "Engineering repository health inspection",
   "checks": [
     {
@@ -10,15 +10,15 @@
       "result": "Owned nonarchived; instructions and durable state read; assigned issues0; latest completed CI success"
     },
     {
-      "name": "actual checks",
-      "result": "Fresh head, CI and actual runtime report timestamp inspected; no local product rerun this run"
+      "name": "actual engineering checks",
+      "result": "Fresh head, CI and original runtime timestamp inspected; no local product rerun this run. Fresh deployed verification pending."
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Repository health only; no source-data refresh. Prior actual runtime timestamps retained."
+    "description": "Local diagnostics/tests and repository health only. Existing solar model/source ledgers retained with historical dates; no new external claim or live source-data refresh."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50630316673",
@@ -379,7 +379,7 @@
       "engineering_age_seconds": 72.713008,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "Prior runtime inspected at original timestamp; no new runtime requested",
+    "runtime_followup": "pending actual execution",
     "source_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "test_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "source_blob": "09706282c76f9056eac2ec7070a0f3b8f6d8acfd",
@@ -392,34 +392,36 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Audit solar_bess.py reserve and curtailed-energy accounting against independent synthetic hourly energy balances, including empty/full batteries, efficiency losses and inverter limits. Reproduce any concrete defect before correction; keep dispatch simulated and assumptions explicit.",
+  "next_task": "Audit readiness_history.py current/superseded evidence and prerequisite-pin handling against independent synthetic histories, including CLI input-failure privacy. Reproduce a concrete defect before changing behavior; no evidence authentication or energization approval.",
   "lessons": [
-    "Engineering inspection time does not refresh domain measurements or runtime execution"
+    "Engineering inspection does not refresh runtime execution or upstream data"
   ],
   "task_graph": {
     "completed": [
-      "recover heads instructions CI and runtime timestamp inspection"
+      "recover owned heads instructions CI and actual runtime ages"
     ],
-    "pending": [],
+    "pending": [
+      "deployed runtime verification"
+    ],
     "blocked": [],
-    "next": "Audit solar_bess.py reserve and curtailed-energy accounting against independent synthetic hourly energy balances, including empty/full batteries, efficiency losses and inverter limits. Reproduce any concrete defect before correction; keep dispatch simulated and assumptions explicit."
+    "next": "Audit readiness_history.py current/superseded evidence and prerequisite-pin handling against independent synthetic histories, including CLI input-failure privacy. Reproduce a concrete defect before changing behavior; no evidence authentication or energization approval."
   },
   "attempts": {
     "implementation": 0,
-    "connector_write": "One capability probe403; no repeated denied writes",
-    "publication": "Authorized signed-in browser fallback"
+    "connector_write": "one capability probe403; no repeated denial",
+    "publication": "authorized browser; new-file commit navigated to tests tree, verified visible result and remote hash without replay"
   },
   "current_run": {
     "scope": "repository health",
     "local_product_tests": 0,
     "local_harness_tests": 0,
     "fetched_tests": 0,
-    "result": "Health inspected; prior deployed evidence retains original execution time; no fresh execution claimed",
+    "result": "health inspected; original runtime timestamps preserved; fresh deployment pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "assigned_repositories": "Owned nonarchived; assigned issues0; latest completed CI success",
-    "other_owner_paths_modified": false,
-    "ercot": "Other owners; existing queue issue1 remains open; no duplicate issue or domain edit"
+    "assigned": "Owned nonarchived, assigned issues0, latest completed CI successful; workbook/inventory runtime refresh pending",
+    "other_owners": "ERCOT queue checkpoint stale under existing issue1; no duplicate or owner-domain edit",
+    "other_owner_paths_modified": false
   }
 }
