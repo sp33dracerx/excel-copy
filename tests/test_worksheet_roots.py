@@ -70,7 +70,7 @@ class WorksheetRootTests(unittest.TestCase):
         run=subprocess.run([sys.executable,str(Path(ec.__file__).resolve()),str(self.source),str(self.output),
                             '--strict-sheet-references'],capture_output=True,text=True,timeout=10)
         self.assertEqual(run.returncode,2);self.assertEqual(run.stdout,'')
-        self.assertIn('worksheet root',run.stderr);self.assertNotIn('Traceback',run.stderr)
+        self.assertEqual(run.stderr, 'error: workbook export failed\n');self.assertNotIn('Traceback',run.stderr)
         self.assertEqual(before,self.source.read_bytes());self.assertFalse(self.output.exists())
 
     def test_target_xml_failures_and_depth_are_explicit(self):
