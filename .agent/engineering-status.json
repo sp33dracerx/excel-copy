@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T03:12:44.340Z",
+  "checked_at": "2026-12-20T03:15:05.725Z",
   "status": "checked_no_change",
   "inspected_revision": "6d4eacfac056d88476dec3d272757d21ef162dc1",
   "execution": "Engineering repository health inspection; Actions evidence retains its original execution time",
@@ -16,6 +16,12 @@
     {
       "name": "local product execution",
       "result": "not rerun in this engineering inspection; no domain-source refresh"
+    },
+    {
+      "name": "fresh deployed behavior and exact-commit report bytes",
+      "result": "83 product/17 harness passed; domain checkpoint fresh; overall checked_no_change",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50574449396",
+      "executed_at": "2026-12-20T03:13:55.921937+00:00"
     }
   ],
   "source_freshness": {
@@ -333,18 +339,18 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50563254481",
-      "publication_commit": "613b5c44be55cb484dd45fc62d294405e8c1dd49",
-      "runtime_blob": "38dd8fbc2fdd528a4b61690c42489183a724f67e",
-      "checked_at": "2026-12-20T01:09:11.479971+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50574449396",
+      "publication_commit": "ed2bff77cb263fe34c781645920bc48af9054adf",
+      "runtime_blob": "2ec5a4b9fc97e5a8bfaf1d9b6b0762002d6ec80b",
+      "checked_at": "2026-12-20T03:13:55.921937+00:00",
+      "status": "checked_no_change",
+      "engineering_fresh": true,
       "product_tests": 83,
       "harness_tests": 17,
       "result": "success",
-      "status": "checked_no_change",
-      "engineering_fresh": true,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "pending fresh runtime verification",
+    "runtime_followup": "completed verified",
     "source_commit": "cecd483679b63a674c77b7ae400736cd6eb9e5f3",
     "test_commit": "cecd483679b63a674c77b7ae400736cd6eb9e5f3",
     "source_blob": "abf047b3d92b5a6b34eb47639c6d0b8cb44415c4",
@@ -380,12 +386,24 @@
     "scope": "repository health",
     "local_product_tests": 0,
     "local_harness_tests": 0,
-    "result": "health inspected; fresh runtime pending",
+    "result": "health inspected and separate deployed checks passed",
     "equipment_access": false
   },
   "current_run_health": {
     "inspected_revision": "6d4eacfac056d88476dec3d272757d21ef162dc1",
     "latest_completed_ci": "success",
-    "runtime_followup": "pending dispatch"
+    "runtime_followup": "pending dispatch",
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50574449396",
+      "publication_commit": "ed2bff77cb263fe34c781645920bc48af9054adf",
+      "runtime_blob": "2ec5a4b9fc97e5a8bfaf1d9b6b0762002d6ec80b",
+      "checked_at": "2026-12-20T03:13:55.921937+00:00",
+      "status": "checked_no_change",
+      "engineering_fresh": true,
+      "product_tests": 83,
+      "harness_tests": 17,
+      "result": "success",
+      "exact_commit_bytes_verified": true
+    }
   }
 }
