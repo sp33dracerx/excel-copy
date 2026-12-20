@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T15:13:25.047Z",
+  "checked_at": "2026-12-20T15:15:42.783Z",
   "status": "checked_no_change",
   "inspected_revision": "a99f4da6e15b2966a15d9e7b69c383c98c0fa367",
   "execution": "Engineering repository health inspection",
@@ -12,6 +12,10 @@
     {
       "name": "actual engineering checks",
       "result": "Fresh heads, instructions, CI and original runtime timestamps inspected. No local product rerun this run."
+    },
+    {
+      "name": "deployed verification",
+      "result": "90 product and17 harness passed; report fetched at exact publication commit; engineering checkpoint fresh"
     }
   ],
   "source_freshness": {
@@ -285,16 +289,16 @@
       "runtime_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50073685518"
     },
     "current_runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50630316673",
-      "publication_commit": "660db54c28de961adc5856feb1491a6464810c21",
-      "runtime_blob": "ba231f3ad6bb7f818ee964f790261442c45f42c7",
-      "checked_at": "2026-12-20T13:21:40.536513+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50642403503",
+      "publication_commit": "13454f987af0d0268a9fc898805cb3cf03a9f500",
+      "runtime_blob": "a3f5ae1ad4b01ca72eac44d4a687bcac87e54356",
+      "checked_at": "2026-12-20T15:14:37.760008+00:00",
       "status": "checked_no_change",
       "product_tests": 90,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 237.122513,
+      "engineering_age_seconds": 72.713008,
       "exact_commit_bytes_verified": true
     },
     "pipe_loss_runtime": {
@@ -367,19 +371,19 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50630316673",
-      "publication_commit": "660db54c28de961adc5856feb1491a6464810c21",
-      "runtime_blob": "ba231f3ad6bb7f818ee964f790261442c45f42c7",
-      "checked_at": "2026-12-20T13:21:40.536513+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50642403503",
+      "publication_commit": "13454f987af0d0268a9fc898805cb3cf03a9f500",
+      "runtime_blob": "a3f5ae1ad4b01ca72eac44d4a687bcac87e54356",
+      "checked_at": "2026-12-20T15:14:37.760008+00:00",
       "status": "checked_no_change",
       "product_tests": 90,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 237.122513,
+      "engineering_age_seconds": 72.713008,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "pending actual execution",
+    "runtime_followup": "completed verified",
     "source_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "test_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
     "source_blob": "09706282c76f9056eac2ec7070a0f3b8f6d8acfd",
@@ -398,11 +402,10 @@
   ],
   "task_graph": {
     "completed": [
-      "recover owned heads instructions CI and actual runtime ages"
+      "recover owned heads instructions CI and actual runtime ages",
+      "deployed product/17 harness pass and exact publication-commit report verified"
     ],
-    "pending": [
-      "deployed verification"
-    ],
+    "pending": [],
     "blocked": [],
     "next": "Audit mining_compare.py common-budget and financing cash-flow timing with independent synthetic ledgers, including zero mining output and financing payoff boundaries. Reproduce a defect before changing behavior; retain explicit scenario assumptions and no forecasts."
   },
@@ -416,7 +419,7 @@
     "local_product_tests": 0,
     "local_harness_tests": 0,
     "fetched_tests": 0,
-    "result": "Health inspected; deployed refresh pending; prior execution timestamp retained",
+    "result": "Health inspected and deployed product/17 harness passed; actual publication-commit report bytes verified",
     "equipment_access": false
   },
   "current_run_health": {
