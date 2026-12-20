@@ -1,32 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T10:18:54.706Z",
-  "status": "changed_verified",
-  "inspected_revision": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
-  "execution": "Engineering correction verified locally hosted merged and deployed",
+  "checked_at": "2026-12-20T11:08:44.729Z",
+  "status": "checked_no_change",
+  "inspected_revision": "657b2784fd2c5f7a50fbbf09ec51cd71c38edae2",
+  "execution": "Engineering repository health inspection; existing runtime execution times retained",
   "checks": [
     {
-      "name": "fresh ownership instructions heads issues completed CI",
-      "result": "owned nonarchived; assigned issues0 at inspection; latest completed CI success; other-owner files untouched"
+      "name": "fresh ownership instructions heads issues CI",
+      "result": "owned nonarchived; assigned open issues0; latest completed CI success; other-owner files untouched"
     },
     {
-      "name": "local verification",
-      "result": "90 workbook tests passed twice, second against exact public test copies;17 harness passed; actual CLI0/2 exercised"
+      "name": "current local checks",
+      "result": "product suite not rerun; no domain code changes"
     },
     {
-      "name": "publication",
-      "result": "PR1 merged after two passing checks; source and new fixture bytes verified at merge commit"
-    },
-    {
-      "name": "deployed checks",
-      "result": "90 product and17 harness passed; exact report bytes verified at da4b56581f3f5f3033ad7a231e3748e9d628a24f"
+      "name": "policy and provenance",
+      "result": "no new source-data or technical freshness claim"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Local diagnostic behavior and repository health only; no new external technical claim or upstream data refresh"
+    "description": "Local code/fixture and repository health only; no new external technical or upstream-data refresh"
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/49906418727",
@@ -402,7 +398,7 @@
     "Other row/cell metadata, values/types/formulas/merges/shared strings/full schema/authenticity remain unchecked.",
     "No complete OPC/resource-sandbox or operational validation."
   ],
-  "next_task": "Rotate to offline service operations: inspect existing work_orders.py and maintenance_due.py, identify and reproduce a concrete history/status consistency gap using synthetic records, then implement one bounded correction with actual CLI checks; preserve explicit unknowns and no dispatch/equipment writes.",
+  "next_task": "Audit cooling.py and cooling_flow_uncertainty.py using independently derived analytical energy/uncertainty cases and extreme finite-value inputs. Reproduce a concrete numerical or validation defect before one bounded correction; retain explicit units/uncertainty assumptions and no physical sizing or equipment-control claims.",
   "lessons": [
     "Valid XML does not establish consistent row/cell coordinates.",
     "UI hydration may clear a new filename; inspect live filename/editor state before committing.",
@@ -413,48 +409,36 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh health and instructions",
-      "three failing CLI diagnostic regressions",
-      "local90/17",
-      "exact public-copy rerun90",
-      "two successful branch/PR checks and merged source/test verification",
-      "deployed product and17 harness passed; exact publication-commit report bytes verified"
+      "fresh heads instructions completed CI and runtime-age inspection"
     ],
     "blocked": [],
     "pending": [],
-    "next": "Rotate to offline service operations: inspect existing work_orders.py and maintenance_due.py, identify and reproduce a concrete history/status consistency gap using synthetic records, then implement one bounded correction with actual CLI checks; preserve explicit unknowns and no dispatch/equipment writes."
+    "next": "Audit cooling.py and cooling_flow_uncertainty.py using independently derived analytical energy/uncertainty cases and extreme finite-value inputs. Reproduce a concrete numerical or validation defect before one bounded correction; retain explicit units/uncertainty assumptions and no physical sizing or equipment-control claims."
   },
   "attempts": {
-    "implementation": 1,
+    "implementation": 0,
     "connector_probe": "403 once; no retry",
-    "verification": "baseline3 fail; first full suite found9 old stderr expectations; aligned contract then90 passed; exact public-copy90 also passed",
-    "browser_navigation": "await actual branch URL before editing; no unintended main test edits"
+    "browser_publication": 1
   },
   "current_run": {
-    "scope": "fixed CLI runtime diagnostic",
-    "local_product_tests": 90,
-    "local_harness_tests": 17,
-    "result": "local90 harness17 exact published-copy90 hosted90 merged bytes and deployed90/17 verified",
+    "scope": "repository health and continuation",
+    "local_product_tests": 0,
+    "local_harness_tests": 0,
+    "independent_fetched_tests": 0,
+    "result": "health inspected",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
+    "inspected_revision": "657b2784fd2c5f7a50fbbf09ec51cd71c38edae2",
     "latest_completed_ci": "success",
-    "runtime_followup": "completed verified",
-    "coordination_issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
-    "coordination_status": "existing open issue; no duplicate or other-owner file edits",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50612356152",
-      "publication_commit": "da4b56581f3f5f3033ad7a231e3748e9d628a24f",
-      "runtime_blob": "3f52abbc7613831e319a6cc0feea38594c266426",
-      "checked_at": "2026-12-20T10:17:31.152889+00:00",
-      "status": "checked_no_change",
-      "product_tests": 90,
-      "harness_tests": 17,
-      "result": "success",
-      "engineering_fresh": true,
-      "engineering_age_seconds": 87.062889,
-      "exact_commit_bytes_verified": true
+    "runtime_observed_checked_at": "2026-12-20T10:17:31.152889+00:00",
+    "runtime_note": "existing report observed with original execution time; no newly executed checks claimed",
+    "coordination": {
+      "issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
+      "state": "open; no duplicate",
+      "mcp_domain_checked_at": "2026-12-20T10:25:26.866101+00:00",
+      "queue_domain_checked_at": "2026-12-16T07:31:43.925527+00:00",
+      "queue_gap": "separate-owner stale domain checkpoint"
     }
   }
 }
