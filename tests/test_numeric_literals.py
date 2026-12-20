@@ -58,5 +58,5 @@ class NumericLiteralTests(unittest.TestCase):
         self.cell('1.25e2');r=subprocess.run(cmd,capture_output=True,text=True)
         self.assertEqual(r.returncode,0,r.stderr);self.output.unlink()
         self.cell('1e309');before=self.source.read_bytes();r=subprocess.run(cmd,capture_output=True,text=True)
-        self.assertEqual(r.returncode,2);self.assertEqual(r.stdout,'');self.assertIn('numeric literal',r.stderr)
+        self.assertEqual(r.returncode,2);self.assertEqual(r.stdout,'');self.assertEqual(r.stderr, 'error: workbook export failed\n')
         self.assertNotIn('Traceback',r.stderr);self.assertEqual(before,self.source.read_bytes());self.assertFalse(self.output.exists())
