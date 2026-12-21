@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T09:07:19.063Z",
+  "checked_at": "2026-12-21T10:07:03.138Z",
   "status": "checked_no_change",
-  "inspected_revision": "3701b8820566809eb8b9c42853bb232692d3f21f",
+  "inspected_revision": "951fd47bf9e46b8719607ede2de065cd525cb4b4",
   "execution": "engineering",
   "checks": [
     {
@@ -11,8 +11,21 @@
     },
     {
       "name": "original-time runtime inspection",
-      "executed_at": "2026-12-21T08:16:25.907536+00:00",
-      "result": "Existing recent passing runtime inspected; no new local or deployed product execution this invocation"
+      "executed_at": "2026-12-21T09:16:10.128145+00:00",
+      "result": "Existing passing runtime inspected; no local product execution here. Subsequent receipts recorded in toolkit engineering ledger."
+    },
+    {
+      "name": "existing scheduled runtime verification",
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50767952655",
+      "publication_commit": "951fd47bf9e46b8719607ede2de065cd525cb4b4",
+      "runtime_blob": "6f338b9ebed585c9f2fda2d37b2d068cc07598d9",
+      "checked_at": "2026-12-21T09:16:10.128145+00:00",
+      "status": "checked_no_change",
+      "product_tests": 90,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "publication_parent_scope_bytes_verified": true
     }
   ],
   "source_freshness": {
@@ -374,18 +387,29 @@
       "harness_tests": 17,
       "engineering_fresh": true,
       "publication_parent_scope_bytes_verified": true
+    },
+    "current_scheduled_runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50767952655",
+      "publication_commit": "951fd47bf9e46b8719607ede2de065cd525cb4b4",
+      "runtime_blob": "6f338b9ebed585c9f2fda2d37b2d068cc07598d9",
+      "checked_at": "2026-12-21T09:16:10.128145+00:00",
+      "status": "checked_no_change",
+      "product_tests": 90,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "publication_parent_scope_bytes_verified": true
     }
   },
   "publication": {
-    "status": "published_product_verified",
+    "status": "published_verified",
     "scope": "Only engineering-status.json",
-    "checkpoint_receipt": "Public bytes verified separately; final receipts in toolkit engineering ledger",
-    "runtime_followup": "Recent original execution time retained; heartbeat is not product execution",
+    "checkpoint_receipt": "Verify public bytes; final receipts in toolkit ledger",
+    "runtime_followup": "Original execution times retained; heartbeat is not product execution",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50742067482",
-      "publication_commit": "c598cb6487cce495b37312fca7381a6af1e9b693",
-      "runtime_blob": "d2dad23dd7a7533cae97a809fe4cf4881e64468f",
-      "checked_at": "2026-12-21T06:20:26.209119+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50767952655",
+      "publication_commit": "951fd47bf9e46b8719607ede2de065cd525cb4b4",
+      "runtime_blob": "6f338b9ebed585c9f2fda2d37b2d068cc07598d9",
+      "checked_at": "2026-12-21T09:16:10.128145+00:00",
       "status": "checked_no_change",
       "product_tests": 90,
       "harness_tests": 17,
@@ -418,12 +442,12 @@
   },
   "current_run": {
     "scope": "Assigned health/checkpoint maintenance",
-    "result": "Fresh health and original-time recent runtime inspection",
+    "result": "Fresh health and original-time runtime inspection",
     "equipment_access": false
   },
   "current_run_health": {
     "other_owner_paths_modified": false,
-    "toolkit_improvement": "Independent water-balance audit;567/17 local, public bytes/fetched3/hosted567 pass",
-    "next_toolkit_task": "Audit curtailment.py critical-load deficits, deterministic priority ties, start margin and restart-delay boundaries with an independent state ledger and actual CLI0/1/2 checks. Reproduce a concrete defect before changing behavior; preserve sampled greedy policy and no production dispatch."
+    "toolkit_improvement": "Curtailment CLI privacy fix;570/17 local public bytes/fetched3/hosted570 pass",
+    "next_toolkit_task": "Audit power_triangle.py sinusoidal real/apparent/reactive power identities, leading/lagging signs, near-unity power factor and zero-load boundaries with independent high-precision fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve explicit assumptions and no measurement or equipment approval claim."
   }
 }
