@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T06:18:28.393Z",
+  "checked_at": "2026-12-21T06:21:16.783Z",
   "status": "checked_no_change",
-  "inspected_revision": "fec7adf6a44e269775033a21419c93ebcf83c990",
+  "inspected_revision": "c598cb6487cce495b37312fca7381a6af1e9b693",
   "execution": "engineering",
   "checks": [
     {
@@ -10,8 +10,17 @@
       "result": "Fresh owned nonarchived head, instructions/state/issues0 and latest successful CI inspected"
     },
     {
-      "name": "runtime freshness",
-      "result": "Existing04:10UTC runtime passed originally; now older than2h. Fresh deployed verification pending, no new local product execution."
+      "name": "fresh deployed verification",
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50742067482",
+      "publication_commit": "c598cb6487cce495b37312fca7381a6af1e9b693",
+      "runtime_blob": "d2dad23dd7a7533cae97a809fe4cf4881e64468f",
+      "checked_at": "2026-12-21T06:20:26.209119+00:00",
+      "status": "checked_no_change",
+      "product_tests": 90,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "publication_parent_scope_bytes_verified": true
     }
   ],
   "source_freshness": {
@@ -362,13 +371,35 @@
       "merged_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
       "limits": "Fixed runtime CLI failure only; API exceptions success JSON and argparse usage retain detail; no general redaction or parser sandbox",
       "published_test_files_verified": 10
+    },
+    "current_deployed_runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50742067482",
+      "publication_commit": "c598cb6487cce495b37312fca7381a6af1e9b693",
+      "runtime_blob": "d2dad23dd7a7533cae97a809fe4cf4881e64468f",
+      "checked_at": "2026-12-21T06:20:26.209119+00:00",
+      "status": "checked_no_change",
+      "product_tests": 90,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "publication_parent_scope_bytes_verified": true
     }
   },
   "publication": {
-    "status": "published_product_verified",
+    "status": "published_verified",
     "scope": "Only assigned engineering-status.json",
     "checkpoint_receipt": "Verify proposed bytes after publication; final receipts in toolkit checkpoint",
-    "runtime_followup": "Pending fresh workbook runtime; original04:10UTC report not refreshed by heartbeat"
+    "runtime_followup": "Fresh isolated environment/install/product checks and exact publication verified",
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50742067482",
+      "publication_commit": "c598cb6487cce495b37312fca7381a6af1e9b693",
+      "runtime_blob": "d2dad23dd7a7533cae97a809fe4cf4881e64468f",
+      "checked_at": "2026-12-21T06:20:26.209119+00:00",
+      "status": "checked_no_change",
+      "product_tests": 90,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "publication_parent_scope_bytes_verified": true
+    }
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -381,12 +412,11 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh heads instructions issues CI and runtime reads"
+      "fresh heads instructions issues CI and runtime reads",
+      "checkpoint fingerprints verified",
+      "fresh deployed tests log parent scope bytes verified"
     ],
-    "pending": [
-      "checkpoint bytes",
-      "fresh workbook runtime"
-    ],
+    "pending": [],
     "blocked": [],
     "next": "Recheck owned head, product CI and hourly runtime report while preserving existing domain backlog."
   },
@@ -396,8 +426,10 @@
   },
   "current_run": {
     "scope": "Assigned health/checkpoint maintenance",
-    "result": "Health inspected; stale runtime execution pending",
-    "equipment_access": false
+    "result": "Fresh deployed90/17 isolated install and log/parent/scope/bytes verified",
+    "equipment_access": false,
+    "deployed_product_tests": 90,
+    "deployed_harness_tests": 17
   },
   "current_run_health": {
     "other_owner_paths_modified": false,
