@@ -1,29 +1,27 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T23:10:21.386Z",
+  "checked_at": "2026-12-21T00:18:39.696Z",
   "status": "checked_no_change",
-  "inspected_revision": "cbaac926c89361eac3e194f14a82aea6ec0b303b",
+  "inspected_revision": "ecf8e82c5f75126401edcfbf7fe492e92a3aa9c3",
   "execution": "engineering",
   "checks": [
     {
       "name": "owned repository health",
-      "result": "Fresh owned nonarchived head/instructions/state inspected; assigned issues0 and latest completed CI passed"
+      "result": "Fresh owner/nonarchived head, applicable instructions, own checkpoint and runtime inspected; open issues0; latest completed CI passed",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50692967414"
     },
     {
-      "name": "actual engineering checks",
-      "result": "Head/instructions/CI and original runtime timestamp inspected; no local product rerun claimed. Fresh deployed followup pending."
-    },
-    {
-      "name": "fresh deployed runtime",
-      "result": "Product90 and harness17 passed; own engineering fresh; exact publication report verified",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50692786725"
+      "name": "existing deployed runtime inspected",
+      "result": "Existing report checks exit0 and engineering fresh at actual execution; no new local product execution this run",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50692786725",
+      "executed_at": "2026-12-20T23:09:00.591636+00:00"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Repository health only; no domain source-data refresh"
+    "description": "Repository health inspection only; no live source data or new domain freshness claim. Existing evidence retains original execution and source review times."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50630316673",
@@ -370,27 +368,11 @@
     }
   },
   "publication": {
-    "status": "published_verified",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50692786725",
-      "publication_commit": "cbaac926c89361eac3e194f14a82aea6ec0b303b",
-      "runtime_blob": "bd7b21cdb749a8c2ff6b17cb6479783e53c4e1fe",
-      "checked_at": "2026-12-20T23:09:00.591636+00:00",
-      "status": "checked_no_change",
-      "product_tests": 90,
-      "harness_tests": 17,
-      "result": "success",
-      "engineering_fresh": true,
-      "engineering_age_seconds": 69.320636,
-      "exact_commit_bytes_verified": true
-    },
-    "runtime_followup": "Completed fresh deployed execution and exact-publication report verification",
-    "source_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
-    "test_commit": "d72ff7b677cb00a8c9163b703d0413e47693ad00",
-    "source_blob": "09706282c76f9056eac2ec7070a0f3b8f6d8acfd",
-    "test_blob": "ca2b4812cd4238803850ad84cb8edbf1c6326aa6",
-    "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50611892011",
-    "pr": "https://github.com/sp33dracerx/excel-copy/pull/1"
+    "status": "engineering_heartbeat_pending_remote_verification",
+    "inspected_product_ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50692967414",
+    "inspected_runtime": "https://github.com/sp33dracerx/excel-copy/actions/runs/50692786725",
+    "runtime_execution_time": "2026-12-20T23:09:00.591636+00:00",
+    "scope": "Only assigned engineering-status.json changed; prior product evidence retained"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -403,32 +385,26 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh owned heads instructions health and prior report original timestamp",
-      "fresh engineering heartbeat published",
-      "fresh deployed product/harness and exact-publication report verified"
+      "fresh ownership instructions head issues CI runtime inspection"
     ],
-    "pending": [],
+    "pending": [
+      "heartbeat public byte verification"
+    ],
     "blocked": [],
     "next": "Recheck owned head, product CI and hourly runtime report while preserving existing domain backlog."
   },
   "attempts": {
-    "implementation": 0,
-    "connector": "One capability probe403; no repeated denied writes",
-    "publication": "Authorized signed-in browser, guarded narrow edits and completed commit destinations"
+    "health_inspection": 1,
+    "publication": "Authorized browser guarded engineering checkpoint edit"
   },
   "current_run": {
-    "scope": "Assigned repository health",
-    "local_product_tests": null,
-    "local_harness_tests": null,
-    "fetched_tests": null,
-    "result": "Repository health inspected; fresh deployed product90 and harness17 passed; exact publication report verified; no local product rerun claimed",
-    "equipment_access": false,
-    "deployed_product_tests": 90,
-    "deployed_harness_tests": 17
+    "scope": "Assigned repository health and checkpoint maintenance",
+    "result": "Read-only head/instructions/issues/CI/runtime inspection passed; no product change or new local product run",
+    "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Three owned repositories inspected; no assigned open issues or latest CI failures",
-    "other_owners": "MCP22:22UTC partial checkpoint inspected; queue checkpoint stale under existing issue1; no duplicate issue or other-owner edit",
-    "other_owner_paths_modified": false
+    "other_owner_paths_modified": false,
+    "toolkit_improvement": "Independent punch-list acceptance audit public;538 product/17 harness local, hosted538 and fetched4 passed",
+    "next_toolkit_task": "Audit waste_heat.py energy balance and parasitic accounting with independent analytical fixtures, zero/coincident demand and actual CLI checks. Reproduce a concrete defect before changing existing behavior; retain offline assumptions and no dispatch."
   }
 }
