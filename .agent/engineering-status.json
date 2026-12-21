@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T01:12:57.954Z",
+  "checked_at": "2026-12-21T01:15:53.009Z",
   "status": "checked_no_change",
-  "inspected_revision": "2bb98c02b919d3a8d0d0bde11c3ab1b0883b5caf",
+  "inspected_revision": "8412745aa62e676254d169a06d13f932c6dce704",
   "execution": "engineering",
   "checks": [
     {
@@ -11,8 +11,17 @@
       "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50700403551"
     },
     {
-      "name": "existing runtime",
-      "result": "Prior runtime23:09UTC older than2h; fresh dispatch pending"
+      "name": "fresh deployed verification",
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50706091502",
+      "publication_commit": "8412745aa62e676254d169a06d13f932c6dce704",
+      "runtime_blob": "9e950e156a4a7959c682392943649aaed4834cb0",
+      "checked_at": "2026-12-21T01:14:17.702228+00:00",
+      "status": "checked_no_change",
+      "product_tests": 90,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "publication_parent_scope_bytes_verified": true
     }
   ],
   "source_freshness": {
@@ -286,17 +295,16 @@
       "runtime_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50073685518"
     },
     "current_runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50692786725",
-      "publication_commit": "cbaac926c89361eac3e194f14a82aea6ec0b303b",
-      "runtime_blob": "bd7b21cdb749a8c2ff6b17cb6479783e53c4e1fe",
-      "checked_at": "2026-12-20T23:09:00.591636+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50706091502",
+      "publication_commit": "8412745aa62e676254d169a06d13f932c6dce704",
+      "runtime_blob": "9e950e156a4a7959c682392943649aaed4834cb0",
+      "checked_at": "2026-12-21T01:14:17.702228+00:00",
       "status": "checked_no_change",
       "product_tests": 90,
       "harness_tests": 17,
-      "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 69.320636,
-      "exact_commit_bytes_verified": true
+      "result": "success",
+      "publication_parent_scope_bytes_verified": true
     },
     "pipe_loss_runtime": {
       "run": 50293501609,
@@ -366,9 +374,22 @@
     }
   },
   "publication": {
-    "status": "heartbeat_verification_pending",
+    "status": "published_verified",
     "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50700403551",
-    "scope": "Only assigned engineering-status.json; fresh runtime follow-up pending"
+    "scope": "Only assigned engineering-status.json; fresh runtime follow-up pending",
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50706091502",
+      "publication_commit": "8412745aa62e676254d169a06d13f932c6dce704",
+      "runtime_blob": "9e950e156a4a7959c682392943649aaed4834cb0",
+      "checked_at": "2026-12-21T01:14:17.702228+00:00",
+      "status": "checked_no_change",
+      "product_tests": 90,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "result": "success",
+      "publication_parent_scope_bytes_verified": true
+    },
+    "runtime_followup": "Completed deployed execution, exact-publication report and checkpoint byte verification"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -381,12 +402,11 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh head instructions issues CI and prior runtime inspection"
+      "fresh head instructions issues CI and prior runtime inspection",
+      "checkpoint fingerprints verified",
+      "fresh deployed tests and log/parent/scope/bytes verified"
     ],
-    "pending": [
-      "public checkpoint verification",
-      "fresh deployed execution and report verification"
-    ],
+    "pending": [],
     "blocked": [],
     "next": "Recheck owned head, product CI and hourly runtime report while preserving existing domain backlog."
   },
@@ -396,8 +416,10 @@
   },
   "current_run": {
     "scope": "Assigned repository health and deployed-runtime follow-up",
-    "result": "Repository health passed; fresh deployed checks pending",
-    "equipment_access": false
+    "result": "Repository checks, public checkpoint bytes and actual deployed tests/publication verified",
+    "equipment_access": false,
+    "deployed_product_tests": 90,
+    "deployed_harness_tests": 17
   },
   "current_run_health": {
     "other_owner_paths_modified": false,
