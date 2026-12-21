@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T00:18:39.696Z",
+  "checked_at": "2026-12-21T00:22:10.440Z",
   "status": "checked_no_change",
-  "inspected_revision": "ecf8e82c5f75126401edcfbf7fe492e92a3aa9c3",
+  "inspected_revision": "ae822ab5c2bb1459fb2de03e123b9901c0393721",
   "execution": "engineering",
   "checks": [
     {
@@ -368,11 +368,13 @@
     }
   },
   "publication": {
-    "status": "engineering_heartbeat_pending_remote_verification",
+    "status": "published_verified",
     "inspected_product_ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50692967414",
     "inspected_runtime": "https://github.com/sp33dracerx/excel-copy/actions/runs/50692786725",
     "runtime_execution_time": "2026-12-20T23:09:00.591636+00:00",
-    "scope": "Only assigned engineering-status.json changed; prior product evidence retained"
+    "scope": "Assigned engineering-status.json only; exact proposed bytes verified at prior public head. This receipt is additive; product evidence retains original execution times.",
+    "verified_engineering_blob": "a707da1af2be304950c8a2105ca05ac19df330b7",
+    "verified_engineering_revision": "ae822ab5c2bb1459fb2de03e123b9901c0393721"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -385,11 +387,10 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh ownership instructions head issues CI runtime inspection"
+      "fresh ownership instructions head issues CI runtime inspection",
+      "published engineering bytes match proposed fingerprint and only assigned checkpoint path changed"
     ],
-    "pending": [
-      "heartbeat public byte verification"
-    ],
+    "pending": [],
     "blocked": [],
     "next": "Recheck owned head, product CI and hourly runtime report while preserving existing domain backlog."
   },
