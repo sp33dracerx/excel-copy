@@ -1,19 +1,17 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T05:07:53.081Z",
+  "checked_at": "2026-12-21T06:18:28.393Z",
   "status": "checked_no_change",
-  "inspected_revision": "d42e107b4a21c5701a6984cbaa711c2b558594c6",
+  "inspected_revision": "fec7adf6a44e269775033a21419c93ebcf83c990",
   "execution": "engineering",
   "checks": [
     {
       "name": "owned health",
-      "result": "Fresh owned/nonarchived head, instructions/state/issues0 and latest successful CI inspected"
+      "result": "Fresh owned nonarchived head, instructions/state/issues0 and latest successful CI inspected"
     },
     {
-      "name": "original-time runtime inspection",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50726048519",
-      "executed_at": "2026-12-21T04:10:01.536360+00:00",
-      "result": "Existing recent runtime passed; no new local/deployed product execution this invocation"
+      "name": "runtime freshness",
+      "result": "Existing04:10UTC runtime passed originally; now older than2h. Fresh deployed verification pending, no new local product execution."
     }
   ],
   "source_freshness": {
@@ -370,7 +368,7 @@
     "status": "published_product_verified",
     "scope": "Only assigned engineering-status.json",
     "checkpoint_receipt": "Verify proposed bytes after publication; final receipts in toolkit checkpoint",
-    "runtime_followup": "Existing workbook04:10UTC report retains execution time"
+    "runtime_followup": "Pending fresh workbook runtime; original04:10UTC report not refreshed by heartbeat"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -386,7 +384,8 @@
       "fresh heads instructions issues CI and runtime reads"
     ],
     "pending": [
-      "checkpoint bytes"
+      "checkpoint bytes",
+      "fresh workbook runtime"
     ],
     "blocked": [],
     "next": "Recheck owned head, product CI and hourly runtime report while preserving existing domain backlog."
@@ -397,12 +396,12 @@
   },
   "current_run": {
     "scope": "Assigned health/checkpoint maintenance",
-    "result": "Health passed; original recent workbook runtime inspected",
+    "result": "Health inspected; stale runtime execution pending",
     "equipment_access": false
   },
   "current_run_health": {
     "other_owner_paths_modified": false,
-    "toolkit_improvement": "Pump-power CLI privacy;554/17 local, public bytes/fetched3/hosted passed",
-    "next_toolkit_task": "Audit cooling.py sensible heat/flow direction, explicit fluid properties and numerical-range handling with independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve fluid assumptions and no equipment sizing or control claim."
+    "toolkit_improvement": "Independent cooling regression audit;558/17 local, public bytes/fetched4/hosted558 passed",
+    "next_toolkit_task": "Audit heat_exchanger.py parallel/counterflow terminal approaches, equal/near-equal LMTD limits and UA units with independent high-precision analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve explicit unsupported-physical-validity and no equipment-sizing or control claims."
   }
 }
