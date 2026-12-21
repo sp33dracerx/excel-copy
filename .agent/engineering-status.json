@@ -1,27 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T02:10:42.876Z",
+  "checked_at": "2026-12-21T03:07:58.149Z",
   "status": "checked_no_change",
-  "inspected_revision": "81c4fe910e6a16bbeb22e9bfbea32251248db7f8",
+  "inspected_revision": "3ec2b4659a871e1d539dae9d0815e277201bd63d",
   "execution": "engineering",
   "checks": [
     {
-      "name": "owned repository health",
-      "result": "Fresh owned/nonarchived head, instructions/state, issues0 and latest successful CI inspected",
-      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50706318890"
+      "name": "owned health",
+      "result": "Fresh ownership/nonarchived head, instructions/state/issues0/latest CI success inspected"
     },
     {
-      "name": "existing runtime inspected",
-      "result": "Existing deployed checks exit0 and engineering fresh at original execution; no new local/deployed product execution this run",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50706091502",
-      "executed_at": "2026-12-21T01:14:17.702228+00:00"
+      "name": "original-time runtime read",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50713407612",
+      "executed_at": "2026-12-21T02:19:16.035247+00:00",
+      "result": "Existing recent report checks exit0; no new local/deployed product execution this run"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Repository health inspection only; no new source freshness or local product run. Historical receipts retain original execution/review times."
+    "description": "Repository health read checks only; no source freshness/local product rerun; old evidence retains execution times."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50630316673",
@@ -368,11 +367,9 @@
   },
   "publication": {
     "status": "published_product_verified",
-    "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50706318890",
-    "inspected_runtime": "https://github.com/sp33dracerx/excel-copy/actions/runs/50706091502",
-    "runtime_execution_time": "2026-12-21T01:14:17.702228+00:00",
-    "checkpoint_receipt": "Verify proposed engineering bytes after publication; final receipts recorded in toolkit checkpoint",
-    "scope": "Only assigned engineering-status.json changed; prior product evidence retained"
+    "scope": "Only assigned engineering-status.json",
+    "checkpoint_receipt": "Verify proposed bytes after publication; record final receipt in toolkit checkpoint",
+    "runtime_followup": "Existing workbook02:19UTC report retains execution time"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -385,7 +382,7 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh head instructions issues CI and original-time runtime inspection"
+      "fresh heads instructions issues CI and original runtime inspection"
     ],
     "pending": [
       "engineering checkpoint byte verification"
@@ -398,13 +395,13 @@
     "publication": "Authorized browser guarded checkpoint edit"
   },
   "current_run": {
-    "scope": "Assigned repository health and checkpoint maintenance",
-    "result": "Repository ownership/head/instructions/issues/CI/runtime read checks passed; product unchanged",
+    "scope": "Assigned health and checkpoint maintenance",
+    "result": "Health passed; recent original-time runtime inspected",
     "equipment_access": false
   },
   "current_run_health": {
     "other_owner_paths_modified": false,
-    "toolkit_improvement": "Generator audit public:545/17 local, matching bytes/fetched4/hosted passed; model unchanged",
-    "next_toolkit_task": "Audit battery_runtime.py usable-DC-energy, discharge-efficiency and AC-limit accounting with independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve equipment assumptions and no transfer or dispatch."
+    "toolkit_improvement": "Battery privacy fix;548/17 local, public bytes/fetched3/hosted passed",
+    "next_toolkit_task": "Audit ac_capacity.py voltage-reference, phase and power-factor calculations using independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve caller-supplied usable ratings and no universal load factor or compliance claim."
   }
 }
