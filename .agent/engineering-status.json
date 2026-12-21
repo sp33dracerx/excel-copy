@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T06:21:16.783Z",
+  "checked_at": "2026-12-21T07:08:57.661Z",
   "status": "checked_no_change",
-  "inspected_revision": "c598cb6487cce495b37312fca7381a6af1e9b693",
+  "inspected_revision": "3d53a9ad77dc04ae3ee350754b092e9bb8c2cc3b",
   "execution": "engineering",
   "checks": [
     {
@@ -10,17 +10,9 @@
       "result": "Fresh owned nonarchived head, instructions/state/issues0 and latest successful CI inspected"
     },
     {
-      "name": "fresh deployed verification",
-      "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50742067482",
-      "publication_commit": "c598cb6487cce495b37312fca7381a6af1e9b693",
-      "runtime_blob": "d2dad23dd7a7533cae97a809fe4cf4881e64468f",
-      "checked_at": "2026-12-21T06:20:26.209119+00:00",
-      "status": "checked_no_change",
-      "product_tests": 90,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "publication_parent_scope_bytes_verified": true
+      "name": "original-time runtime inspection",
+      "executed_at": "2026-12-21T06:20:26.209119+00:00",
+      "result": "Existing recent passing runtime inspected; no new local or deployed product execution in this invocation"
     }
   ],
   "source_freshness": {
@@ -385,10 +377,10 @@
     }
   },
   "publication": {
-    "status": "published_verified",
-    "scope": "Only assigned engineering-status.json",
-    "checkpoint_receipt": "Verify proposed bytes after publication; final receipts in toolkit checkpoint",
-    "runtime_followup": "Fresh isolated environment/install/product checks and exact publication verified",
+    "status": "published_product_verified",
+    "scope": "Only engineering-status.json",
+    "checkpoint_receipt": "Verify public proposed bytes; final receipts in toolkit checkpoint",
+    "runtime_followup": "Original execution time retained; heartbeat is not product execution",
     "runtime": {
       "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50742067482",
       "publication_commit": "c598cb6487cce495b37312fca7381a6af1e9b693",
@@ -412,11 +404,11 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh heads instructions issues CI and runtime reads",
-      "checkpoint fingerprints verified",
-      "fresh deployed tests log parent scope bytes verified"
+      "fresh heads instructions issues CI runtime reads"
     ],
-    "pending": [],
+    "pending": [
+      "checkpoint byte verification"
+    ],
     "blocked": [],
     "next": "Recheck owned head, product CI and hourly runtime report while preserving existing domain backlog."
   },
@@ -426,14 +418,12 @@
   },
   "current_run": {
     "scope": "Assigned health/checkpoint maintenance",
-    "result": "Fresh deployed90/17 isolated install and log/parent/scope/bytes verified",
-    "equipment_access": false,
-    "deployed_product_tests": 90,
-    "deployed_harness_tests": 17
+    "result": "Fresh health and original-time recent runtime inspection",
+    "equipment_access": false
   },
   "current_run_health": {
     "other_owner_paths_modified": false,
-    "toolkit_improvement": "Independent cooling regression audit;558/17 local, public bytes/fetched4/hosted558 passed",
-    "next_toolkit_task": "Audit heat_exchanger.py parallel/counterflow terminal approaches, equal/near-equal LMTD limits and UA units with independent high-precision analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve explicit unsupported-physical-validity and no equipment-sizing or control claims."
+    "toolkit_improvement": "Exchanger regression audit;561/17 local, public bytes/fetched3/hosted561 pass",
+    "next_toolkit_task": "Audit mixing.py two-stream heat-capacity weighting and conservation with independent exact fixtures, zero-flow boundaries, stream permutation and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve constant-property assumptions and no equipment-control or fluid-compatibility claim."
   }
 }
