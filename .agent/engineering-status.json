@@ -1,34 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T04:11:13.440Z",
+  "checked_at": "2026-12-21T05:07:53.081Z",
   "status": "checked_no_change",
-  "inspected_revision": "57acd063b65f0d617aa45ea65e960bac107cd607",
+  "inspected_revision": "d42e107b4a21c5701a6984cbaa711c2b558594c6",
   "execution": "engineering",
   "checks": [
     {
       "name": "owned health",
-      "result": "Fresh owned/nonarchived head, instructions/checkpoint/issues0 and latest successful CI inspected"
+      "result": "Fresh owned/nonarchived head, instructions/state/issues0 and latest successful CI inspected"
     },
     {
-      "name": "fresh deployed verification",
-      "result": "success",
+      "name": "original-time runtime inspection",
       "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50726048519",
-      "publication_commit": "57acd063b65f0d617aa45ea65e960bac107cd607",
-      "runtime_blob": "a4ea1c3c67075cb294cd2d70d05a4a3f3e9d1663",
-      "checked_at": "2026-12-21T04:10:01.536360+00:00",
-      "status": "checked_no_change",
-      "product_tests": 90,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "isolated_environment_install_passed": true,
-      "publication_parent_scope_bytes_verified": true
+      "executed_at": "2026-12-21T04:10:01.536360+00:00",
+      "result": "Existing recent runtime passed; no new local/deployed product execution this invocation"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Health reads only; no new source freshness/local product run; historical evidence retains actual execution times."
+    "description": "Health reads only; no new source freshness or local product run; historical evidence retains original execution times."
   },
   "evidence": {
     "runtime_report_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50630316673",
@@ -375,23 +367,10 @@
     }
   },
   "publication": {
-    "status": "published_verified",
+    "status": "published_product_verified",
     "scope": "Only assigned engineering-status.json",
     "checkpoint_receipt": "Verify proposed bytes after publication; final receipts in toolkit checkpoint",
-    "runtime_followup": "Completed fresh execution and exact-publication report verification",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50726048519",
-      "publication_commit": "57acd063b65f0d617aa45ea65e960bac107cd607",
-      "runtime_blob": "a4ea1c3c67075cb294cd2d70d05a4a3f3e9d1663",
-      "checked_at": "2026-12-21T04:10:01.536360+00:00",
-      "status": "checked_no_change",
-      "product_tests": 90,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "isolated_environment_install_passed": true,
-      "result": "success",
-      "publication_parent_scope_bytes_verified": true
-    }
+    "runtime_followup": "Existing workbook04:10UTC report retains execution time"
   },
   "unresolved_gaps": [
     "Explicit canonical coordinate presence/order is a narrow opt-in subset; valid inferred-coordinate packages can reject.",
@@ -404,11 +383,11 @@
   ],
   "task_graph": {
     "completed": [
-      "fresh head instructions issues CI and runtime inspection",
-      "checkpoint fingerprints verified",
-      "fresh deployed tests and log/parent/scope/bytes verified"
+      "fresh heads instructions issues CI and runtime reads"
     ],
-    "pending": [],
+    "pending": [
+      "checkpoint bytes"
+    ],
     "blocked": [],
     "next": "Recheck owned head, product CI and hourly runtime report while preserving existing domain backlog."
   },
@@ -417,15 +396,13 @@
     "publication": "Authorized browser guarded checkpoint edit"
   },
   "current_run": {
-    "scope": "Assigned repository health and checkpoint maintenance",
-    "result": "Fresh isolated environment/install, deployed90/17 and exact-publication report verified",
-    "equipment_access": false,
-    "deployed_product_tests": 90,
-    "deployed_harness_tests": 17
+    "scope": "Assigned health/checkpoint maintenance",
+    "result": "Health passed; original recent workbook runtime inspected",
+    "equipment_access": false
   },
   "current_run_health": {
     "other_owner_paths_modified": false,
-    "toolkit_improvement": "AC CLI privacy fix,551/17 local, public bytes/fetched3/hosted passed",
-    "next_toolkit_task": "Audit pump_power.py hydraulic, shaft and electrical power boundaries with independent analytical fixtures, efficiency endpoints and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve caller-declared fluid properties and no equipment sizing or control claim."
+    "toolkit_improvement": "Pump-power CLI privacy;554/17 local, public bytes/fetched3/hosted passed",
+    "next_toolkit_task": "Audit cooling.py sensible heat/flow direction, explicit fluid properties and numerical-range handling with independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve fluid assumptions and no equipment sizing or control claim."
   }
 }
