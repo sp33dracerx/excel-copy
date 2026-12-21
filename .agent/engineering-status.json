@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T08:14:49.529Z",
+  "checked_at": "2026-12-21T09:07:19.063Z",
   "status": "checked_no_change",
-  "inspected_revision": "79c7c1c904076db3525fd349963e0e367d6743b0",
+  "inspected_revision": "3701b8820566809eb8b9c42853bb232692d3f21f",
   "execution": "engineering",
   "checks": [
     {
@@ -10,9 +10,9 @@
       "result": "Fresh owned nonarchived head, instructions/state/issues0 and latest successful CI inspected"
     },
     {
-      "name": "original runtime inspection",
-      "executed_at": "2026-12-21T06:20:26.209119+00:00",
-      "result": "Existing passing runtime read at original time; fresh execution will be checked separately. No local product suite executed here."
+      "name": "original-time runtime inspection",
+      "executed_at": "2026-12-21T08:16:25.907536+00:00",
+      "result": "Existing recent passing runtime inspected; no new local or deployed product execution this invocation"
     }
   ],
   "source_freshness": {
@@ -379,8 +379,8 @@
   "publication": {
     "status": "published_product_verified",
     "scope": "Only engineering-status.json",
-    "checkpoint_receipt": "Public bytes verified separately; latest subsequent runtime receipts recorded in toolkit engineering ledger",
-    "runtime_followup": "Original execution time retained; heartbeat is not product execution",
+    "checkpoint_receipt": "Public bytes verified separately; final receipts in toolkit engineering ledger",
+    "runtime_followup": "Recent original execution time retained; heartbeat is not product execution",
     "runtime": {
       "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50742067482",
       "publication_commit": "c598cb6487cce495b37312fca7381a6af1e9b693",
@@ -418,12 +418,12 @@
   },
   "current_run": {
     "scope": "Assigned health/checkpoint maintenance",
-    "result": "Fresh health and original-time runtime inspection; subsequent runtime receipts in toolkit ledger",
+    "result": "Fresh health and original-time recent runtime inspection",
     "equipment_access": false
   },
   "current_run_health": {
     "other_owner_paths_modified": false,
-    "toolkit_improvement": "Independent mixing regression audit;564/17 local, public bytes/fetched3/hosted564 pass",
-    "next_toolkit_task": "Audit water_balance.py fill-spill-withdraw conservation, capacity/pump limits and outage behavior with an independent integer ledger, multi-interval fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve declared interval ordering and no physical-validation or actuation claim."
+    "toolkit_improvement": "Independent water-balance audit;567/17 local, public bytes/fetched3/hosted567 pass",
+    "next_toolkit_task": "Audit curtailment.py critical-load deficits, deterministic priority ties, start margin and restart-delay boundaries with an independent state ledger and actual CLI0/1/2 checks. Reproduce a concrete defect before changing behavior; preserve sampled greedy policy and no production dispatch."
   }
 }
