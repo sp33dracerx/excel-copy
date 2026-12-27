@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T05:58:44.432659+00:00",
+  "checked_at": "2026-12-27T13:36:29.487835+00:00",
   "checks": [
     {
       "name": "readme",
@@ -10,14 +10,14 @@
         "/usr/bin/python3",
         "-m",
         "venv",
-        "/tmp/workbook-check-ty38n_tc"
+        "/tmp/workbook-check-pr32ywyz"
       ],
       "exit_code": 0,
       "status": "passed"
     },
     {
       "command": [
-        "/tmp/workbook-check-ty38n_tc/bin/python",
+        "/tmp/workbook-check-pr32ywyz/bin/python",
         "-m",
         "pip",
         "install",
@@ -30,7 +30,7 @@
     },
     {
       "command": [
-        "/tmp/workbook-check-ty38n_tc/bin/python",
+        "/tmp/workbook-check-pr32ywyz/bin/python",
         "-B",
         "-c",
         "import sys, unittest; suite=unittest.defaultTestLoader.discover('tests'); sys.exit(2) if suite.countTestCases()==0 else None; sys.exit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())"
@@ -42,7 +42,7 @@
   "consecutive_failed_checks": 0,
   "domain_checkpoints": [
     {
-      "age_seconds": 503501.294659,
+      "age_seconds": 530966.349835,
       "domain": "engineering",
       "fresh": false,
       "status": "checked_no_change"
@@ -54,8 +54,8 @@
     "publish": "verify_in_workflow_log",
     "verify": "partial"
   },
-  "inspected_revision": "d62445bb0c9dc7d0599007af03df32d54468dd29",
-  "last_passing_checks_revision": "d62445bb0c9dc7d0599007af03df32d54468dd29",
+  "inspected_revision": "94d52e46dde474d8d1c8da901c48ee700e9aab66",
+  "last_passing_checks_revision": "94d52e46dde474d8d1c8da901c48ee700e9aab66",
   "lessons": [
     "A recent heartbeat does not establish source freshness or product correctness.",
     "Missing, stale or blocked domain checkpoints cannot produce a healthy status."
@@ -67,9 +67,9 @@
   },
   "next_task": "Repair failed checks, then recover missing/stale domain checkpoints.",
   "owner": "infrastructure",
-  "previous_checked_at": "2026-12-26T23:45:22.675536+00:00",
+  "previous_checked_at": "2026-12-27T05:58:44.432659+00:00",
   "repository": "sp33dracerx/excel-copy",
   "schema_version": 1,
   "status": "partial",
-  "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/52065850855"
+  "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/52116579875"
 }
