@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T13:03:52.988Z",
+  "checked_at": "2026-12-29T12:30:46.704Z",
   "status": "checked_no_change",
-  "inspected_revision": "aed7b6c186fff60f74d8fbbd8aef8a855198d92b",
+  "inspected_revision": "32be513a07d50ec76583db968d80624dd5d29c4f",
   "execution": "engineering",
   "checks": [
     {
@@ -32,6 +32,12 @@
       "result": "Owner/nonarchived head, instructions/handoff/checkpoint, zero open issues and latest successful workflow inspected. No local workbook tests or source changes in this review.",
       "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/52288824030",
       "workflow_updated_at": "2026-12-28T11:50:28Z"
+    },
+    {
+      "name": "Repository health review",
+      "result": "Current owned nonarchived head, instructions/handoff/status, zero open issues and latest successful workflow inspected. No new source changes or local product execution.",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/52450658927",
+      "workflow_updated_at": "2026-12-29T04:42:12Z"
     }
   ],
   "source_freshness": {
@@ -406,10 +412,10 @@
       "publication_parent_scope_bytes_verified": true
     },
     "health_review": {
-      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/52288824030",
+      "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/52450658927",
       "source_change": false,
       "local_product_execution": false,
-      "scope": "Read health; existing backlog and limitations retained"
+      "scope": "Health metadata only; prior behavioral evidence and backlog retained"
     }
   },
   "publication": {
